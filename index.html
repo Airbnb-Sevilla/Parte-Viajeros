@@ -166,33 +166,11 @@
         <div class="row">
             <div class="form-group">
                 <label>País de Nacionalidad <span class="en">Country of Nationality:</span></label>
-                <input type="text" name="Nacionalidad" placeholder="Ej: España" required>
+                <input type="text" name="Nacionalidad" required>
             </div>
-            <div class="form-group">
-                <label>Código País ISO-3 <span class="en">Country Code:</span></label>
-                <input type="text" name="Pais_ISO3" value="ESP" maxlength="3" placeholder="ESP" required>
-            </div>
-        </div>
-
-        <div class="row">
             <div class="form-group">
                 <label>Fecha de Entrada <span class="en">Check-in Date:</span></label>
                 <input type="date" name="Fecha_Entrada" id="field-entrada" required>
-            </div>
-            <div class="form-group">
-                <label>Fecha de Salida <span class="en">Check-out Date:</span></label>
-                <input type="date" name="Fecha_Salida" id="field-salida" required>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="form-group">
-                <label>Nº de Personas <span class="en">Guests:</span></label>
-                <input type="number" name="Num_Personas" min="1" value="1" required>
-            </div>
-            <div class="form-group">
-                <label>Referencia Reserva <span class="en">Booking Ref.:</span></label>
-                <input type="text" name="Referencia_Reserva" placeholder="Opcional / Optional">
             </div>
         </div>
 
@@ -202,7 +180,7 @@
                 <select name="Tipo_Documento" id="select-documento" required>
                     <option value="DNI">DNI (España)</option>
                     <option value="Pasaporte">Pasaporte</option>
-                    <option value="NIE">NIE</option>
+                    <option value="Carta de Identidad">Carta de identidad comunitaria</option>
                 </select>
             </div>
             <div class="form-group">
@@ -218,7 +196,7 @@
             </div>
             <div class="form-group">
                 <label>Nº Soporte (Solo DNI español):</label>
-                <input type="text" name="Numero_Soporte" id="field-soporte" placeholder="Ej: AAA000123">
+                <input type="text" name="Numero_Soporte" id="field-soporte" placeholder="Ej: AAA000123 / IDESP999999">
             </div>
         </div>
 
@@ -227,26 +205,9 @@
             <input type="text" name="Direccion_Habitual" required>
         </div>
 
-        <div class="row">
-            <div class="form-group">
-                <label>Código Postal <span class="en">Postal Code:</span></label>
-                <input type="text" name="Codigo_Postal" placeholder="Ej: 41001" required>
-            </div>
-            <div class="form-group">
-                <label>Cód. Municipio INE <span class="en">(España: 41091):</span></label>
-                <input type="text" name="Codigo_Municipio" id="field-municipio" value="41091" maxlength="5">
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="form-group">
-                <label>Teléfono de Contacto <span class="en">Contact Phone:</span></label>
-                <input type="tel" name="Telefono" required>
-            </div>
-            <div class="form-group">
-                <label>Correo Electrónico <span class="en">Email:</span></label>
-                <input type="email" name="Correo" required>
-            </div>
+        <div class="form-group">
+            <label>Teléfono de Contacto <span class="en">Contact Phone Number:</span></label>
+            <input type="tel" name="Telefono" required>
         </div>
 
         <div class="form-group" style="margin-bottom: 25px;">
@@ -322,10 +283,8 @@
     const URL_CONECTOR = "https://script.google.com/macros/s/AKfycbzPWVx3TQHt_cwXGjKb3cQNVL-Y3qtkX8ut_uctftg-rODWcKxdLizJGkVY-rlfAVNYwg/exec";
 
     const fieldEntrada = document.getElementById('field-entrada');
-    const fieldSalida = document.getElementById('field-salida');
     const hoy = new Date().toISOString().slice(0, 10);
     fieldEntrada.value = hoy;
-    fieldSalida.value = hoy;
 
     const accToggle = document.getElementById('accordion-toggle');
     const accContent = document.getElementById('accordion-content');
@@ -488,7 +447,6 @@
             modal.style.display = "none";
             formulario.reset();
             fieldEntrada.value = hoy;
-            fieldSalida.value = hoy;
             btnLimpiarFirma.click();
             manejarTextoEstado(inputFrontal, statusFrontal);
             manejarTextoEstado(inputReverso, statusReverso);
