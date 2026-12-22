@@ -49,7 +49,6 @@
         .custom-file-box .en-btn { font-style: italic; font-weight: 300; opacity: 0.85; color: #333333; margin-left: 4px; }
         .file-status-text { font-size: 12px; color: #666666; margin-top: 8px; padding: 0 4px; word-break: break-all; text-align: center; }
 
-        /* Firma */
         .signature-box { background-color: #e8f4fd; border-radius: 8px; padding: 12px; }
         #firma-canvas {
             display: block; width: 100%; height: 170px; background-color: #ffffff;
@@ -239,7 +238,6 @@
             </div>
         </div>
 
-        <!-- NUEVA SECCIÓN: FIRMA DEL HUÉSPED -->
         <div class="form-group">
             <label>Firma del Huésped <span class="en">Guest Signature:</span></label>
             <div class="signature-box">
@@ -281,9 +279,8 @@
 
 <script>
     const URL_CONECTOR = "https://script.google.com/macros/s/AKfycbzPWVx3TQHt_cwXGjKb3cQNVL-Y3qtkX8ut_uctftg-rODWcKxdLizJGkVY-rlfAVNYwg/exec";
-    const CODIGO_ESTABLECIMIENTO_SES = "CAMBIAR_POR_TU_CODIGO"; // Opcional para borrador XML
+    const CODIGO_ESTABLECIMIENTO_SES = "CAMBIAR_POR_TU_CODIGO";
 
-    // Acordeón
     const accToggle = document.getElementById('accordion-toggle');
     const accContent = document.getElementById('accordion-content');
     accToggle.addEventListener('click', () => {
@@ -291,7 +288,6 @@
         accContent.style.display = accContent.style.display === "block" ? "none" : "block";
     });
 
-    // Obligatoriedad DNI
     const selectDocumento = document.getElementById('select-documento');
     const fieldApellido = document.getElementById('field-apellido');
     const fieldSoporte = document.getElementById('field-soporte');
@@ -303,7 +299,6 @@
     selectDocumento.addEventListener('change', evaluarObligatoriedadDNI);
     evaluarObligatoriedadDNI();
 
-    // Canvas de firma
     const canvas = document.getElementById('firma-canvas');
     const ctx = canvas.getContext('2d');
     const btnLimpiarFirma = document.getElementById('btn-limpiar-firma');
@@ -368,7 +363,6 @@
         firmaEstado.textContent = "Pendiente de firma / Signature required";
     });
 
-    // Archivos
     const inputFrontal = document.getElementById('foto-frontal');
     const inputReverso = document.getElementById('foto-reverso');
     const statusFrontal = document.getElementById('status-frontal');
@@ -386,7 +380,6 @@
     inputFrontal.addEventListener('change', () => manejarTextoEstado(inputFrontal, statusFrontal));
     inputReverso.addEventListener('change', () => manejarTextoEstado(inputReverso, statusReverso));
 
-    // Modal y revisión
     const formulario = document.getElementById('formulario-viajeros');
     const modal = document.getElementById('modal-confirmacion');
     const btnRevisar = document.getElementById('btn-revisar');
@@ -465,7 +458,6 @@
     function generarXMLBorradorSES(payload) {
         const esc = s => String(s || '').replace(/[<>&'"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&apos;','"':'&quot;'}[c]));
         const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<!-- Borrador estructurado para revisar frente al XSD vigente de SES.HOSPEDAJES -->
 <comunicacion codigoEstablecimiento="${esc(CODIGO_ESTABLECIMIENTO_SES)}" normativa="RD933_2021">
   <persona>
     <nombre>${esc(payload.Nombre)}</nombre>
@@ -509,7 +501,6 @@
             await fetch(URL_CONECTOR, { method: 'POST', body: JSON.stringify(payload) });
             ultimoPayload = payload;
 
-            // Descarga PDF imprimible al instante
             generarPDF(payload);
 
             modal.style.display = "none";
