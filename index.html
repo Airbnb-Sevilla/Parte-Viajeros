@@ -132,10 +132,10 @@
             </div>
             <div class="accordion-content" id="accordion-content">
                 <div class="lang-section">
-                    Para cumplir con la legislación española (RD 933/2021), debemos registrar a los viajeros antes de su llegada.
+                    Para cumplir con la legislación española (RD 933/2021 y Seguridad Ciudadana), registramos los datos obligatorios de los viajeros.
                 </div>
                 <div class="lang-section privacy-en">
-                    To comply with Spanish law (RD 933/2021), we must register all guests prior to arrival.
+                    To comply with Spanish law (RD 933/2021 and Public Safety regulations), mandatory guest data is registered.
                 </div>
             </div>
         </div>
@@ -171,9 +171,15 @@
             </div>
         </div>
 
-        <div class="form-group">
-            <label>País de Nacionalidad <span class="en">Country of Nationality:</span></label>
-            <input type="text" name="Nacionalidad" required>
+        <div class="row">
+            <div class="form-group">
+                <label>País de Nacionalidad <span class="en">Country of Nationality:</span></label>
+                <input type="text" name="Nacionalidad" required>
+            </div>
+            <div class="form-group">
+                <label>Fecha de Entrada <span class="en">Check-in Date:</span></label>
+                <input type="date" name="Fecha_Entrada" id="field-entrada" required>
+            </div>
         </div>
 
         <div class="row">
@@ -256,7 +262,11 @@
         <div class="legal-container">
             <div class="legal-block-es">
                 <div class="legal-title">Información básica sobre protección de datos:</div>
-                Datos tratados conforme al Real Decreto 933/2021 para el cumplimiento de la obligación legal de registro de viajeros.
+                La recogida y tratamiento de datos se realizará de acuerdo con el Reglamento (UE) 2016/679 (RGPD), la Ley Orgánica 3/2018 (LOPDGDD), el Real Decreto 933/2021 y al amparo de lo dispuesto en la Ley Orgánica 4/2015 de Protección de la Seguridad Ciudadana, con la única finalidad de dar cumplimiento a la obligación legal de registro de viajeros.
+            </div>
+            <div class="legal-block-en">
+                <div class="legal-title">Basic information on data protection:</div>
+                Personal data is processed in accordance with GDPR (EU 2016/679), Spanish Organic Law 3/2018 (LOPDGDD), Royal Decree 933/2021, and Organic Law 4/2015 on Citizen Security solely to comply with mandatory guest registration obligations.
             </div>
         </div>
     </form>
@@ -279,7 +289,19 @@
 
 <script>
     const URL_CONECTOR = "https://script.google.com/macros/s/AKfycbzPWVx3TQHt_cwXGjKb3cQNVL-Y3qtkX8ut_uctftg-rODWcKxdLizJGkVY-rlfAVNYwg/exec";
-    const CODIGO_ESTABLECIMIENTO_SES = "CAMBIAR_POR_TU_CODIGO";
+
+    // Datos fijos del establecimiento
+    const ESTABLECIMIENTO = {
+        nif: "28906787L",
+        nombre: "Calle Galicia, 8",
+        nra: "ESFCTU0000410320000049830000000000000000VFT/SE/000880",
+        municipio: "Sevilla",
+        provincia: "Sevilla"
+    };
+
+    // Fecha de entrada por defecto (hoy)
+    const fieldEntrada = document.getElementById('field-entrada');
+    fieldEntrada.value = new Date().toISOString().slice(0, 10);
 
     const accToggle = document.getElementById('accordion-toggle');
     const accContent = document.getElementById('accordion-content');
@@ -421,36 +443,138 @@
         });
     }
 
+    function fmtFecha(f) {
+        if (!f || !f.includes('-')) return f || '---';
+        const [y, m, d] = f.split('-');
+        return `${d}/${m}/${y}`;
+    }
+
     function generarPDF(payload) {
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF({ unit: 'mm', format: 'a4' });
-        doc.setFontSize(15);
-        doc.text("PARTE OFICIAL DE ENTRADA - RD 933/2021", 15, 20);
+
+        // Márgenes amplios y centrado en A4 (210 x 297 mm)
+        const marginX = 22;
+        const pageW = 210;
+        const contentW = pageW - marginX * 2;
+        let y = 24;
+
+        // Cabecera ANEXO
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.text("ANEXO", pageW / 2, y, { align: 'center' });
+        doc.setFontSize(9.5);
+        doc.text("Modelo de parte de entrada de viajeros.", pageW / 2, y + 5.5, { align: 'center' });
+        doc.text("Hoja-registro", pageW / 2, y + 10.5, { align: 'center' });
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.text("(Rellenar con mayúsculas)", pageW / 2, y + 15.2, { align: 'center' });
+
+        y += 23;
+        doc.setFont('helvetica', 'bold');
         doc.setFontSize(10);
-        let y = 32;
-        const campos = [
-            ["Nombre", payload.Nombre],
-            ["Primer Apellido", payload.Primer_Apellido],
-            ["Segundo Apellido", payload.Segundo_Apellido || "---"],
-            ["Sexo", payload.Sexo],
-            ["Fecha Nacimiento", payload.Fecha_Nacimiento],
-            ["Nacionalidad", payload.Nacionalidad],
-            ["Tipo Documento", payload.Tipo_Documento],
-            ["Nº Documento", payload.Numero_Documento],
-            ["Fecha Expedición", payload.Fecha_Expedicion_Documento],
-            ["Nº Soporte", payload.Numero_Soporte || "---"],
-            ["Dirección", payload.Direccion_Habitual],
-            ["Teléfono", payload.Telefono],
-            ["Fecha Firma", payload.Fecha_Firma]
+        doc.text("Datos del establecimiento", pageW / 2, y, { align: 'center' });
+        doc.line(pageW / 2 - 24, y + 1.2, pageW / 2 + 24, y + 1.2);
+
+        y += 9;
+        doc.setFontSize(9.5);
+        doc.setFont('helvetica', 'bold');
+        doc.text("NIF:", marginX, y);
+        doc.setFont('helvetica', 'normal');
+        doc.text(ESTABLECIMIENTO.nif, marginX + 16, y);
+
+        doc.setFont('helvetica', 'bold');
+        doc.text("Parte nº:", pageW - marginX - 38, y);
+        doc.line(pageW - marginX - 20, y + 0.5, pageW - marginX, y + 0.5);
+
+        y += 6.5;
+        doc.setFont('helvetica', 'bold');
+        doc.text("Nombre del establecimiento:", marginX, y);
+        doc.setFont('helvetica', 'normal');
+        doc.text(ESTABLECIMIENTO.nombre.toUpperCase(), marginX + 52, y);
+
+        y += 6.5;
+        doc.setFont('helvetica', 'bold');
+        doc.text("NRA:", marginX, y);
+        doc.setFont('helvetica', 'normal');
+        const nraLines = doc.splitTextToSize(ESTABLECIMIENTO.nra, contentW - 18);
+        doc.text(nraLines, marginX + 16, y);
+        y += (nraLines.length - 1) * 4.5;
+
+        y += 6.5;
+        doc.setFont('helvetica', 'bold');
+        doc.text("Municipio:", marginX, y);
+        doc.setFont('helvetica', 'normal');
+        doc.text(ESTABLECIMIENTO.municipio.toUpperCase(), marginX + 24, y);
+
+        y += 6.5;
+        doc.setFont('helvetica', 'bold');
+        doc.text("Provincia:", marginX, y);
+        doc.setFont('helvetica', 'normal');
+        doc.text(ESTABLECIMIENTO.provincia.toUpperCase(), marginX + 24, y);
+        doc.setFont('helvetica', 'italic');
+        doc.setFontSize(8.5);
+        doc.text("Sello del establecimiento", pageW - marginX - 26, y + 4, { align: 'center' });
+
+        // Datos del viajero
+        y += 14;
+        doc.setFont('helvetica', 'bolditalic');
+        doc.setFontSize(10.5);
+        doc.text("DATOS DEL VIAJERO", marginX, y);
+        doc.setDrawColor(0);
+        doc.line(marginX, y + 2, pageW - marginX, y + 2);
+
+        y += 8.5;
+        doc.setFontSize(9.5);
+        const filasViajero = [
+            ["Núm de documento de identidad:", (payload.Numero_Documento || "").toUpperCase()],
+            ["Tipo de documento (1):", (payload.Tipo_Documento || "").toUpperCase()],
+            ["Fecha expedición del documento (5):", fmtFecha(payload.Fecha_Expedicion_Documento)],
+            ["Nº soporte (DNI):", (payload.Numero_Soporte || "---").toUpperCase()],
+            ["Primer apellido:", (payload.Primer_Apellido || "").toUpperCase()],
+            ["Segundo apellido:", (payload.Segundo_Apellido || "---").toUpperCase()],
+            ["Nombre:", (payload.Nombre || "").toUpperCase()],
+            ["Sexo (2):", (payload.Sexo || "").toUpperCase()],
+            ["Fecha de nacimiento (3):", fmtFecha(payload.Fecha_Nacimiento)],
+            ["País de nacionalidad (4):", (payload.Nacionalidad || "").toUpperCase()],
+            ["Dirección habitual:", (payload.Direccion_Habitual || "").toUpperCase()],
+            ["Teléfono de contacto:", (payload.Telefono || "").toUpperCase()],
+            ["Fecha de entrada (5):", fmtFecha(payload.Fecha_Entrada)]
         ];
-        campos.forEach(([k, v]) => {
-            doc.text(`${k}: ${v}`, 15, y);
-            y += 7;
+
+        filasViajero.forEach(([label, val]) => {
+            doc.setFont('helvetica', 'bold');
+            doc.text(label, marginX, y);
+            doc.setFont('helvetica', 'normal');
+            const valLines = doc.splitTextToSize(String(val || "---"), contentW - 76);
+            doc.text(valLines, marginX + 74, y);
+            y += Math.max(6.2, valLines.length * 4.6);
         });
+
+        // Firma
+        y += 8;
+        const boxW = 92;
+        const boxH = 30;
+        const boxX = (pageW - boxW) / 2;
+        doc.rect(boxX, y, boxW, boxH);
         if (payload.firma_base64) {
-            doc.text("Firma del viajero:", 15, y + 4);
-            doc.addImage(payload.firma_base64, 'PNG', 15, y + 8, 80, 32);
+            doc.addImage(payload.firma_base64, 'PNG', boxX + 6, y + 3, boxW - 12, boxH - 6);
         }
+        y += boxH + 6;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.text("Firma del viajero", pageW / 2, y, { align: 'center' });
+
+        // Texto legal actualizado
+        y += 14;
+        doc.setDrawColor(120);
+        doc.line(marginX, y - 4, pageW - marginX, y - 4);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7.6);
+        const legal = "La recogida y tratamiento de datos se realizará de acuerdo con el Reglamento (UE) 2016/679 (RGPD), la Ley Orgánica 3/2018 (LOPDGDD), el Real Decreto 933/2021 y al amparo de lo dispuesto en la Ley Orgánica 4/2015 de Protección de la Seguridad Ciudadana.";
+        const legalLines = doc.splitTextToSize(legal, contentW);
+        doc.text(legalLines, marginX, y);
+
         const nombreArchivo = `parte_${payload.Primer_Apellido}_${payload.Numero_Documento}.pdf`.toLowerCase().replace(/[^a-z0-9_.-]/g, '_');
         doc.save(nombreArchivo);
     }
@@ -458,17 +582,25 @@
     function generarXMLBorradorSES(payload) {
         const esc = s => String(s || '').replace(/[<>&'"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&apos;','"':'&quot;'}[c]));
         const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<comunicacion codigoEstablecimiento="${esc(CODIGO_ESTABLECIMIENTO_SES)}" normativa="RD933_2021">
+<comunicacion normativa="RD933_2021">
+  <establecimiento>
+    <nif>${esc(ESTABLECIMIENTO.nif)}</nif>
+    <nombre>${esc(ESTABLECIMIENTO.nombre)}</nombre>
+    <nra>${esc(ESTABLECIMIENTO.nra)}</nra>
+    <municipio>${esc(ESTABLECIMIENTO.municipio)}</municipio>
+    <provincia>${esc(ESTABLECIMIENTO.provincia)}</provincia>
+  </establecimiento>
   <persona>
-    <nombre>${esc(payload.Nombre)}</nombre>
-    <apellido1>${esc(payload.Primer_Apellido)}</apellido1>
-    <apellido2>${esc(payload.Segundo_Apellido)}</apellido2>
-    <sexo>${esc(payload.Sexo)}</sexo>
+    <nombre>${esc((payload.Nombre || '').toUpperCase())}</nombre>
+    <apellido1>${esc((payload.Primer_Apellido || '').toUpperCase())}</apellido1>
+    <apellido2>${esc((payload.Segundo_Apellido || '').toUpperCase())}</apellido2>
+    <sexo>${esc((payload.Sexo || '').toUpperCase())}</sexo>
     <fechaNacimiento>${esc(payload.Fecha_Nacimiento)}</fechaNacimiento>
-    <nacionalidad>${esc(payload.Nacionalidad)}</nacionalidad>
-    <documento tipo="${esc(payload.Tipo_Documento)}" numero="${esc(payload.Numero_Documento)}" fechaExpedicion="${esc(payload.Fecha_Expedicion_Documento)}" soporte="${esc(payload.Numero_Soporte)}" />
-    <direccion>${esc(payload.Direccion_Habitual)}</direccion>
-    <telefono>${esc(payload.Telefono)}</telefono>
+    <nacionalidad>${esc((payload.Nacionalidad || '').toUpperCase())}</nacionalidad>
+    <documento tipo="${esc((payload.Tipo_Documento || '').toUpperCase())}" numero="${esc((payload.Numero_Documento || '').toUpperCase())}" fechaExpedicion="${esc(payload.Fecha_Expedicion_Documento)}" soporte="${esc((payload.Numero_Soporte || '').toUpperCase())}" />
+    <direccion>${esc((payload.Direccion_Habitual || '').toUpperCase())}</direccion>
+    <telefono>${esc((payload.Telefono || '').toUpperCase())}</telefono>
+    <fechaEntrada>${esc(payload.Fecha_Entrada)}</fechaEntrada>
   </persona>
 </comunicacion>`;
         const blob = new Blob([xml], { type: 'application/xml;charset=utf-8' });
@@ -505,6 +637,7 @@
 
             modal.style.display = "none";
             formulario.reset();
+            fieldEntrada.value = new Date().toISOString().slice(0, 10);
             btnLimpiarFirma.click();
             manejarTextoEstado(inputFrontal, statusFrontal);
             manejarTextoEstado(inputReverso, statusReverso);
