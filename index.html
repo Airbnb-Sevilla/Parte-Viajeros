@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- BUILD: 2026-12-23-v10 -->
+<!-- BUILD: 2026-12-23-v12 -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="x-build-version" content="2026-12-23-v10">
+    <meta name="x-build-version" content="2026-12-23-v12">
     <title>Parte de Viajeros - Registro de Huéspedes</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -32,7 +32,7 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
     <div class="w-full max-w-4xl mx-auto px-4 py-6 sm:py-10 flex-grow">
-        <div class="text-right font-mono text-[11px] text-slate-500 mb-2">BUILD: 2026-12-23-v13</div>
+        <div class="text-right font-mono text-[11px] text-slate-500 mb-2">BUILD: 2026-12-23-v12</div>
 
         <header class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-6 relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-500 to-indigo-600"></div>
@@ -45,9 +45,6 @@
                     <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight" data-i18n="title">
                         Parte de entrada de viajeros
                     </h1>
-                    <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl" data-i18n="subtitle">
-                        Rellena con mayúsculas los datos del documento de identidad y firma antes de enviar.
-                    </p>
                 </div>
 
                 <div class="flex items-center bg-slate-100 p-1 rounded-xl self-start shrink-0 border border-slate-200">
@@ -56,14 +53,26 @@
                     <button type="button" id="lang-fr" onclick="setLanguage('fr')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">FR</button>
                 </div>
             </div>
-
-            <div class="mt-5 bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-600 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div><strong class="text-slate-800">NIF:</strong> 28906787L</div>
-                <div><strong class="text-slate-800">Municipio / Provincia:</strong> SEVILLA / SEVILLA</div>
-                <div><strong class="text-slate-800">Establecimiento:</strong> CALLE GALICIA, 8</div>
-                <div class="break-all"><strong class="text-slate-800">NRA:</strong> ESFCTU0000410320000049830000000000000000VFT/SE/000880</div>
-            </div>
         </header>
+
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-6">
+            <div class="flex items-center gap-3 pb-4 mb-6 border-b border-slate-100">
+                <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900" data-i18n="sec_property">Datos de la Propiedad</h2>
+                    <p class="text-xs text-slate-500" data-i18n="sec_property_sub">Información permanente del alojamiento</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 text-sm sm:text-base text-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div><strong class="text-slate-900">NIF:</strong> 28906787L</div>
+                <div><strong class="text-slate-900" data-i18n="lbl_muni_prov">Municipio / Provincia:</strong> SEVILLA / SEVILLA</div>
+                <div><strong class="text-slate-900" data-i18n="lbl_est">Establecimiento:</strong> CALLE GALICIA, 8</div>
+                <div class="break-all"><strong class="text-slate-900">NRA:</strong> ESFCTU0000410320000049830000000000000000VFT/SE/000880</div>
+            </div>
+        </section>
 
         <form id="traveler-form" class="space-y-6" novalidate>
             <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
@@ -241,7 +250,10 @@
             es: {
                 badge: "RD 933/2021 · Anexo Hoja-Registro",
                 title: "Parte de entrada de viajeros",
-                subtitle: "Rellena con mayúsculas los datos del documento de identidad y firma antes de enviar.",
+                sec_property: "Datos de la Propiedad",
+                sec_property_sub: "Información permanente del alojamiento",
+                lbl_muni_prov: "Municipio / Provincia:",
+                lbl_est: "Establecimiento:",
                 sec_traveler: "Datos del viajero",
                 sec_traveler_sub: "Campos del modelo oficial de parte de entrada",
                 lbl_doc_num: "Núm de documento de identidad *",
@@ -271,8 +283,11 @@
             },
             en: {
                 badge: "RD 933/2021 · Guest Registration",
-                title: "Traveler check-in report",
-                subtitle: "Fill in ID details in capital letters and sign before submitting.",
+                title: "Parte de entrada de viajeros",
+                sec_property: "Property Details",
+                sec_property_sub: "Permanent accommodation details",
+                lbl_muni_prov: "Municipality / Province:",
+                lbl_est: "Establishment:",
                 sec_traveler: "Traveler details",
                 sec_traveler_sub: "Official check-in form fields",
                 lbl_doc_num: "ID / Passport number *",
@@ -302,8 +317,11 @@
             },
             fr: {
                 badge: "RD 933/2021 · Fiche d'entrée",
-                title: "Fiche d'entrée des voyageurs",
-                subtitle: "Saisissez les données en majuscules et signez avant l'envoi.",
+                title: "Parte de entrada de viajeros",
+                sec_property: "Données de la Propriété",
+                sec_property_sub: "Informations permanentes de l'hébergement",
+                lbl_muni_prov: "Commune / Province :",
+                lbl_est: "Établissement :",
                 sec_traveler: "Données du voyageur",
                 sec_traveler_sub: "Champs du formulaire officiel",
                 lbl_doc_num: "Numéro de document *",
@@ -452,7 +470,6 @@
             return true;
         }
 
-        // PDF 100% Helvetica (sin serifa), márgenes amplios y firma sin marco
         function buildPdfDoc(p, firmaDataUrl) {
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF({ unit: "mm", format: "a4" });
