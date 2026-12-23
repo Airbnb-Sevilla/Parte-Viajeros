@@ -133,11 +133,16 @@
     <p class="text-center text-xs text-slate-400 mt-6" data-i18n="footer">
       Los datos se transmiten directamente a la propiedad para cumplir con la normativa vigente de registro de viajeros en España.
     </p>
+    <!-- Marca provisional para verificar caché de GitHub Pages -->
+    <p id="build-badge" class="text-center text-[11px] font-mono text-slate-400/80 mt-1">
+      Build: 2026-12-23-apps-script-v1
+    </p>
   </div>
 
   <script>
     const TARGET_EMAIL = "info@algarcia.es";
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwlz9AINJjpgmWPzdahKY3JcOjhlAzuvC21JcsGBfBQmIs38n-mfsnuJ-a1crAbniscvw/exec";
+    const APPS_SCRIPT_URL = "PEGA_AQUI_TU_URL_EXEC_DE_APPS_SCRIPT";
+    const BUILD_TAG = "2026-12-23-apps-script-v1";
     let currentLang = "es";
     let guestCount = 0;
 
@@ -541,6 +546,7 @@
       }
     });
 
+    document.getElementById("build-badge").textContent = `Build: ${BUILD_TAG}`;
     addGuest();
     resizeCanvas();
   </script>
