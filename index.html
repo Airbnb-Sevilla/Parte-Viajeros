@@ -585,15 +585,15 @@
         });
     }
 
-    function generarPdfPlantillaBase64(p, firmaDataUrl) {
+        function generarPdfPlantillaBase64(p, firmaDataUrl) {
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF({ unit: "mm", format: "a4" });
         const pageW = 210;
-        const m = 18;
+        const m = 30; // Mucho más margen lateral (30 mm izq / 30 mm der)
         const contentW = pageW - m * 2;
-        let y = 20;
+        let y = 28; // Un poco más de margen superior
 
-        // Cabecera centrada
+        // Cabecera centrada (todo Helvetica)
         doc.setTextColor(0, 0, 0);
         doc.setFont("helvetica", "bold");
         doc.setFontSize(10.5);
@@ -619,55 +619,56 @@
         doc.line(pageW / 2 - estW / 2, y + 1.2, pageW / 2 + estW / 2, y + 1.2);
         y += 10;
 
-        const rightLabelX = pageW - m - 36;
-        const rightLineX = pageW - m - 18;
-        doc.setFontSize(8.8);
+        const rightLabelX = pageW - m - 34;
+        const rightLineX = pageW - m - 17;
+        doc.setFontSize(8.6);
 
         // Fila 1: NIF + Parte nº
         doc.setFont("helvetica", "bold");
         doc.text("NIF:", m, y);
         doc.setFont("helvetica", "normal");
-        doc.text(ESTABLECIMIENTO.nif, m + 18, y);
+        doc.text(ESTABLECIMIENTO.nif, m + 17, y);
         doc.setFont("helvetica", "bold");
         doc.text("Parte nº:", rightLabelX, y);
         doc.line(rightLineX, y + 0.5, pageW - m, y + 0.5);
-        y += 6.2;
+        y += 6;
 
         // Fila 2: Nombre del establecimiento
         doc.setFont("helvetica", "bold");
         doc.text("Nombre del establecimiento:", m, y);
         doc.setFont("helvetica", "normal");
-        doc.text(ESTABLECIMIENTO.nombre, m + 53, y);
-        y += 6.2;
+        doc.text(ESTABLECIMIENTO.nombre, m + 51, y);
+        y += 6;
 
-        // Fila 3: NRA
+        // Fila 3: NRA (ajustado al ancho con margen amplio)
         doc.setFont("helvetica", "bold");
         doc.text("NRA:", m, y);
         doc.setFont("helvetica", "normal");
-        doc.setFontSize(8.2);
-        doc.text(ESTABLECIMIENTO.nra, m + 18, y);
-        doc.setFontSize(8.8);
-        y += 6.2;
+        doc.setFontSize(7.1);
+        const nraLines = doc.splitTextToSize(ESTABLECIMIENTO.nra, contentW - 17);
+        doc.text(nraLines, m + 17, y);
+        y += nraLines.length * 4.2 + 2;
+        doc.setFontSize(8.6);
 
         // Fila 4: Municipio
         doc.setFont("helvetica", "bold");
         doc.text("Municipio:", m, y);
         doc.setFont("helvetica", "normal");
-        doc.text(ESTABLECIMIENTO.municipio, m + 26, y);
-        y += 6.2;
+        doc.text(ESTABLECIMIENTO.municipio, m + 25, y);
+        y += 6;
 
         // Fila 5: Provincia + Sello del establecimiento
         doc.setFont("helvetica", "bold");
         doc.text("Provincia:", m, y);
         doc.setFont("helvetica", "normal");
-        doc.text(ESTABLECIMIENTO.provincia, m + 26, y);
-        doc.setFont("helvetica", "italic");
-        doc.setFontSize(8.3);
+        doc.text(ESTABLECIMIENTO.provincia, m + 25, y);
+        doc.setFont("helvetica", "oblique");
+        doc.setFontSize(8.2);
         doc.text("Sello del establecimiento", pageW - m, y + 5.5, { align: "right" });
-        y += 14;
+        y += 13;
 
-        // Sección DATOS DEL VIAJERO
-        doc.setFont("helvetica", "bold italic");
+        // Sección DATOS DEL VIAJERO (sin serifa)
+        doc.setFont("helvetica", "boldoblique");
         doc.setFontSize(9.5);
         doc.text("DATOS DEL VIAJERO", m, y);
         y += 2.2;
@@ -691,29 +692,29 @@
             ["Fecha de entrada (5):", fmtDate(p.Fecha_Entrada)]
         ];
 
-        const valX = m + 68;
-        doc.setFontSize(8.8);
+        const valX = m + 64;
+        doc.setFontSize(8.6);
         viajeroRows.forEach(([label, val]) => {
             doc.setFont("helvetica", "bold");
             doc.text(label, m, y);
             doc.setFont("helvetica", "normal");
             doc.text(String(val || ""), valX, y);
-            y += 6.2;
+            y += 5.9;
         });
 
-        y += 10;
+        y += 9;
 
         // Firma centrada SIN borde/recuadro
         if (firmaDataUrl) {
-            const sigW = 68;
-            const sigH = 24;
+            const sigW = 66;
+            const sigH = 22;
             doc.addImage(firmaDataUrl, "PNG", (pageW - sigW) / 2, y, sigW, sigH);
-            y += sigH + 3.5;
+            y += sigH + 3.2;
         } else {
-            y += 24;
+            y += 22;
         }
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(8.8);
+        doc.setFontSize(8.6);
         doc.text("Firma del viajero", pageW / 2, y, { align: "center" });
 
         // Línea y pie legal inferior
@@ -721,7 +722,7 @@
         doc.setLineWidth(0.35);
         doc.line(m, footerY, pageW - m, footerY);
         doc.setFont("helvetica", "normal");
-        doc.setFontSize(7.4);
+        doc.setFontSize(7.3);
         const legal = "La recogida y tratamiento de datos se realizará de acuerdo con el Reglamento (UE) 2016/679 (RGPD), la Ley Orgánica 3/2018 (LOPDGDD), el Real Decreto 933/2021 y al amparo de lo dispuesto en la Ley Orgánica 4/2015 de Protección de la Seguridad Ciudadana.";
         doc.text(doc.splitTextToSize(legal, contentW), m, footerY + 4.5);
 
