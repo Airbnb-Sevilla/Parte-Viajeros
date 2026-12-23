@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro de Viajeros / Guest Registration</title>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -468,6 +469,62 @@
         });
     }
 
+    function generarPdfBase64(payload) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        let y = 16;
+
+        doc.setFontSize(14);
+        doc.text("Ficha de Registro Oficial de Entrada", 14, y);
+        y += 10;
+
+        doc.setFontSize(10);
+        const filas = [
+            ["Nombre", payload.Nombre],
+            ["Primer Apellido", payload.Primer_Apellido],
+            ["Segundo Apellido", payload.Segundo_Apellido],
+            ["Sexo", payload.Sexo],
+            ["Fecha Nacimiento", payload.Fecha_Nacimiento],
+            ["Nacionalidad", payload.Nacionalidad],
+            ["Documento", `${payload.Tipo_Documento || ""} ${payload.Numero_Documento || ""}`.trim()],
+            ["Fecha Expedicion", payload.Fecha_Expedicion_Documento],
+            ["Num. Soporte", payload.Numero_Soporte],
+            ["Fecha Entrada", payload.Fecha_Entrada],
+            ["Fecha Salida", payload.Fecha_Salida],
+            ["Personas", payload.Num_Personas],
+            ["Referencia", payload.Referencia_Reserva],
+            ["Direccion", payload.Direccion_Habitual],
+            ["Codigo Postal", payload.Codigo_Postal],
+            ["Municipio INE", payload.Codigo_Municipio],
+            ["Telefono", payload.Telefono],
+            ["Correo", payload.Correo],
+            ["Fecha Firma", payload.Fecha_Firma]
+        ];
+
+        filas.forEach(([etiqueta, valor]) => {
+            if (y > 265) {
+                doc.addPage();
+                y = 16;
+            }
+            doc.text(`${etiqueta}: ${valor || "---"}`, 14, y);
+            y += 7;
+        });
+
+        if (payload.firma_base64) {
+            if (y > 220) {
+                doc.addPage();
+                y = 16;
+            }
+            y += 4;
+            doc.text("Firma del viajero:", 14, y);
+            y += 4;
+            doc.addImage(payload.firma_base64, "PNG", 14, y, 80, 35);
+        }
+
+        const dataUri = doc.output("datauristring");
+        return dataUri.split(",")[1] || "";
+    }
+
     btnEnviarFinal.addEventListener('click', async () => {
         btnEnviarFinal.disabled = true;
         btnEnviarFinal.textContent = "Enviando... Sending...";
@@ -479,6 +536,7 @@
 
             payload.firma_base64 = canvas.toDataURL('image/png');
             payload.Fecha_Firma = new Date().toISOString();
+            payload.pdf_base64 = generarPdfBase64(payload);
             payload.adjunto_frontal_base64 = datosFrontal.base64;
             payload.adjunto_frontal_nombre = datosFrontal.name;
             payload.adjunto_frontal_tipo = datosFrontal.type;
