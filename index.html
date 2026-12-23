@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- BUILD: 2026-12-23-v21 -->
+<!-- BUILD: 2026-12-23-v22 -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="x-build-version" content="2026-12-23-v21">
-    <title>Parte de Viajeros - Registro de Huéspedes</title>
+    <meta name="x-build-version" content="2026-12-23-v22">
+    <title>Parte de entrada de viajeros - Registro de Huéspedes</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -89,7 +89,7 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
     <div class="w-full max-w-4xl mx-auto px-4 py-6 sm:py-10 flex-grow">
-        <div class="text-right font-mono text-[11px] text-slate-500 mb-2">BUILD: 2026-12-23-v21</div>
+        <div class="text-right font-mono text-[11px] text-slate-500 mb-2">BUILD: 2026-12-23-v22</div>
 
         <header class="px-2 py-4 sm:py-6 mb-6">
             <div class="flex flex-col items-center text-center">
@@ -101,7 +101,7 @@
                     Parte de entrada de viajeros
                 </h1>
 
-                <div class="flex items-center bg-white/80 p-1 rounded-xl mt-4">
+                <div class="flex flex-wrap items-center justify-center bg-white/80 p-1 rounded-xl mt-4 gap-0.5">
                     <button type="button" id="lang-es" onclick="setLanguage('es')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm">
                         <svg class="flag-svg" viewBox="0 0 3 2" aria-hidden="true">
                             <rect width="3" height="2" fill="#AA151B"/>
@@ -126,6 +126,22 @@
                             <rect x="2" width="1" height="2" fill="#EF4135"/>
                         </svg>
                         <span>FR</span>
+                    </button>
+                    <button type="button" id="lang-de" onclick="setLanguage('de')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
+                        <svg class="flag-svg" viewBox="0 0 5 3" aria-hidden="true">
+                            <rect width="5" height="1" fill="#000000"/>
+                            <rect y="1" width="5" height="1" fill="#DD0000"/>
+                            <rect y="2" width="5" height="1" fill="#FFCE00"/>
+                        </svg>
+                        <span>DE</span>
+                    </button>
+                    <button type="button" id="lang-nl" onclick="setLanguage('nl')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
+                        <svg class="flag-svg" viewBox="0 0 3 2" aria-hidden="true">
+                            <rect width="3" height="0.67" fill="#AE1C28"/>
+                            <rect y="0.67" width="3" height="0.67" fill="#FFFFFF"/>
+                            <rect y="1.33" width="3" height="0.67" fill="#21468B"/>
+                        </svg>
+                        <span>NL</span>
                     </button>
                 </div>
             </div>
@@ -394,11 +410,38 @@
                 regionHint: "Département/région et pays",
                 phonePh: "+33 6 12 34 56 78",
                 phoneHint: "Avec indicatif pays (ex. +33...)"
+            },
+            de: {
+                nationality: "DEUTSCHLAND",
+                streetPh: "ALEXANDERPLATZ 1",
+                streetHint: "Straße und Hausnummer",
+                cpPh: "10178",
+                cpHint: "Postleitzahl (z. B. 10178)",
+                cityPh: "BERLIN",
+                cityHint: "Wohnort",
+                regionPh: "BERLIN, DEUTSCHLAND",
+                regionHint: "Bundesland und Land",
+                phonePh: "+49 151 23456789",
+                phoneHint: "Mit Landesvorwahl (z. B. +49...)"
+            },
+            nl: {
+                nationality: "NEDERLAND",
+                streetPh: "KEIZERSGRACHT 123",
+                streetHint: "Straat, huisnummer en toevoeging",
+                cpPh: "1015 CJ",
+                cpHint: "Postcode (bijv. 1015 CJ)",
+                cityPh: "AMSTERDAM",
+                cityHint: "Woonplaats",
+                regionPh: "NOORD-HOLLAND, NEDERLAND",
+                regionHint: "Provincie en land",
+                phonePh: "+31 6 12345678",
+                phoneHint: "Met landcode (bijv. +31...)"
             }
         };
 
         const i18n = {
             es: {
+                page_title: "Parte de entrada de viajeros - Registro de Huéspedes",
                 badge: "RD 933/2021 · Anexo Hoja-Registro",
                 title: "Parte de entrada de viajeros",
                 sec_property: "Datos de la Propiedad",
@@ -437,11 +480,19 @@
                 btn_pdf: "Descargar PDF",
                 btn_pdf_sub: "para el huésped",
                 btn_send: "Enviar parte",
-                btn_send_sub: "al propietario"
+                btn_send_sub: "al propietario",
+                err_dni: "El DNI debe tener 8 números y 1 letra válida (ej. 12345678A).",
+                err_nie: "El NIE debe tener X/Y/Z, 7 números y 1 letra válida.",
+                err_pas: "Revisa el número de pasaporte (6 a 15 caracteres).",
+                err_phone: "Introduce un teléfono válido, preferiblemente con prefijo (ej. +34 600123456).",
+                err_sig: "Falta la firma del viajero.",
+                pdf_ok: "PDF descargado.",
+                send_ok: "Parte enviado correctamente."
             },
             en: {
+                page_title: "Guest entry registration - Traveler Report",
                 badge: "RD 933/2021 · Anexo Hoja-Registro",
-                title: "Parte de entrada de viajeros",
+                title: "Guest entry registration",
                 sec_property: "Property Details",
                 lbl_muni_prov: "Municipality / Province:",
                 lbl_est: "Establishment:",
@@ -478,11 +529,19 @@
                 btn_pdf: "Download PDF",
                 btn_pdf_sub: "for the guest",
                 btn_send: "Send report",
-                btn_send_sub: "to the owner"
+                btn_send_sub: "to the owner",
+                err_dni: "Spanish DNI must have 8 digits and 1 valid letter (e.g. 12345678A).",
+                err_nie: "Spanish NIE must have X/Y/Z, 7 digits and 1 valid letter.",
+                err_pas: "Please check the passport number (6 to 15 characters).",
+                err_phone: "Enter a valid phone number, ideally with country code (e.g. +34 600123456).",
+                err_sig: "Traveler signature is missing.",
+                pdf_ok: "PDF downloaded.",
+                send_ok: "Report sent successfully."
             },
             fr: {
+                page_title: "Fiche d'entrée des voyageurs - Enregistrement",
                 badge: "RD 933/2021 · Anexo Hoja-Registro",
-                title: "Parte de entrada de viajeros",
+                title: "Fiche d'entrée des voyageurs",
                 sec_property: "Données de la Propriété",
                 lbl_muni_prov: "Commune / Province :",
                 lbl_est: "Établissement :",
@@ -519,7 +578,112 @@
                 btn_pdf: "Télécharger PDF",
                 btn_pdf_sub: "pour l'hôte",
                 btn_send: "Envoyer",
-                btn_send_sub: "au propriétaire"
+                btn_send_sub: "au propriétaire",
+                err_dni: "Le DNI doit comporter 8 chiffres et 1 lettre valide (ex. 12345678A).",
+                err_nie: "Le NIE doit comporter X/Y/Z, 7 chiffres et 1 lettre valide.",
+                err_pas: "Vérifiez le numéro de passeport (6 à 15 caractères).",
+                err_phone: "Saisissez un numéro valide, avec indicatif pays (ex. +34 600123456).",
+                err_sig: "La signature du voyageur est manquante.",
+                pdf_ok: "PDF téléchargé.",
+                send_ok: "Fiche envoyée avec succès."
+            },
+            de: {
+                page_title: "Meldeschein für Reisende - Gasteregistrierung",
+                badge: "RD 933/2021 · Anexo Hoja-Registro",
+                title: "Meldeschein für Reisende",
+                sec_property: "Objektdaten",
+                lbl_muni_prov: "Gemeinde / Provinz:",
+                lbl_est: "Unterkunft:",
+                sec_traveler: "Angaben zum Gast",
+                lbl_doc_num: "Ausweis- / Passnummer *",
+                lbl_doc_type: "Dokumenttyp (1) *",
+                lbl_issue_date: "Ausstellungsdatum *",
+                lbl_support: "DNI-Trägernr. (nur Spanier)",
+                hint_support: "Optional; nur spanischer DNI",
+                hint_doc_dni: "8 Ziffern + 1 Buchstabe (z. B. 12345678A)",
+                hint_doc_nie: "X/Y/Z + 7 Ziffern + Buchstabe (z. B. X1234567L)",
+                hint_doc_pas: "6 bis 15 alphanumerische Zeichen",
+                lbl_surname1: "Erster Nachname *",
+                lbl_surname2: "Zweiter Nachname",
+                lbl_name: "Vorname *",
+                lbl_sex: "Geschlecht (2) *",
+                sex_m: "M (Männlich)",
+                sex_f: "F (Weiblich)",
+                lbl_dob: "Geburtsdatum (3) *",
+                lbl_nat: "Staatsangehörigkeit (4) *",
+                lbl_street: "Straße und Hausnummer *",
+                lbl_cp: "Postleitzahl *",
+                lbl_city: "Stadt / Gemeinde *",
+                lbl_region: "Provinz / Land *",
+                lbl_phone: "Telefonnummer *",
+                lbl_checkin: "Anreisedatum (5) *",
+                sec_docs: "Ausweisdokumente",
+                doc_front: "Vorderseite / Passseite",
+                doc_back: "Rückseite des Dokuments",
+                sec_sig: "Unterschrift des Gastes",
+                btn_clear: "Löschen",
+                sig_placeholder: "Hier unterschreiben...",
+                privacy: "Die Erhebung und Verarbeitung der Daten erfolgt gemäß DSGVO (EU) 2016/679, LOPDGDD 3/2018, Königlichem Dekret 933/2021 und Gesetz 4/2015.",
+                btn_pdf: "PDF herunterladen",
+                btn_pdf_sub: "für den Gast",
+                btn_send: "Meldung senden",
+                btn_send_sub: "an den Eigentümer",
+                err_dni: "Der DNI muss 8 Ziffern und 1 gültigen Buchstaben enthalten (z. B. 12345678A).",
+                err_nie: "Die NIE muss X/Y/Z, 7 Ziffern und 1 gültigen Buchstaben enthalten.",
+                err_pas: "Bitte Passnummer prüfen (6 bis 15 Zeichen).",
+                err_phone: "Bitte gültige Telefonnummer mit Vorwahl angeben (z. B. +34 600123456).",
+                err_sig: "Die Unterschrift des Gastes fehlt.",
+                pdf_ok: "PDF heruntergeladen.",
+                send_ok: "Meldung erfolgreich gesendet."
+            },
+            nl: {
+                page_title: "Aangifte van binnenkomst van reizigers - Registratie",
+                badge: "RD 933/2021 · Anexo Hoja-Registro",
+                title: "Aangifte van binnenkomst van reizigers",
+                sec_property: "Gegevens van de accommodatie",
+                lbl_muni_prov: "Gemeente / Provincie:",
+                lbl_est: "Accommodatie:",
+                sec_traveler: "Gegevens van de reiziger",
+                lbl_doc_num: "ID- / Paspoortnummer *",
+                lbl_doc_type: "Type document (1) *",
+                lbl_issue_date: "Datum van uitgifte *",
+                lbl_support: "DNI-steunnummer (alleen Spanjaarden)",
+                hint_support: "Optioneel; alleen Spaanse DNI",
+                hint_doc_dni: "8 cijfers + 1 letter (bijv. 12345678A)",
+                hint_doc_nie: "X/Y/Z + 7 cijfers + letter (bijv. X1234567L)",
+                hint_doc_pas: "6 tot 15 alfanumerieke tekens",
+                lbl_surname1: "Eerste achternaam *",
+                lbl_surname2: "Tweede achternaam",
+                lbl_name: "Voornaam *",
+                lbl_sex: "Geslacht (2) *",
+                sex_m: "M (Mannelijk)",
+                sex_f: "F (Vrouwelijk)",
+                lbl_dob: "Geboortedatum (3) *",
+                lbl_nat: "Nationaliteit (4) *",
+                lbl_street: "Straat en huisnummer *",
+                lbl_cp: "Postcode *",
+                lbl_city: "Stad / Gemeente *",
+                lbl_region: "Provincie / Land *",
+                lbl_phone: "Telefoonnummer *",
+                lbl_checkin: "Aankomstdatum (5) *",
+                sec_docs: "Identiteitsdocumenten",
+                doc_front: "Voorzijde / Paspoortpagina",
+                doc_back: "Achterzijde van document",
+                sec_sig: "Handtekening van de reiziger",
+                btn_clear: "Wissen",
+                sig_placeholder: "Teken hier...",
+                privacy: "Gegevensverzameling en -verwerking voldoen aan AVG (EU) 2016/679, LOPDGDD 3/2018, Koninklijk Besluit 933/2021 en Wet 4/2015.",
+                btn_pdf: "PDF downloaden",
+                btn_pdf_sub: "voor de gast",
+                btn_send: "Verzenden",
+                btn_send_sub: "naar de eigenaar",
+                err_dni: "Een DNI moet 8 cijfers en 1 geldige letter bevatten (bijv. 12345678A).",
+                err_nie: "Een NIE moet X/Y/Z, 7 cijfers en 1 geldige letter bevatten.",
+                err_pas: "Controleer het paspoortnummer (6 tot 15 tekens).",
+                err_phone: "Vul een geldig telefoonnummer in met landcode (bijv. +34 600123456).",
+                err_sig: "De handtekening van de reiziger ontbreekt.",
+                pdf_ok: "PDF gedownload.",
+                send_ok: "Aangifte succesvol verzonden."
             }
         };
 
@@ -541,9 +705,11 @@
         function detectPresetFromNationality(raw) {
             const v = String(raw || "").trim().toUpperCase();
             if (!v) return null;
-            if (["ESPAÑA", "ESPANA", "SPAIN", "ESPAGNE"].some(k => v.includes(k))) return "es";
-            if (["FRANCE", "FRANCIA", "FRENCH"].some(k => v.includes(k))) return "fr";
-            if (["UK", "UNITED KINGDOM", "REINO UNIDO", "BRITAIN", "ENGLAND", "ROYAUME-UNI", "ROYAUME UNI"].some(k => v.includes(k))) return "en";
+            if (["ESPAÑA", "ESPANA", "SPAIN", "ESPAGNE", "SPANIEN", "SPANJE"].some(k => v.includes(k))) return "es";
+            if (["FRANCE", "FRANCIA", "FRENCH", "FRANKREICH", "FRANKRIJK"].some(k => v.includes(k))) return "fr";
+            if (["UK", "UNITED KINGDOM", "REINO UNIDO", "BRITAIN", "ENGLAND", "ROYAUME-UNI", "ROYAUME UNI", "GROSSBRITANNIEN", "VERENIGD KONINKRIJK"].some(k => v.includes(k))) return "en";
+            if (["DEUTSCHLAND", "GERMANY", "ALEMANIA", "ALLEMAGNE", "DUITSLAND"].some(k => v.includes(k))) return "de";
+            if (["NEDERLAND", "NETHERLANDS", "HOLLAND", "PAISES BAJOS", "PAÍSES BAJOS", "PAYS-BAS", "NIEDERLANDE"].some(k => v.includes(k))) return "nl";
             return null;
         }
 
@@ -633,7 +799,8 @@
 
         function setLanguage(lang) {
             currentLang = lang;
-            ["es", "en", "fr"].forEach(l => {
+            document.documentElement.lang = lang;
+            ["es", "en", "fr", "de", "nl"].forEach(l => {
                 const b = document.getElementById("lang-" + l);
                 b.className = l === lang
                     ? "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm"
@@ -643,6 +810,7 @@
                 const k = el.getAttribute("data-i18n");
                 if (i18n[lang][k]) el.textContent = i18n[lang][k];
             });
+            if (i18n[lang].page_title) document.title = i18n[lang].page_title;
 
             const natEl = document.getElementById("Nacionalidad");
             if (!nationalityTouched) {
@@ -769,14 +937,11 @@
             const form = document.getElementById("traveler-form");
             if (!form.checkValidity()) { form.reportValidity(); return false; }
 
+            const t = i18n[currentLang];
             const tipo = document.getElementById("Tipo_Documento").value;
             const docNum = document.getElementById("Numero_Documento").value.trim();
             if (!isValidSpanishDoc(tipo, docNum)) {
-                const msg = tipo === "DNI"
-                    ? "El DNI debe tener 8 números y 1 letra válida (ej. 12345678A)."
-                    : tipo === "NIE"
-                        ? "El NIE debe tener X/Y/Z, 7 números y 1 letra válida."
-                        : "Revisa el número de pasaporte (6 a 15 caracteres).";
+                const msg = tipo === "DNI" ? t.err_dni : tipo === "NIE" ? t.err_nie : t.err_pas;
                 showToast(msg, "warning");
                 document.getElementById("Numero_Documento").focus();
                 return false;
@@ -784,12 +949,12 @@
 
             const phone = document.getElementById("Telefono").value.trim();
             if (!isValidPhone(phone)) {
-                showToast("Introduce un teléfono válido, preferiblemente con prefijo (ej. +34 600123456).", "warning");
+                showToast(t.err_phone, "warning");
                 document.getElementById("Telefono").focus();
                 return false;
             }
 
-            if (!hasSignature) { showToast("Falta la firma del viajero.", "warning"); return false; }
+            if (!hasSignature) { showToast(t.err_sig, "warning"); return false; }
             return true;
         }
 
@@ -916,7 +1081,7 @@
             const firmaDataUrl = canvas.toDataURL("image/png");
             const doc = buildPdfDoc(p, firmaDataUrl);
             doc.save(`Parte_${p.Primer_Apellido}_${p.Numero_Documento}.pdf`);
-            showToast("PDF descargado.", "success");
+            showToast(i18n[currentLang].pdf_ok, "success");
         }
 
         async function submitReport() {
@@ -947,7 +1112,7 @@
                 });
                 const out = JSON.parse(await res.text());
                 if (!res.ok || out.result !== "success") throw new Error(out.message || "Error al enviar.");
-                showToast("Parte enviado correctamente.", "success");
+                showToast(i18n[currentLang].send_ok, "success");
             } catch (err) {
                 showToast("Error: " + err.message, "error");
             } finally {
