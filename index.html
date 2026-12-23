@@ -9,77 +9,129 @@
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
     <style>
         :root {
-            --bg: #f4f6f9;
+            --bg: #eef2f7;
             --card: #ffffff;
             --ink: #0f172a;
             --muted: #64748b;
             --line: #cbd5e1;
-            --accent: #111827;
-            --accent-soft: #eef2ff;
+            --primary: #1d4ed8;
+            --primary-2: #0f172a;
+            --accent-bg: #eff6ff;
             --input-bg: #f8fafc;
         }
         * { box-sizing: border-box; }
         body {
             margin: 0;
-            padding: 20px 14px 48px;
-            background: var(--bg);
+            padding: 18px 14px 52px;
+            background:
+                radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.12), transparent 36%),
+                radial-gradient(circle at 88% 18%, rgba(14, 165, 233, 0.12), transparent 34%),
+                var(--bg);
             color: var(--ink);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             line-height: 1.4;
         }
-        .shell { max-width: 680px; margin: 0 auto; }
+        .shell { max-width: 700px; margin: 0 auto; }
         .build-bar {
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
             font-size: 11px;
-            color: var(--muted);
+            color: #334155;
             text-align: right;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
         .card {
             background: var(--card);
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 28px 24px;
-            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+            border: 1px solid #dbe4ef;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
         }
-        .header {
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 18px;
-            margin-bottom: 22px;
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+            color: #ffffff;
+            padding: 26px 26px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
         }
-        .eyebrow {
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             font-size: 11px;
             font-weight: 700;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: var(--muted);
+            background: rgba(255, 255, 255, 0.16);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
         }
-        h1 { margin: 6px 0 4px; font-size: 24px; letter-spacing: -0.02em; }
-        .subtitle { margin: 0; color: var(--muted); font-size: 14px; }
+        .hero h1 { margin: 0 0 4px; font-size: 23px; letter-spacing: -0.02em; }
+        .hero p { margin: 0; font-size: 13.5px; color: rgba(255, 255, 255, 0.85); }
+        .hero-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.14);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+        }
 
-        .property-banner {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
+        .body-pad { padding: 24px 26px 30px; }
+
+        .property-box {
+            background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+            border: 1px solid #bfdbfe;
+            border-radius: 14px;
             padding: 14px 16px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
             font-size: 12.5px;
         }
-        .property-banner strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+        .property-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
         .property-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
         .property-grid .full { grid-column: 1 / -1; word-break: break-all; }
 
         .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: var(--muted);
-            margin: 24px 0 12px;
+            color: #1e3a8a;
+            margin: 22px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e2e8f0;
         }
         .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-        .field { margin-bottom: 14px; }
+        .field { margin-bottom: 12px; }
         label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+
+        .input-wrap { position: relative; display: flex; align-items: center; }
+        .input-icon {
+            position: absolute;
+            left: 12px;
+            color: #3b82f6;
+            pointer-events: none;
+            display: flex;
+        }
+        .has-icon input, .has-icon select { padding-left: 38px; }
+
         input, select {
             width: 100%;
             padding: 11px 13px;
@@ -87,15 +139,15 @@
             color: var(--ink);
             background: var(--input-bg);
             border: 1px solid var(--line);
-            border-radius: 10px;
-            transition: border-color 0.15s, background 0.15s;
+            border-radius: 11px;
+            transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
         }
         input.upper { text-transform: uppercase; }
         input:focus, select:focus {
             outline: none;
             background: #ffffff;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
         }
 
         .uploads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -104,21 +156,23 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 6px;
             padding: 18px 12px;
-            border: 1.5px dashed var(--line);
-            border-radius: 12px;
+            border: 1.5px dashed #93c5fd;
+            border-radius: 14px;
             background: #f8fafc;
             cursor: pointer;
             text-align: center;
+            transition: all 0.15s;
         }
-        .dropzone:hover { border-color: var(--accent); background: #f1f5f9; }
-        .dropzone span { font-size: 13px; font-weight: 600; }
+        .dropzone:hover { border-color: var(--primary); background: var(--accent-bg); transform: translateY(-1px); }
+        .dropzone span { font-size: 13px; font-weight: 700; color: #0f172a; }
         .file-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; text-align: center; word-break: break-all; }
 
         .sig-wrap {
             background: #f8fafc;
-            border: 1px solid var(--line);
-            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
             padding: 12px;
         }
         #firma-canvas {
@@ -126,8 +180,8 @@
             width: 100%;
             height: 165px;
             background: #ffffff;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            border: 1px solid #dbe4ef;
             touch-action: none;
             cursor: crosshair;
         }
@@ -141,7 +195,7 @@
         }
         .btn-ghost {
             padding: 8px 14px;
-            border-radius: 8px;
+            border-radius: 9px;
             border: 1px solid var(--line);
             background: #ffffff;
             color: var(--ink);
@@ -152,16 +206,17 @@
         .btn-primary {
             width: 100%;
             margin-top: 22px;
-            padding: 14px 20px;
+            padding: 15px 20px;
             border: none;
-            border-radius: 12px;
-            background: var(--accent);
+            border-radius: 13px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
             color: #ffffff;
             font-size: 15px;
             font-weight: 700;
             cursor: pointer;
+            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
         }
-        .btn-primary:hover { background: #1f2937; }
+        .btn-primary:hover { filter: brightness(1.06); }
         .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
         .legal-box {
@@ -174,12 +229,12 @@
         #mensaje-exito {
             display: none;
             margin-bottom: 18px;
-            padding: 16px;
+            padding: 15px;
             border-radius: 12px;
             background: #ecfdf5;
-            border: 1px solid #a7f3d0;
+            border: 1px solid #6ee7b7;
             color: #065f46;
-            font-weight: 600;
+            font-weight: 700;
             text-align: center;
         }
         .modal {
@@ -187,7 +242,8 @@
             position: fixed;
             inset: 0;
             z-index: 1000;
-            background: rgba(15, 23, 42, 0.55);
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(3px);
             padding: 16px;
             overflow-y: auto;
         }
@@ -195,7 +251,7 @@
             max-width: 540px;
             margin: 28px auto;
             background: #ffffff;
-            border-radius: 16px;
+            border-radius: 18px;
             padding: 24px;
         }
         .review-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0 18px; }
@@ -203,139 +259,184 @@
         .review-table td:first-child { font-weight: 600; color: var(--muted); width: 46%; }
         .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
         .modal-actions button { flex: 1; padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer; }
-        .btn-confirm { background: var(--accent); color: #fff; border: none; }
+        .btn-confirm { background: #1d4ed8; color: #fff; border: none; }
 
         @media (max-width: 560px) {
             .grid-2, .uploads, .property-grid { grid-template-columns: 1fr; }
-            .card { padding: 20px 16px; }
+            .hero { padding: 20px 18px; }
+            .body-pad { padding: 18px 16px 24px; }
         }
     </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="icon-passport" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2.5"/>
+            <circle cx="12" cy="10.5" r="3"/>
+            <path d="M7.5 17.5c1.2-1.6 2.8-2.3 4.5-2.3s3.3.7 4.5 2.3"/>
+        </symbol>
+    </defs>
+</svg>
+
 <div class="shell">
     <div class="build-bar">BUILD: 2026-12-23-v7</div>
 
     <div class="card">
-        <div id="mensaje-exito">Parte enviado correctamente. Gracias por su estancia.</div>
-
-        <div class="header">
-            <div class="eyebrow">ANEXO · RD 933/2021</div>
-            <h1>Parte de entrada de viajeros</h1>
-            <p class="subtitle">Hoja-registro (rellenar con mayúsculas)</p>
-        </div>
-
-        <div class="property-banner">
-            <strong>Datos del establecimiento (fijos)</strong>
-            <div class="property-grid">
-                <div>NIF: <b>28906787L</b></div>
-                <div>Municipio: <b>SEVILLA</b></div>
-                <div>Provincia: <b>SEVILLA</b></div>
-                <div>Establecimiento: <b>CALLE GALICIA, 8</b></div>
-                <div class="full">NRA: <b>ESFCTU0000410320000049830000000000000000VFT/SE/000880</b></div>
+        <div class="hero">
+            <div>
+                <div class="hero-badge">
+                    <svg width="13" height="13"><use href="#icon-passport"/></svg>
+                    ANEXO · RD 933/2021
+                </div>
+                <h1>Parte de entrada de viajeros</h1>
+                <p>Hoja-registro · Rellenar con mayúsculas</p>
+            </div>
+            <div class="hero-icon">
+                <svg width="30" height="30" style="color:#fff"><use href="#icon-passport"/></svg>
             </div>
         </div>
 
-        <form id="formulario-viajeros">
-            <div class="section-title">Documentación</div>
-            <div class="grid-2">
-                <div class="field">
-                    <label for="Numero_Documento">Núm. de documento de identidad</label>
-                    <input id="Numero_Documento" name="Numero_Documento" class="upper" type="text" required>
+        <div class="body-pad">
+            <div id="mensaje-exito">Parte enviado correctamente. Gracias por su estancia.</div>
+
+            <div class="property-box">
+                <div class="property-head">
+                    <svg width="14" height="14"><use href="#icon-passport"/></svg>
+                    Datos del establecimiento (fijos)
                 </div>
-                <div class="field">
-                    <label for="Tipo_Documento">Tipo de documento (1)</label>
-                    <select id="Tipo_Documento" name="Tipo_Documento" required>
-                        <option value="DNI" selected>DNI</option>
-                        <option value="PASAPORTE">PASAPORTE</option>
-                        <option value="NIE">NIE</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label for="Fecha_Expedicion_Documento">Fecha expedición del documento (5)</label>
-                    <input id="Fecha_Expedicion_Documento" name="Fecha_Expedicion_Documento" type="date" required>
-                </div>
-                <div class="field">
-                    <label for="Numero_Soporte">Nº soporte (DNI)</label>
-                    <input id="Numero_Soporte" name="Numero_Soporte" class="upper" type="text">
+                <div class="property-grid">
+                    <div>NIF: <b>28906787L</b></div>
+                    <div>Municipio: <b>SEVILLA</b></div>
+                    <div>Provincia: <b>SEVILLA</b></div>
+                    <div>Establecimiento: <b>CALLE GALICIA, 8</b></div>
+                    <div class="full">NRA: <b>ESFCTU0000410320000049830000000000000000VFT/SE/000880</b></div>
                 </div>
             </div>
 
-            <div class="section-title">Datos del viajero</div>
-            <div class="grid-2">
-                <div class="field">
-                    <label for="Primer_Apellido">Primer apellido</label>
-                    <input id="Primer_Apellido" name="Primer_Apellido" class="upper" type="text" required>
+            <form id="formulario-viajeros">
+                <div class="section-title">
+                    <svg width="15" height="15"><use href="#icon-passport"/></svg>
+                    Documentación
                 </div>
-                <div class="field">
-                    <label for="Segundo_Apellido">Segundo apellido</label>
-                    <input id="Segundo_Apellido" name="Segundo_Apellido" class="upper" type="text">
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="Numero_Documento">Núm. de documento de identidad</label>
+                        <div class="input-wrap has-icon">
+                            <span class="input-icon"><svg width="16" height="16"><use href="#icon-passport"/></svg></span>
+                            <input id="Numero_Documento" name="Numero_Documento" class="upper" type="text" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="Tipo_Documento">Tipo de documento (1)</label>
+                        <div class="input-wrap has-icon">
+                            <span class="input-icon"><svg width="16" height="16"><use href="#icon-passport"/></svg></span>
+                            <select id="Tipo_Documento" name="Tipo_Documento" required>
+                                <option value="DNI" selected>DNI</option>
+                                <option value="PASAPORTE">PASAPORTE</option>
+                                <option value="NIE">NIE</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="Fecha_Expedicion_Documento">Fecha expedición del documento (5)</label>
+                        <input id="Fecha_Expedicion_Documento" name="Fecha_Expedicion_Documento" type="date" required>
+                    </div>
+                    <div class="field">
+                        <label for="Numero_Soporte">Nº soporte (DNI)</label>
+                        <div class="input-wrap has-icon">
+                            <span class="input-icon"><svg width="16" height="16"><use href="#icon-passport"/></svg></span>
+                            <input id="Numero_Soporte" name="Numero_Soporte" class="upper" type="text">
+                        </div>
+                    </div>
                 </div>
-                <div class="field">
-                    <label for="Nombre">Nombre</label>
-                    <input id="Nombre" name="Nombre" class="upper" type="text" required>
-                </div>
-                <div class="field">
-                    <label for="Sexo">Sexo (2)</label>
-                    <select id="Sexo" name="Sexo" required>
-                        <option value="M">M</option>
-                        <option value="F">F</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label for="Fecha_Nacimiento">Fecha de nacimiento (3)</label>
-                    <input id="Fecha_Nacimiento" name="Fecha_Nacimiento" type="date" required>
-                </div>
-                <div class="field">
-                    <label for="Nacionalidad">País de nacionalidad (4)</label>
-                    <input id="Nacionalidad" name="Nacionalidad" class="upper" type="text" value="ESPAÑA" required>
-                </div>
-            </div>
 
-            <div class="field">
-                <label for="Direccion_Habitual">Dirección habitual</label>
-                <input id="Direccion_Habitual" name="Direccion_Habitual" class="upper" type="text" required>
-            </div>
+                <div class="section-title">Datos del viajero</div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="Primer_Apellido">Primer apellido</label>
+                        <input id="Primer_Apellido" name="Primer_Apellido" class="upper" type="text" required>
+                    </div>
+                    <div class="field">
+                        <label for="Segundo_Apellido">Segundo apellido</label>
+                        <input id="Segundo_Apellido" name="Segundo_Apellido" class="upper" type="text">
+                    </div>
+                    <div class="field">
+                        <label for="Nombre">Nombre</label>
+                        <input id="Nombre" name="Nombre" class="upper" type="text" required>
+                    </div>
+                    <div class="field">
+                        <label for="Sexo">Sexo (2)</label>
+                        <select id="Sexo" name="Sexo" required>
+                            <option value="M">M</option>
+                            <option value="F">F</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="Fecha_Nacimiento">Fecha de nacimiento (3)</label>
+                        <input id="Fecha_Nacimiento" name="Fecha_Nacimiento" type="date" required>
+                    </div>
+                    <div class="field">
+                        <label for="Nacionalidad">País de nacionalidad (4)</label>
+                        <div class="input-wrap has-icon">
+                            <span class="input-icon"><svg width="16" height="16"><use href="#icon-passport"/></svg></span>
+                            <input id="Nacionalidad" name="Nacionalidad" class="upper" type="text" value="ESPAÑA" required>
+                        </div>
+                    </div>
+                </div>
 
-            <div class="grid-2">
                 <div class="field">
-                    <label for="Telefono">Teléfono de contacto</label>
-                    <input id="Telefono" name="Telefono" type="tel" required>
+                    <label for="Direccion_Habitual">Dirección habitual</label>
+                    <input id="Direccion_Habitual" name="Direccion_Habitual" class="upper" type="text" required>
                 </div>
-                <div class="field">
-                    <label for="Fecha_Entrada">Fecha de entrada (5)</label>
-                    <input id="Fecha_Entrada" name="Fecha_Entrada" type="date" required>
-                </div>
-            </div>
 
-            <div class="section-title">Adjuntos opcionales del documento</div>
-            <div class="uploads">
-                <div>
-                    <label for="foto-frontal" class="dropzone"><span>Anverso / Front</span></label>
-                    <input id="foto-frontal" type="file" accept="image/jpeg,image/jpg,image/png" hidden>
-                    <div id="status-frontal" class="file-note">Sin adjuntar</div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="Telefono">Teléfono de contacto</label>
+                        <input id="Telefono" name="Telefono" type="tel" required>
+                    </div>
+                    <div class="field">
+                        <label for="Fecha_Entrada">Fecha de entrada (5)</label>
+                        <input id="Fecha_Entrada" name="Fecha_Entrada" type="date" required>
+                    </div>
                 </div>
-                <div>
-                    <label for="foto-reverso" class="dropzone"><span>Reverso / Back</span></label>
-                    <input id="foto-reverso" type="file" accept="image/jpeg,image/jpg,image/png" hidden>
-                    <div id="status-reverso" class="file-note">Sin adjuntar</div>
+
+                <div class="section-title">Adjuntos opcionales del documento</div>
+                <div class="uploads">
+                    <div>
+                        <label for="foto-frontal" class="dropzone">
+                            <svg width="24" height="24" style="color:#2563eb"><use href="#icon-passport"/></svg>
+                            <span>Anverso / Front</span>
+                        </label>
+                        <input id="foto-frontal" type="file" accept="image/jpeg,image/jpg,image/png" hidden>
+                        <div id="status-frontal" class="file-note">Sin adjuntar</div>
+                    </div>
+                    <div>
+                        <label for="foto-reverso" class="dropzone">
+                            <svg width="24" height="24" style="color:#2563eb"><use href="#icon-passport"/></svg>
+                            <span>Reverso / Back</span>
+                        </label>
+                        <input id="foto-reverso" type="file" accept="image/jpeg,image/jpg,image/png" hidden>
+                        <div id="status-reverso" class="file-note">Sin adjuntar</div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="section-title">Firma del viajero</div>
-            <div class="sig-wrap">
-                <canvas id="firma-canvas"></canvas>
-                <div class="sig-footer">
-                    <span id="firma-estado" style="font-size:12px;color:var(--muted);">Pendiente de firma</span>
-                    <button type="button" class="btn-ghost" id="btn-limpiar-firma">Borrar firma</button>
+                <div class="section-title">Firma del viajero</div>
+                <div class="sig-wrap">
+                    <canvas id="firma-canvas"></canvas>
+                    <div class="sig-footer">
+                        <span id="firma-estado" style="font-size:12px;color:var(--muted);">Pendiente de firma</span>
+                        <button type="button" class="btn-ghost" id="btn-limpiar-firma">Borrar firma</button>
+                    </div>
                 </div>
-            </div>
 
-            <button type="button" class="btn-primary" id="btn-revisar">Revisar y enviar</button>
+                <button type="button" class="btn-primary" id="btn-revisar">Revisar y enviar</button>
 
-            <div class="legal-box">
-                La recogida y tratamiento de datos se realizará de acuerdo con el Reglamento (UE) 2016/679 (RGPD), la Ley Orgánica 3/2018 (LOPDGDD), el Real Decreto 933/2021 y al amparo de lo dispuesto en la Ley Orgánica 4/2015 de Protección de la Seguridad Ciudadana.
-            </div>
-        </form>
+                <div class="legal-box">
+                    La recogida y tratamiento de datos se realizará de acuerdo con el Reglamento (UE) 2016/679 (RGPD), la Ley Orgánica 3/2018 (LOPDGDD), el Real Decreto 933/2021 y al amparo de lo dispuesto en la Ley Orgánica 4/2015 de Protección de la Seguridad Ciudadana.
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 
@@ -353,7 +454,7 @@
 </div>
 
 <script>
-    const URL_CONECTOR = "https://script.google.com/macros/s/AKfycby7HYq0M6agPTm1-olDOSvFADXEo0pKP9Iu9kiLym93w5uoKzzC5VO5JsujnJvjQSklaw/exec";
+    const URL_CONECTOR = "https://script.google.com/macros/s/AKfycbzPWVx3TQHt_cwXGjKb3cQNVL-Y3qtkX8ut_uctftg-rODWcKxdLizJGkVY-rlfAVNYwg/exec";
 
     const ESTABLECIMIENTO = {
         nif: "28906787L",
@@ -455,18 +556,18 @@
         const p = leerPayload();
         const filas = [
             ["Núm. documento", p.Numero_Documento],
-            ["Tipo de documento", p.Tipo_Documento],
-            ["Fecha expedición", fmtDate(p.Fecha_Expedicion_Documento)],
+            ["Tipo de documento (1)", p.Tipo_Documento],
+            ["Fecha expedición (5)", fmtDate(p.Fecha_Expedicion_Documento)],
             ["Nº soporte (DNI)", p.Numero_Soporte || "---"],
             ["Primer apellido", p.Primer_Apellido],
             ["Segundo apellido", p.Segundo_Apellido || "---"],
             ["Nombre", p.Nombre],
-            ["Sexo", p.Sexo],
-            ["Fecha nacimiento", fmtDate(p.Fecha_Nacimiento)],
-            ["Nacionalidad", p.Nacionalidad],
+            ["Sexo (2)", p.Sexo],
+            ["Fecha nacimiento (3)", fmtDate(p.Fecha_Nacimiento)],
+            ["Nacionalidad (4)", p.Nacionalidad],
             ["Dirección habitual", p.Direccion_Habitual],
             ["Teléfono", p.Telefono],
-            ["Fecha entrada", fmtDate(p.Fecha_Entrada)]
+            ["Fecha entrada (5)", fmtDate(p.Fecha_Entrada)]
         ];
         document.getElementById("tabla-resumen").innerHTML = filas.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
         document.getElementById("preview-firma-modal").src = canvas.toDataURL("image/png");
@@ -487,63 +588,73 @@
     function generarPdfPlantillaBase64(p, firmaDataUrl) {
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF({ unit: "mm", format: "a4" });
-        const m = 14;
+        const m = 12;
         const w = 210 - m * 2;
-        let y = 14;
+        let y = 13;
 
-        // Cabecera ANEXO
+        // Encabezado oficial ANEXO
         doc.setFont("helvetica", "bold");
         doc.setFontSize(10);
         doc.text("ANEXO", m, y);
         doc.setFontSize(12);
-        doc.text("Modelo de parte de entrada de viajeros.", m, y + 6);
+        doc.text("Modelo de parte de entrada de viajeros.", m, y + 5.5);
         doc.setFontSize(10);
-        doc.text("Hoja-registro", m, y + 11);
+        doc.text("Hoja-registro", m, y + 10.5);
         doc.setFont("helvetica", "normal");
-        doc.setFontSize(8.5);
-        doc.text("(Rellenar con mayúsculas)", m, y + 16);
-        y += 22;
+        doc.setFontSize(8.2);
+        doc.text("(Rellenar con mayúsculas)", m, y + 15);
+        y += 20;
 
-        // Datos del establecimiento (permanentes)
-        doc.setFillColor(241, 245, 249);
-        doc.rect(m, y, w, 6, "F");
+        // Tabla Datos del establecimiento (cuadrícula fiel al modelo)
+        doc.setDrawColor(40, 40, 40);
+        doc.setLineWidth(0.35);
+        doc.setFillColor(235, 238, 242);
+        doc.rect(m, y, w, 6, "FD");
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(9);
+        doc.setFontSize(8.8);
         doc.text("Datos del establecimiento", m + 2, y + 4.2);
         y += 6;
 
-        const estRows = [
-            ["NIF:", ESTABLECIMIENTO.nif, "Municipio:", ESTABLECIMIENTO.municipio],
-            ["Nombre del establecimiento:", ESTABLECIMIENTO.nombre, "Provincia:", ESTABLECIMIENTO.provincia],
-            ["NRA:", ESTABLECIMIENTO.nra, "", ""]
-        ];
-        doc.setFontSize(8);
-        estRows.forEach(([l1, v1, l2, v2]) => {
-            const h = 7.5;
-            doc.rect(m, y, w * 0.62, h);
-            doc.rect(m + w * 0.62, y, w * 0.38, h);
-            doc.setFont("helvetica", "bold");
-            doc.text(l1, m + 1.5, y + 3.2);
-            doc.setFont("helvetica", "normal");
-            doc.text(String(v1 || ""), m + 1.5, y + 6.4);
-            if (l2) {
-                doc.setFont("helvetica", "bold");
-                doc.text(l2, m + w * 0.62 + 1.5, y + 3.2);
-                doc.setFont("helvetica", "normal");
-                doc.text(String(v2 || ""), m + w * 0.62 + 1.5, y + 6.4);
-            }
-            y += h;
-        });
+        const c1 = w * 0.58;
+        const c2 = w - c1;
 
-        y += 5;
+        // Fila 1: NIF | Municipio
+        doc.rect(m, y, c1, 8.5);
+        doc.rect(m + c1, y, c2, 8.5);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.5);
+        doc.text("NIF:", m + 1.5, y + 3.2);
+        doc.text("Municipio:", m + c1 + 1.5, y + 3.2);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(8.5);
+        doc.text(ESTABLECIMIENTO.nif, m + 1.5, y + 7.2);
+        doc.text(ESTABLECIMIENTO.municipio, m + c1 + 1.5, y + 7.2);
+        y += 8.5;
 
-        // Datos del viajero
-        doc.setFillColor(34, 34, 34);
-        doc.rect(m, y, w, 6.5, "F");
+        // Fila 2: Nombre del establecimiento | Provincia
+        doc.rect(m, y, c1, 8.5);
+        doc.rect(m + c1, y, c2, 8.5);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.5);
+        doc.text("Nombre del establecimiento:", m + 1.5, y + 3.2);
+        doc.text("Provincia:", m + c1 + 1.5, y + 3.2);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(8.5);
+        doc.text(ESTABLECIMIENTO.nombre, m + 1.5, y + 7.2);
+        doc.text(ESTABLECIMIENTO.provincia, m + c1 + 1.5, y + 7.2);
+        y += 8.5;
+
+        // Fila 3: NRA a ancho completo
+        doc.rect(m, y, w, 9);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.5);
+        doc.text("NRA:", m + 1.5, y + 3.2);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(7.8);
+        doc.text(ESTABLECIMIENTO.nra, m + 1.5, y + 7.4);
+        y += 14;
+
+        // Cabecera DATOS DEL VIAJERO
+        doc.setFillColor(30, 30, 30);
+        doc.rect(m, y, w, 6.5, "FD");
         doc.setTextColor(255, 255, 255);
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(9.5);
-        doc.text("DATOS DEL VIAJERO", m + 2, y + 4.5);
+        doc.setFontSize(9.2);
+        doc.text("DATOS DEL VIAJERO", m + 2, y + 4.4);
         doc.setTextColor(0, 0, 0);
         y += 6.5;
 
@@ -563,40 +674,39 @@
             ["Fecha de entrada (5):", fmtDate(p.Fecha_Entrada)]
         ];
 
-        const colLabel = w * 0.52;
-        doc.setFontSize(8.8);
+        const labelW = w * 0.50;
+        const valW = w - labelW;
         viajeroRows.forEach(([label, val]) => {
-            const h = 7.4;
-            doc.rect(m, y, colLabel, h);
-            doc.rect(m + colLabel, y, w - colLabel, h);
-            doc.setFont("helvetica", "bold");
-            doc.text(label, m + 2, y + 4.8);
-            doc.setFont("helvetica", "normal");
-            doc.text(String(val || ""), m + colLabel + 2, y + 4.8);
+            const h = 7.6;
+            doc.rect(m, y, labelW, h);
+            doc.rect(m + labelW, y, valW, h);
+            doc.setFont("helvetica", "bold"); doc.setFontSize(8.5);
+            doc.text(label, m + 2, y + 5.0);
+            doc.setFont("helvetica", "normal"); doc.setFontSize(8.8);
+            doc.text(String(val || ""), m + labelW + 2, y + 5.0);
             y += h;
         });
 
-        y += 8;
+        y += 9;
 
-        // Firma del viajero SIN MARCO / SIN RECUADRO
+        // Firma del viajero SIN RECUADRO / SIN BORDE
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(9);
+        doc.setFontSize(8.8);
         doc.text("Firma del viajero", m, y);
         if (firmaDataUrl) {
-            doc.addImage(firmaDataUrl, "PNG", m, y + 2, 65, 24);
+            doc.addImage(firmaDataUrl, "PNG", m, y + 2, 66, 24);
         }
 
-        // Parte nº y Sello del establecimiento a la derecha
         const rightX = m + w * 0.56;
         doc.text("Parte nº:", rightX, y);
         doc.line(rightX + 18, y + 0.5, m + w, y + 0.5);
         doc.text("Sello del establecimiento", rightX, y + 14);
 
-        y += 38;
+        y += 39;
 
-        // Pie legal
+        // Pie legal exacto
         doc.setFont("helvetica", "normal");
-        doc.setFontSize(7.6);
+        doc.setFontSize(7.4);
         const legal = "La recogida y tratamiento de datos se realizará de acuerdo con el Reglamento (UE) 2016/679 (RGPD), la Ley Orgánica 3/2018 (LOPDGDD), el Real Decreto 933/2021 y al amparo de lo dispuesto en la Ley Orgánica 4/2015 de Protección de la Seguridad Ciudadana.";
         doc.text(doc.splitTextToSize(legal, w), m, y);
 
