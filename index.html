@@ -1,141 +1,655 @@
 <!DOCTYPE html>
-<!-- BUILD: 2026-12-23-v4 -->
+<!-- BUILD: 2026-12-23-v6 -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="x-build-version" content="2026-12-23-v3">
-    <title>Prueba Registro + PDF + Firma</title>
+    <meta name="x-build-version" content="2026-12-23-v6">
+    <title>Parte de Entrada de Viajeros — RD 933/2021</title>
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
     <style>
-        body { font-family: Arial, sans-serif; max-width: 480px; margin: 24px auto; padding: 16px; color: #000; }
-        .build { font-family: monospace; font-size: 12px; color: #555; text-align: right; margin-bottom: 12px; }
-        label { display: block; font-weight: bold; margin-top: 12px; margin-bottom: 4px; }
-        input { width: 100%; padding: 10px; font-size: 16px; box-sizing: border-box; }
-        canvas { display: block; width: 100%; height: 150px; border: 1px solid #000; margin-top: 6px; touch-action: none; }
-        .acciones { display: flex; gap: 10px; margin-top: 14px; }
-        button { padding: 12px 16px; font-size: 15px; cursor: pointer; }
-        #estado { margin-top: 16px; padding: 12px; border: 1px solid #ccc; white-space: pre-wrap; font-family: monospace; font-size: 12px; }
+        :root {
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --line: #cbd5e1;
+            --accent: #111827;
+            --accent-soft: #eef2ff;
+            --input-bg: #f8fafc;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 20px 14px 48px;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.4;
+        }
+        .shell { max-width: 680px; margin: 0 auto; }
+        .build-bar {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 11px;
+            color: var(--muted);
+            text-align: right;
+            margin-bottom: 10px;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        }
+        .header {
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+        }
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        h1 { margin: 6px 0 4px; font-size: 24px; letter-spacing: -0.02em; }
+        .subtitle { margin: 0; color: var(--muted); font-size: 14px; }
+
+        .property-banner {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 24px;
+            font-size: 12.5px;
+        }
+        .property-banner strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+        .property-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
+        .property-grid .full { grid-column: 1 / -1; word-break: break-all; }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            margin: 24px 0 12px;
+        }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .field { margin-bottom: 14px; }
+        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+        input, select {
+            width: 100%;
+            padding: 11px 13px;
+            font-size: 15px;
+            color: var(--ink);
+            background: var(--input-bg);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        input.upper { text-transform: uppercase; }
+        input:focus, select:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+        }
+
+        .uploads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .dropzone {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 12px;
+            border: 1.5px dashed var(--line);
+            border-radius: 12px;
+            background: #f8fafc;
+            cursor: pointer;
+            text-align: center;
+        }
+        .dropzone:hover { border-color: var(--accent); background: #f1f5f9; }
+        .dropzone span { font-size: 13px; font-weight: 600; }
+        .file-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; text-align: center; word-break: break-all; }
+
+        .sig-wrap {
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px;
+        }
+        #firma-canvas {
+            display: block;
+            width: 100%;
+            height: 165px;
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            touch-action: none;
+            cursor: crosshair;
+        }
+        .sig-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-ghost {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: #ffffff;
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-primary {
+            width: 100%;
+            margin-top: 22px;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background: #1f2937; }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .legal-box {
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 11.5px;
+            color: var(--muted);
+        }
+        #mensaje-exito {
+            display: none;
+            margin-bottom: 18px;
+            padding: 16px;
+            border-radius: 12px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            font-weight: 600;
+            text-align: center;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.55);
+            padding: 16px;
+            overflow-y: auto;
+        }
+        .modal-card {
+            max-width: 540px;
+            margin: 28px auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+        }
+        .review-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0 18px; }
+        .review-table td { padding: 7px 4px; border-bottom: 1px solid #e2e8f0; }
+        .review-table td:first-child { font-weight: 600; color: var(--muted); width: 46%; }
+        .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+        .modal-actions button { flex: 1; padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+        .btn-confirm { background: var(--accent); color: #fff; border: none; }
+
+        @media (max-width: 560px) {
+            .grid-2, .uploads, .property-grid { grid-template-columns: 1fr; }
+            .card { padding: 20px 16px; }
+        }
     </style>
 </head>
 <body>
-    <div class="build">BUILD: 2026-12-23-v3</div>
-    <h2>Prueba simple</h2>
+<div class="shell">
+    <div class="build-bar">BUILD: 2026-12-23-v6</div>
 
-    <form id="form-prueba">
-        <label for="nombre">Nombre</label>
-        <input id="nombre" name="Nombre" type="text" required>
+    <div class="card">
+        <div id="mensaje-exito">Parte enviado correctamente. Gracias por su estancia.</div>
 
-        <label for="doc">Nº Documento</label>
-        <input id="doc" name="Numero_Documento" type="text" required>
-
-        <label>Firma</label>
-        <canvas id="canvas-firma"></canvas>
-
-        <div class="acciones">
-            <button type="button" id="btn-limpiar">Borrar firma</button>
-            <button type="submit" id="btn-enviar">Enviar prueba</button>
+        <div class="header">
+            <div class="eyebrow">ANEXO · RD 933/2021</div>
+            <h1>Parte de entrada de viajeros</h1>
+            <p class="subtitle">Hoja-registro (rellenar con mayúsculas)</p>
         </div>
-    </form>
 
-    <div id="estado">Esperando envío...</div>
+        <div class="property-banner">
+            <strong>Datos del establecimiento (fijos)</strong>
+            <div class="property-grid">
+                <div>NIF: <b>28906787L</b></div>
+                <div>Municipio: <b>SEVILLA</b></div>
+                <div>Provincia: <b>SEVILLA</b></div>
+                <div>Establecimiento: <b>CALLE GALICIA, 8</b></div>
+                <div class="full">NRA: <b>ESFCTU0000410320000049830000000000000000VFT/SE/000880</b></div>
+            </div>
+        </div>
 
-    <script>
-        const URL_CONECTOR = "https://script.google.com/macros/s/AKfycby7HYq0M6agPTm1-olDOSvFADXEo0pKP9Iu9kiLym93w5uoKzzC5VO5JsujnJvjQSklaw/exec";
+        <form id="formulario-viajeros">
+            <div class="section-title">Documentación</div>
+            <div class="grid-2">
+                <div class="field">
+                    <label for="Numero_Documento">Núm. de documento de identidad</label>
+                    <input id="Numero_Documento" name="Numero_Documento" class="upper" type="text" required>
+                </div>
+                <div class="field">
+                    <label for="Tipo_Documento">Tipo de documento (1)</label>
+                    <select id="Tipo_Documento" name="Tipo_Documento" required>
+                        <option value="DNI" selected>DNI</option>
+                        <option value="PASAPORTE">PASAPORTE</option>
+                        <option value="NIE">NIE</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="Fecha_Expedicion_Documento">Fecha expedición del documento (5)</label>
+                    <input id="Fecha_Expedicion_Documento" name="Fecha_Expedicion_Documento" type="date" required>
+                </div>
+                <div class="field">
+                    <label for="Numero_Soporte">Nº soporte (DNI)</label>
+                    <input id="Numero_Soporte" name="Numero_Soporte" class="upper" type="text">
+                </div>
+            </div>
 
-        const canvas = document.getElementById("canvas-firma");
-        const ctx = canvas.getContext("2d");
-        let dibujando = false;
-        let hayFirma = false;
+            <div class="section-title">Datos del viajero</div>
+            <div class="grid-2">
+                <div class="field">
+                    <label for="Primer_Apellido">Primer apellido</label>
+                    <input id="Primer_Apellido" name="Primer_Apellido" class="upper" type="text" required>
+                </div>
+                <div class="field">
+                    <label for="Segundo_Apellido">Segundo apellido</label>
+                    <input id="Segundo_Apellido" name="Segundo_Apellido" class="upper" type="text">
+                </div>
+                <div class="field">
+                    <label for="Nombre">Nombre</label>
+                    <input id="Nombre" name="Nombre" class="upper" type="text" required>
+                </div>
+                <div class="field">
+                    <label for="Sexo">Sexo (2)</label>
+                    <select id="Sexo" name="Sexo" required>
+                        <option value="M">M</option>
+                        <option value="F">F</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="Fecha_Nacimiento">Fecha de nacimiento (3)</label>
+                    <input id="Fecha_Nacimiento" name="Fecha_Nacimiento" type="date" required>
+                </div>
+                <div class="field">
+                    <label for="Nacionalidad">País de nacionalidad (4)</label>
+                    <input id="Nacionalidad" name="Nacionalidad" class="upper" type="text" value="ESPAÑA" required>
+                </div>
+            </div>
 
-        function ajustarCanvas() {
-            const rect = canvas.getBoundingClientRect();
-            const ratio = window.devicePixelRatio || 1;
-            canvas.width = Math.max(1, Math.round(rect.width * ratio));
-            canvas.height = Math.max(1, Math.round(rect.height * ratio));
-            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-            ctx.lineWidth = 2.5;
-            ctx.lineCap = "round";
-            ctx.strokeStyle = "#000";
+            <div class="field">
+                <label for="Direccion_Habitual">Dirección habitual</label>
+                <input id="Direccion_Habitual" name="Direccion_Habitual" class="upper" type="text" required>
+            </div>
+
+            <div class="grid-2">
+                <div class="field">
+                    <label for="Telefono">Teléfono de contacto</label>
+                    <input id="Telefono" name="Telefono" type="tel" required>
+                </div>
+                <div class="field">
+                    <label for="Fecha_Entrada">Fecha de entrada (5)</label>
+                    <input id="Fecha_Entrada" name="Fecha_Entrada" type="date" required>
+                </div>
+            </div>
+
+            <div class="section-title">Adjuntos opcionales del documento</div>
+            <div class="uploads">
+                <div>
+                    <label for="foto-frontal" class="dropzone"><span>Anverso / Front</span></label>
+                    <input id="foto-frontal" type="file" accept="image/jpeg,image/jpg,image/png" hidden>
+                    <div id="status-frontal" class="file-note">Sin adjuntar</div>
+                </div>
+                <div>
+                    <label for="foto-reverso" class="dropzone"><span>Reverso / Back</span></label>
+                    <input id="foto-reverso" type="file" accept="image/jpeg,image/jpg,image/png" hidden>
+                    <div id="status-reverso" class="file-note">Sin adjuntar</div>
+                </div>
+            </div>
+
+            <div class="section-title">Firma del viajero</div>
+            <div class="sig-wrap">
+                <canvas id="firma-canvas"></canvas>
+                <div class="sig-footer">
+                    <span id="firma-estado" style="font-size:12px;color:var(--muted);">Pendiente de firma</span>
+                    <button type="button" class="btn-ghost" id="btn-limpiar-firma">Borrar firma</button>
+                </div>
+            </div>
+
+            <button type="button" class="btn-primary" id="btn-revisar">Revisar y enviar</button>
+
+            <div class="legal-box">
+                La recogida y tratamiento de datos se realizará de acuerdo con el Reglamento (UE) 2016/679 (RGPD), la Ley Orgánica 3/2018 (LOPDGDD), el Real Decreto 933/2021 y al amparo de lo dispuesto en la Ley Orgánica 4/2015 de Protección de la Seguridad Ciudadana.
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="modal-confirmacion" class="modal">
+    <div class="modal-card">
+        <h3 style="margin:0 0 8px;">Confirmar parte</h3>
+        <table class="review-table" id="tabla-resumen"></table>
+        <div style="font-size:12px;font-weight:600;margin-bottom:6px;">Firma del viajero:</div>
+        <img id="preview-firma-modal" alt="Firma" style="max-height:85px;display:block;">
+        <div class="modal-actions">
+            <button type="button" class="btn-ghost" id="btn-cerrar-modal">Editar</button>
+            <button type="button" class="btn-confirm" id="btn-enviar-final">Confirmar y enviar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const URL_CONECTOR = "https://script.google.com/macros/s/AKfycbzPWVx3TQHt_cwXGjKb3cQNVL-Y3qtkX8ut_uctftg-rODWcKxdLizJGkVY-rlfAVNYwg/exec";
+
+    const ESTABLECIMIENTO = {
+        nif: "28906787L",
+        nombre: "CALLE GALICIA, 8",
+        nra: "ESFCTU0000410320000049830000000000000000VFT/SE/000880",
+        municipio: "SEVILLA",
+        provincia: "SEVILLA"
+    };
+
+    const hoy = new Date().toISOString().slice(0, 10);
+    document.getElementById("Fecha_Entrada").value = hoy;
+
+    const selectDoc = document.getElementById("Tipo_Documento");
+    const inputSoporte = document.getElementById("Numero_Soporte");
+    const inputApellido2 = document.getElementById("Segundo_Apellido");
+    function syncReglasDNI() {
+        const esDNI = selectDoc.value === "DNI";
+        inputSoporte.required = esDNI;
+        inputApellido2.required = esDNI;
+    }
+    selectDoc.addEventListener("change", syncReglasDNI);
+    syncReglasDNI();
+
+    const canvas = document.getElementById("firma-canvas");
+    const ctx = canvas.getContext("2d");
+    let dibujando = false, hayFirma = false;
+
+    function ajustarCanvas() {
+        const r = canvas.getBoundingClientRect();
+        const ratio = window.devicePixelRatio || 1;
+        const snap = hayFirma ? canvas.toDataURL("image/png") : null;
+        canvas.width = Math.max(1, Math.round(r.width * ratio));
+        canvas.height = Math.max(1, Math.round(r.height * ratio));
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#000000";
+        if (snap) {
+            const img = new Image();
+            img.onload = () => ctx.drawImage(img, 0, 0, r.width, r.height);
+            img.src = snap;
         }
-        ajustarCanvas();
+    }
+    window.addEventListener("resize", ajustarCanvas);
+    ajustarCanvas();
 
-        function pos(e) {
-            const r = canvas.getBoundingClientRect();
-            const t = e.touches ? e.touches[0] : e;
-            return { x: t.clientX - r.left, y: t.clientY - r.top };
-        }
+    function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const t = e.touches ? e.touches[0] : e;
+        return { x: t.clientX - r.left, y: t.clientY - r.top };
+    }
+    function startDraw(e) { e.preventDefault(); dibujando = true; hayFirma = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); document.getElementById("firma-estado").textContent = "Firma capturada"; }
+    function moveDraw(e) { if (!dibujando) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+    function endDraw() { dibujando = false; }
 
-        canvas.addEventListener("mousedown", e => { dibujando = true; hayFirma = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
-        canvas.addEventListener("mousemove", e => { if (!dibujando) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
-        window.addEventListener("mouseup", () => dibujando = false);
+    canvas.addEventListener("mousedown", startDraw);
+    canvas.addEventListener("mousemove", moveDraw);
+    window.addEventListener("mouseup", endDraw);
+    canvas.addEventListener("touchstart", startDraw, { passive: false });
+    canvas.addEventListener("touchmove", moveDraw, { passive: false });
+    window.addEventListener("touchend", endDraw);
 
-        canvas.addEventListener("touchstart", e => { e.preventDefault(); dibujando = true; hayFirma = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
-        canvas.addEventListener("touchmove", e => { e.preventDefault(); if (!dibujando) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
-        window.addEventListener("touchend", () => dibujando = false);
+    document.getElementById("btn-limpiar-firma").addEventListener("click", () => {
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.restore();
+        hayFirma = false;
+        document.getElementById("firma-estado").textContent = "Pendiente de firma";
+    });
 
-        document.getElementById("btn-limpiar").addEventListener("click", () => {
-            ctx.save();
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.restore();
-            hayFirma = false;
+    const inputFrontal = document.getElementById("foto-frontal");
+    const inputReverso = document.getElementById("foto-reverso");
+    function bindFile(input, el) {
+        input.addEventListener("change", () => {
+            el.textContent = input.files && input.files[0] ? input.files[0].name : "Sin adjuntar";
+        });
+    }
+    bindFile(inputFrontal, document.getElementById("status-frontal"));
+    bindFile(inputReverso, document.getElementById("status-reverso"));
+
+    function fmtDate(iso) {
+        if (!iso || !iso.includes("-")) return iso || "";
+        const [y, m, d] = iso.split("-");
+        return `${d}/${m}/${y}`;
+    }
+
+    function leerPayload() {
+        const fd = new FormData(document.getElementById("formulario-viajeros"));
+        const p = {};
+        fd.forEach((v, k) => {
+            p[k] = typeof v === "string" && k !== "Telefono" && !k.startsWith("Fecha_") ? v.trim().toUpperCase() : v;
+        });
+        return p;
+    }
+
+    const modal = document.getElementById("modal-confirmacion");
+    document.getElementById("btn-revisar").addEventListener("click", () => {
+        const form = document.getElementById("formulario-viajeros");
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        if (!hayFirma) { alert("Por favor, firme antes de continuar."); return; }
+        const p = leerPayload();
+        const filas = [
+            ["Núm. documento", p.Numero_Documento],
+            ["Tipo de documento", p.Tipo_Documento],
+            ["Fecha expedición", fmtDate(p.Fecha_Expedicion_Documento)],
+            ["Nº soporte (DNI)", p.Numero_Soporte || "---"],
+            ["Primer apellido", p.Primer_Apellido],
+            ["Segundo apellido", p.Segundo_Apellido || "---"],
+            ["Nombre", p.Nombre],
+            ["Sexo", p.Sexo],
+            ["Fecha nacimiento", fmtDate(p.Fecha_Nacimiento)],
+            ["Nacionalidad", p.Nacionalidad],
+            ["Dirección habitual", p.Direccion_Habitual],
+            ["Teléfono", p.Telefono],
+            ["Fecha entrada", fmtDate(p.Fecha_Entrada)]
+        ];
+        document.getElementById("tabla-resumen").innerHTML = filas.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
+        document.getElementById("preview-firma-modal").src = canvas.toDataURL("image/png");
+        modal.style.display = "block";
+    });
+    document.getElementById("btn-cerrar-modal").addEventListener("click", () => { modal.style.display = "none"; });
+
+    function toB64(file) {
+        return new Promise((res, rej) => {
+            if (!file) return res({ base64: "", name: "", type: "" });
+            const r = new FileReader();
+            r.onload = e => res({ base64: e.target.result.split(",")[1], name: file.name, type: file.type });
+            r.onerror = rej;
+            r.readAsDataURL(file);
+        });
+    }
+
+    function generarPdfPlantillaBase64(p, firmaDataUrl) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: "mm", format: "a4" });
+        const m = 14;
+        const w = 210 - m * 2;
+        let y = 14;
+
+        // Cabecera ANEXO
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10);
+        doc.text("ANEXO", m, y);
+        doc.setFontSize(12);
+        doc.text("Modelo de parte de entrada de viajeros.", m, y + 6);
+        doc.setFontSize(10);
+        doc.text("Hoja-registro", m, y + 11);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.5);
+        doc.text("(Rellenar con mayúsculas)", m, y + 16);
+        y += 22;
+
+        // Datos del establecimiento (permanentes)
+        doc.setFillColor(241, 245, 249);
+        doc.rect(m, y, w, 6, "F");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.text("Datos del establecimiento", m + 2, y + 4.2);
+        y += 6;
+
+        const estRows = [
+            ["NIF:", ESTABLECIMIENTO.nif, "Municipio:", ESTABLECIMIENTO.municipio],
+            ["Nombre del establecimiento:", ESTABLECIMIENTO.nombre, "Provincia:", ESTABLECIMIENTO.provincia],
+            ["NRA:", ESTABLECIMIENTO.nra, "", ""]
+        ];
+        doc.setFontSize(8);
+        estRows.forEach(([l1, v1, l2, v2]) => {
+            const h = 7.5;
+            doc.rect(m, y, w * 0.62, h);
+            doc.rect(m + w * 0.62, y, w * 0.38, h);
+            doc.setFont("helvetica", "bold");
+            doc.text(l1, m + 1.5, y + 3.2);
+            doc.setFont("helvetica", "normal");
+            doc.text(String(v1 || ""), m + 1.5, y + 6.4);
+            if (l2) {
+                doc.setFont("helvetica", "bold");
+                doc.text(l2, m + w * 0.62 + 1.5, y + 3.2);
+                doc.setFont("helvetica", "normal");
+                doc.text(String(v2 || ""), m + w * 0.62 + 1.5, y + 6.4);
+            }
+            y += h;
         });
 
-        function crearPdfBase64(nombre, docNum, firmaDataUrl) {
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF();
-            doc.setFontSize(16);
-            doc.text("Prueba de Registro", 14, 20);
-            doc.setFontSize(12);
-            doc.text("Nombre: " + nombre, 14, 34);
-            doc.text("Documento: " + docNum, 14, 44);
-            doc.text("Fecha: " + new Date().toISOString(), 14, 54);
-            if (firmaDataUrl) {
-                doc.text("Firma:", 14, 70);
-                doc.addImage(firmaDataUrl, "PNG", 14, 76, 80, 35);
-            }
-            return doc.output("datauristring").split(",")[1] || "";
+        y += 5;
+
+        // Datos del viajero
+        doc.setFillColor(34, 34, 34);
+        doc.rect(m, y, w, 6.5, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        doc.text("DATOS DEL VIAJERO", m + 2, y + 4.5);
+        doc.setTextColor(0, 0, 0);
+        y += 6.5;
+
+        const viajeroRows = [
+            ["Núm de documento de identidad:", p.Numero_Documento],
+            ["Tipo de documento (1):", p.Tipo_Documento],
+            ["Fecha expedición del documento (5):", fmtDate(p.Fecha_Expedicion_Documento)],
+            ["Nº soporte (DNI):", p.Numero_Soporte || ""],
+            ["Primer apellido:", p.Primer_Apellido],
+            ["Segundo apellido:", p.Segundo_Apellido || ""],
+            ["Nombre:", p.Nombre],
+            ["Sexo (2):", p.Sexo],
+            ["Fecha de nacimiento (3):", fmtDate(p.Fecha_Nacimiento)],
+            ["País de nacionalidad (4):", p.Nacionalidad],
+            ["Dirección habitual:", p.Direccion_Habitual],
+            ["Teléfono de contacto:", p.Telefono],
+            ["Fecha de entrada (5):", fmtDate(p.Fecha_Entrada)]
+        ];
+
+        const colLabel = w * 0.52;
+        doc.setFontSize(8.8);
+        viajeroRows.forEach(([label, val]) => {
+            const h = 7.4;
+            doc.rect(m, y, colLabel, h);
+            doc.rect(m + colLabel, y, w - colLabel, h);
+            doc.setFont("helvetica", "bold");
+            doc.text(label, m + 2, y + 4.8);
+            doc.setFont("helvetica", "normal");
+            doc.text(String(val || ""), m + colLabel + 2, y + 4.8);
+            y += h;
+        });
+
+        y += 8;
+
+        // Firma del viajero SIN MARCO / SIN RECUADRO
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.text("Firma del viajero", m, y);
+        if (firmaDataUrl) {
+            doc.addImage(firmaDataUrl, "PNG", m, y + 2, 65, 24);
         }
 
-        const estado = document.getElementById("estado");
-        const form = document.getElementById("form-prueba");
+        // Parte nº y Sello del establecimiento a la derecha
+        const rightX = m + w * 0.56;
+        doc.text("Parte nº:", rightX, y);
+        doc.line(rightX + 18, y + 0.5, m + w, y + 0.5);
+        doc.text("Sello del establecimiento", rightX, y + 14);
 
-        form.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            if (!hayFirma) {
-                estado.textContent = "Falta firmar antes de enviar.";
-                return;
-            }
+        y += 38;
 
-            const nombre = document.getElementById("nombre").value.trim();
-            const docNum = document.getElementById("doc").value.trim();
+        // Pie legal
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.6);
+        const legal = "La recogida y tratamiento de datos se realizará de acuerdo con el Reglamento (UE) 2016/679 (RGPD), la Ley Orgánica 3/2018 (LOPDGDD), el Real Decreto 933/2021 y al amparo de lo dispuesto en la Ley Orgánica 4/2015 de Protección de la Seguridad Ciudadana.";
+        doc.text(doc.splitTextToSize(legal, w), m, y);
+
+        return doc.output("datauristring").split(",")[1] || "";
+    }
+
+    const btnEnviar = document.getElementById("btn-enviar-final");
+    btnEnviar.addEventListener("click", async () => {
+        btnEnviar.disabled = true;
+        btnEnviar.textContent = "Enviando...";
+        try {
+            const p = leerPayload();
             const firmaDataUrl = canvas.toDataURL("image/png");
-            const pdfBase64 = crearPdfBase64(nombre, docNum, firmaDataUrl);
+            const frontal = await toB64(inputFrontal.files[0]);
+            const reverso = await toB64(inputReverso.files[0]);
 
-            const payload = {
-                build: "2026-12-23-v3",
-                Nombre: nombre,
-                Numero_Documento: docNum,
-                Fecha_Firma: new Date().toISOString(),
-                firma_base64: firmaDataUrl,
-                pdf_base64: pdfBase64
-            };
+            p.Fecha_Firma = new Date().toISOString();
+            p.firma_base64 = firmaDataUrl;
+            p.pdf_base64 = generarPdfPlantillaBase64(p, firmaDataUrl);
+            p.adjunto_frontal_base64 = frontal.base64;
+            p.adjunto_frontal_nombre = frontal.name;
+            p.adjunto_frontal_tipo = frontal.type;
+            p.adjunto_reverso_base64 = reverso.base64;
+            p.adjunto_reverso_nombre = reverso.name;
+            p.adjunto_reverso_tipo = reverso.type;
 
-            estado.textContent = "Enviando... PDF chars: " + pdfBase64.length + " | Firma chars: " + firmaDataUrl.length;
-
-            try {
-                const res = await fetch(URL_CONECTOR, {
-                    method: "POST",
-                    headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify(payload)
-                });
-                const txt = await res.text();
-                estado.textContent = "HTTP " + res.status + "\nRespuesta:\n" + txt;
-            } catch (err) {
-                estado.textContent = "Error fetch:\n" + err.message;
+            const res = await fetch(URL_CONECTOR, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(p)
+            });
+            const data = JSON.parse(await res.text());
+            if (!res.ok || data.result !== "success") {
+                throw new Error(data.message || "Error al enviar.");
             }
-        });
-    </script>
+
+            modal.style.display = "none";
+            document.getElementById("formulario-viajeros").reset();
+            document.getElementById("Fecha_Entrada").value = hoy;
+            document.getElementById("Nacionalidad").value = "ESPAÑA";
+            document.getElementById("btn-limpiar-firma").click();
+            document.getElementById("status-frontal").textContent = "Sin adjuntar";
+            document.getElementById("status-reverso").textContent = "Sin adjuntar";
+            syncReglasDNI();
+            document.getElementById("mensaje-exito").style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (err) {
+            alert("Error al enviar: " + err.message);
+        } finally {
+            btnEnviar.disabled = false;
+            btnEnviar.textContent = "Confirmar y enviar";
+        }
+    });
+</script>
 </body>
 </html>
