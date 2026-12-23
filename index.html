@@ -1,609 +1,1060 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Registro de Viajeros Guest Registration</title>
-<style>
-/* Tipografía Premium: Helvetica Neue como prioridad principal */
-body {
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  background-color: #ffffff;
-  color: #000000;
-  line-height: 1.3;
-  padding: 20px;
-  margin: 0;
-}
-.container { max-width: 600px; background: #ffffff; margin: 20px auto; padding: 20px; }
-h2 { font-weight: 700; text-align: center; color: #000000; margin-bottom: 5px; font-size: 26px; text-transform: uppercase; letter-spacing: 0.6px; }
-.subtitle { text-align: center; color: #000000; font-size: 18px; margin-bottom: 30px; border-bottom: 1px solid #000000; padding-bottom: 15px; }
-
-/* Formateo de texto en inglés - Contraste optimizado sin barra */
-.en { font-style: italic; font-weight: 300; opacity: 0.9; color: #333333; margin-left: 4px; }
-.privacy-en { font-style: normal; font-weight: normal; opacity: 1; color: #000000; }
-
-/* Acordeón de Privacidad Sencillo */
-.privacy-accordion { border: 1px solid #000000; margin-bottom: 25px; }
-.accordion-header { padding: 10px 15px; font-size: 13px; font-weight: bold; color: #000000; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
-.accordion-header::after { content: '▼'; font-size: 10px; color: #000000; }
-.accordion-header.active::after { content: '▲'; }
-.accordion-content { padding: 15px; display: none; font-size: 12px; color: #000000; border-top: 1px solid #000000; background-color: #ffffff; }
-.accordion-content ul { margin: 8px 0; padding-left: 20px; }
-.accordion-content li { margin-bottom: 6px; }
-.lang-section { padding: 10px 0; }
-.lang-section:first-child { border-bottom: 1px dashed #000000; }
-
-/* Formulario Plano con Casillas Celeste Claro */
-.form-group { margin-bottom: 20px; }
-label { display: block; margin-bottom: 8px; font-weight: bold; color: #000000; font-size: 15px; }
-input, select { width: 100%; padding: 11px; border: none; box-sizing: border-box; font-size: 18px; background-color: #e8f4fd; color: #000000; border-radius: 4px; font-family: inherit; }
-input:focus, select:focus { outline: 1px solid #000000; background-color: #d4eafd; }
-
-/* Estilos para las zonas grandes de carga de archivos (Zonas cuadradas celestes) */
-.file-uploader-container { display: flex; flex-direction: column; align-items: center; width: 100%; }
-.custom-file-box {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background-color: #e8f4fd; border: none; color: #000000; padding: 40px 15px;
-  border-radius: 12px; cursor: pointer; width: 100%; box-sizing: border-box; text-align: center;
-  transition: background-color 0.2s;
-}
-.custom-file-box.dragover, .custom-file-box:hover { background-color: #d4eafd; }
-.custom-file-box .box-icon { font-size: 54px; margin-bottom: 12px; line-height: 1; pointer-events: none; }
-.custom-file-box .box-text { font-size: 14px; font-weight: bold; pointer-events: none; }
-.custom-file-box .en-btn { font-style: italic; font-weight: 300; opacity: 0.85; color: #333333; margin-left: 4px; }
-.file-status-text { font-size: 12px; color: #666666; margin-top: 8px; padding: 0 4px; word-break: break-all; text-align: center; }
-
-/* Firma digital */
-.signature-box {
-  background-color: #e8f4fd;
-  border: 1px solid #000000;
-  border-radius: 4px;
-  overflow: hidden;
-}
-canvas#canvas-firma {
-  display: block;
-  width: 100%;
-  height: 150px;
-  touch-action: none;
-  cursor: crosshair;
-}
-.signature-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 8px;
-  font-size: 12px;
-  color: #000000;
-}
-#btn-limpiar-firma {
-  background: #ffffff;
-  border: 1px solid #000000;
-  color: #000000;
-  padding: 6px 12px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: bold;
-  font-family: inherit;
-}
-#btn-limpiar-firma:hover {
-  background: #222222;
-  color: #ffffff;
-}
-
-/* Estilos para el texto por defecto (Placeholder) */
-input::placeholder { color: #8fa0ae; opacity: 1; font-weight: 300; }
-input::-webkit-input-placeholder { color: #8fa0ae; font-weight: 300; }
-input::-moz-placeholder { color: #8fa0ae; opacity: 1; font-weight: 300; }
-input:-ms-input-placeholder { color: #8fa0ae; font-weight: 300; }
-
-/* Opciones por defecto en los select */
-select:invalid, select option[value=""] { color: #8fa0ae; }
-select option { color: #000000; background-color: #ffffff; }
-
-.row { display: flex; gap: 15px; }
-.row .form-group { flex: 1; }
-
-.btn-container { text-align: center; margin-top: 10px; }
-
-/* Botón de verificar minimalista */
-#btn-revisar {
-  width: auto; min-width: 200px; padding: 12px 30px; background-color: #ffffff;
-  border: 1px solid #000000; color: #000000; font-size: 14px; font-weight: bold;
-  cursor: pointer; border-radius: 4px; text-transform: uppercase; font-family: inherit;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-}
-#btn-revisar:hover { background-color: #222222; color: #ffffff; border-color: #222222; }
-#btn-revisar .en { color: #333333; opacity: 1; }
-#btn-revisar:hover .en { color: #e0e0e0; }
-
-/* Bloque Legal */
-.legal-container { border-top: 1px solid #000000; padding-top: 25px; margin-top: 45px; font-size: 11px; color: #000000; text-align: justify; }
-.legal-block-es { margin-bottom: 20px; }
-.legal-block-en { font-style: normal; font-weight: normal; opacity: 0.85; }
-.legal-title { font-weight: bold; text-transform: uppercase; margin-bottom: 6px; font-size: 11.5px; letter-spacing: normal; }
-
-#mensaje-exito {
-  display: none; border: 2px solid #279FF5; background-color: #ffffff; color: #000000;
-  padding: 25px; border-radius: 4px; text-align: center; font-weight: bold;
-  margin-bottom: 25px; font-size: 19px; line-height: 1.6;
-}
-#mensaje-exito .en { font-size: 17px; display: block; margin-top: 5px; color: #333333; }
-
-/* Modal de Confirmación */
-.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); overflow-y: auto; padding: 10px; box-sizing: border-box; }
-.modal-content { background-color: #ffffff; margin: 30px auto; padding: 25px; border: 1px solid #000000; max-width: 500px; border-radius: 4px; }
-.modal h3 { margin-top: 0; color: #000000; border-bottom: 1px solid #000000; padding-bottom: 10px; font-size: 18px; text-transform: uppercase; }
-.review-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
-.review-table td { padding: 8px; border-bottom: 1px solid #000000; vertical-align: top; color: #000000; }
-.review-table td:first-child { font-weight: bold; width: 45%; }
-
-.modal-buttons { display: flex; gap: 10px; margin-top: 20px; }
-.modal-buttons button { width: 100%; padding: 12px; font-size: 14px; font-weight: bold; cursor: pointer; text-transform: uppercase; font-family: inherit; }
-.btn-confirmar { background-color: #222222; border: 1px solid #222222; color: #ffffff; flex: 2; border-radius: 4px; }
-.btn-confirmar:hover { background-color: #ffffff; color: #222222; }
-.btn-confirmar .en { color: #e0e0e0; }
-.btn-confirmar:hover .en { color: #333333; }
-.btn-editar { background-color: #ffffff; color: #000000; border: 1px solid #000000; flex: 1; border-radius: 4px; }
-.btn-editar:hover { background-color: #222222; color: #ffffff; border-color: #222222; }
-.btn-editar .en { color: #333333; }
-.btn-editar:hover .en { color: #e0e0e0; }
-
-/* ADAPTACIÓN MÓVIL OPTIMIZADA */
-@media screen and (max-width: 500px) {
-  body { padding: 16px; }
-  .container { padding: 18px; margin: 10px auto; }
-  label { font-size: 16px; margin-bottom: 6px; }
-  label .en, .subtitle .en, #btn-revisar .en { display: block; margin-left: 0; margin-top: 3px; font-size: 13.5px; }
-  .row { flex-direction: column; gap: 0; }
-  .accordion-header { flex-direction: column; align-items: flex-start; position: relative; padding-right: 35px; }
-  .accordion-header .en { display: block; margin-left: 0; margin-top: 4px; font-weight: normal; font-size: 12px; }
-  .accordion-header::after { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); }
-  .subtitle { font-size: 15px; margin-bottom: 25px; }
-  h2 { font-size: 22px; }
-  .custom-file-box { padding: 30px 10px; }
-  .custom-file-box .box-icon { font-size: 46px; }
-  .custom-file-box .en-btn { display: inline; margin-left: 2px; font-size: 12.5px; }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CheckInFácil - Registro de Viajeros (SES.Hospedajes)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        },
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        emerald: {
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Estilos para el canvas de firma */
+        .signature-pad {
+            touch-action: none;
+            cursor: crosshair;
+        }
+        /* Animaciones suaves */
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Estilos específicos para impresión / PDF en formato A4 */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+            body {
+                background-color: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-sheet {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            .page-break-inside-avoid {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
 </head>
-<body>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-<div class="container">
-  <div id="mensaje-exito">
-    ¡Registro enviado correctamente! Muchas gracias.<br>
-    <span class="en" style="margin-left: 0;">Form submitted successfully! Thank you.</span>
-  </div>
+    <!-- Contenedor de notificaciones Toast (reemplaza alert()) -->
+    <div id="toast-container" class="no-print fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
 
-  <form id="formulario-viajeros">
-    <h2>Registro de Viajeros</h2>
-    <div class="subtitle">Parte oficial de entrada <span class="en">Guest Registration Form</span></div>
-
-    <div class="privacy-accordion">
-      <div class="accordion-header" id="accordion-toggle">
-        Seguridad y Privacidad de tus datos <span class="en">Data Security & Privacy INFO</span>
-      </div>
-      <div class="accordion-content" id="accordion-content">
-        <div class="lang-section">
-          Para cumplir con la legislación española (RD 933/2021), debemos registrar a los viajeros antes de su llegada. Tu información se protege así:
-          <ul>
-            <li><strong>Circuito cifrado punto a punto:</strong> Tus datos e imágenes viajan blindados directamente al sistema de gestión de la propiedad sin intermediarios comerciales ni almacenamiento en servidores externos.</li>
-            <li><strong>Sin fines comerciales:</strong> Solo se recopilan para el registro obligatorio ante las Autoridades de Seguridad (Policía/Guardia Civil). Nunca se usarán para publicidad o marketing.</li>
-            <li><strong>Conservación limitada:</strong> Se guardan bajo estricta confidencialidad de acuerdo con el RGPD y se eliminarán de forma definitiva una vez venza el plazo legal exigido.</li>
-          </ul>
+    <!-- Barra de navegación superior -->
+    <header class="no-print bg-navy-900 text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-emerald-500 flex items-center justify-center shadow-inner">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight leading-none">CheckIn<span class="text-emerald-400">Fácil</span></h1>
+                    <p class="text-[11px] text-slate-300 mt-0.5">Registro de Viajeros · SES.Hospedajes</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="loadDemoData()" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5" title="Rellenar con datos de ejemplo para probar">
+                    <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    <span class="hidden sm:inline">Datos de ejemplo</span>
+                    <span class="sm:hidden">Demo</span>
+                </button>
+            </div>
         </div>
-        <div class="lang-section privacy-en">
-          To comply with Spanish law (RD 933/2021), we must register all guests prior to arrival. Your information is protected as follows:
-          <ul>
-            <li><strong>End-to-end encrypted loop:</strong> Your data and images are fully encrypted and sent directly to the property's management system, completely bypassing third-party vendors and external database logging.</li>
-            <li><strong>No Commercial Use:</strong> Information is collected strictly for mandatory check-in documentation with State Security Forces. It will never be used for marketing or advertising.</li>
-            <li><strong>Secure Retention:</strong> Processed in full compliance with GDPR, your records are handled under strict confidentiality and permanently deleted once the legal holding period expires.</li>
-          </ul>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- Stepper / Indicador de pasos (Oculto al imprimir) -->
+        <nav aria-label="Progreso" class="no-print mb-6 sm:mb-8">
+            <div class="bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-slate-200/80">
+                <ol class="grid grid-cols-4 gap-2 sm:gap-4" id="stepper-nav">
+                    <!-- Paso 1 -->
+                    <li>
+                        <button type="button" onclick="goToStep(1)" class="step-btn w-full flex flex-col sm:flex-row items-center sm:items-center gap-1.5 sm:gap-3 text-left p-2 rounded-xl transition" data-step="1">
+                            <span class="step-circle w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition">1</span>
+                            <span class="text-[11px] sm:text-sm font-semibold leading-tight text-center sm:text-left">Alojamiento</span>
+                        </button>
+                    </li>
+                    <!-- Paso 2 -->
+                    <li>
+                        <button type="button" onclick="goToStep(2)" class="step-btn w-full flex flex-col sm:flex-row items-center sm:items-center gap-1.5 sm:gap-3 text-left p-2 rounded-xl transition" data-step="2">
+                            <span class="step-circle w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition">2</span>
+                            <span class="text-[11px] sm:text-sm font-semibold leading-tight text-center sm:text-left">Viajeros</span>
+                        </button>
+                    </li>
+                    <!-- Paso 3 -->
+                    <li>
+                        <button type="button" onclick="goToStep(3)" class="step-btn w-full flex flex-col sm:flex-row items-center sm:items-center gap-1.5 sm:gap-3 text-left p-2 rounded-xl transition" data-step="3">
+                            <span class="step-circle w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition">3</span>
+                            <span class="text-[11px] sm:text-sm font-semibold leading-tight text-center sm:text-left">Firma</span>
+                        </button>
+                    </li>
+                    <!-- Paso 4 -->
+                    <li>
+                        <button type="button" onclick="goToStep(4)" class="step-btn w-full flex flex-col sm:flex-row items-center sm:items-center gap-1.5 sm:gap-3 text-left p-2 rounded-xl transition" data-step="4">
+                            <span class="step-circle w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition">4</span>
+                            <span class="text-[11px] sm:text-sm font-semibold leading-tight text-center sm:text-left">Parte Oficial</span>
+                        </button>
+                    </li>
+                </ol>
+            </div>
+        </nav>
+
+        <!-- =================================================================== -->
+        <!-- PASO 1: DATOS DEL ALOJAMIENTO Y LA RESERVA                          -->
+        <!-- =================================================================== -->
+        <section id="step-1" class="no-print fade-in">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="px-5 sm:px-7 py-5 border-b border-slate-100 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">1. Datos del Alojamiento y Reserva</h2>
+                        <p class="text-sm text-slate-500 mt-0.5">Información del inmueble y fechas de la estancia.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="savePropertyToStorage()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
+                            </svg>
+                            Guardar alojamiento
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-7 space-y-6">
+                    <!-- Bloque: Alojamiento -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nombre del alojamiento *</label>
+                            <input type="text" id="prop-name" placeholder="Ej. Apartamento Mirador del Mar" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Código de establecimiento (SES / VUT)</label>
+                            <input type="text" id="prop-code" placeholder="Ej. VFT/MA/12345" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">NIF / CIF del titular (opcional)</label>
+                            <input type="text" id="prop-nif" placeholder="Ej. 12345678Z" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm uppercase">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Dirección completa del alojamiento *</label>
+                            <input type="text" id="prop-address" placeholder="Calle, número, piso, puerta..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Municipio y Provincia *</label>
+                            <input type="text" id="prop-city" placeholder="Ej. Nerja, Málaga" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Código Postal</label>
+                            <input type="text" id="prop-cp" placeholder="Ej. 29780" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm">
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-100">
+
+                    <!-- Bloque: Reserva -->
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+                            Detalles de la Reserva
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Fecha de entrada *</label>
+                                <input type="date" id="res-checkin" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Fecha de salida *</label>
+                                <input type="date" id="res-checkout" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Referencia de reserva</label>
+                                <input type="text" id="res-ref" placeholder="Ej. HM9X82K1" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm uppercase">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs text-slate-500">* Campos obligatorios</span>
+                    <button type="button" onclick="nextStep(1)" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
+                        Siguiente: Viajeros
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PASO 2: DATOS DE LOS VIAJEROS (Múltiples huéspedes dinámicos)       -->
+        <!-- =================================================================== -->
+        <section id="step-2" class="no-print hidden fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">2. Datos de los Viajeros</h2>
+                    <p class="text-sm text-slate-500">Añade los datos de todos los huéspedes que se alojarán en el inmueble.</p>
+                </div>
+                <button type="button" onclick="addGuest()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2 shrink-0">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    Añadir otro viajero
+                </button>
+            </div>
+
+            <!-- Contenedor dinámico de tarjetas de viajeros -->
+            <div id="guests-container" class="space-y-5"></div>
+
+            <!-- Barra inferior de navegación -->
+            <div class="mt-6 bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between">
+                <button type="button" onclick="goToStep(1)" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                    </svg>
+                    Atrás
+                </button>
+                <button type="button" onclick="nextStep(2)" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
+                    Siguiente: Firma
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PASO 3: FIRMA DIGITAL Y CONSENTIMIENTO                              -->
+        <!-- =================================================================== -->
+        <section id="step-3" class="no-print hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="px-5 sm:px-7 py-5 border-b border-slate-100 bg-slate-50/60">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">3. Firma Digital y Declaración</h2>
+                    <p class="text-sm text-slate-500 mt-0.5">El titular de la reserva (o el viajero principal) debe firmar en el recuadro inferior.</p>
+                </div>
+
+                <div class="p-5 sm:p-7 space-y-6">
+                    <!-- Recuadro del Canvas de firma -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-600">Firma con el dedo o con el ratón *</label>
+                            <button type="button" onclick="clearSignature()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-rose-50 transition">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                                Limpiar firma
+                            </button>
+                        </div>
+                        <div class="relative rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 overflow-hidden">
+                            <canvas id="signature-canvas" class="signature-pad w-full h-56 block"></canvas>
+                            <div id="signature-placeholder" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-slate-400">
+                                <svg class="w-8 h-8 mb-1 opacity-60" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+                                </svg>
+                                <span class="text-sm font-medium">Firma aquí</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Checkbox de consentimiento RGPD -->
+                    <label class="flex items-start gap-3 p-4 rounded-xl bg-brand-50/60 border border-brand-100 cursor-pointer">
+                        <input type="checkbox" id="gdpr-consent" class="mt-0.5 w-5 h-5 rounded text-brand-600 focus:ring-brand-500 border-slate-300">
+                        <span class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Declaro que los datos facilitados son verídicos y autorizo su tratamiento conforme al <strong>Real Decreto 933/2021</strong> y al RGPD (UE 2016/679) con la única finalidad de cumplir con la obligación legal de registro documental e información de viajeros ante las Fuerzas y Cuerpos de Seguridad del Estado (SES.Hospedajes).
+                        </span>
+                    </label>
+                </div>
+
+                <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+                    <button type="button" onclick="goToStep(2)" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                        </svg>
+                        Atrás
+                    </button>
+                    <button type="button" onclick="generateReport()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Generar Parte de Entrada
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PASO 4: VISTA PREVIA OFICIAL Y EXPORTACIÓN                          -->
+        <!-- =================================================================== -->
+        <section id="step-4" class="hidden fade-in">
+            <!-- Barra de acciones (No se imprime) -->
+            <div class="no-print mb-5 bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                <button type="button" onclick="goToStep(3)" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                    </svg>
+                    Editar datos
+                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="exportXML()" class="px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                        </svg>
+                        XML (SES.Hospedajes)
+                    </button>
+                    <button type="button" onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
+                        CSV
+                    </button>
+                    <button type="button" onclick="exportJSON()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
+                        JSON
+                    </button>
+                    <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+                        </svg>
+                        Imprimir / PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- HOJA OFICIAL IMPRIMIBLE (A4) -->
+            <article id="official-document" class="print-sheet bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-10 text-slate-900">
+                <!-- Se rellena dinámicamente mediante JavaScript -->
+            </article>
+        </section>
+
+    </main>
+
+    <!-- Pie de página discreto (Oculto al imprimir) -->
+    <footer class="no-print border-t border-slate-200 bg-white py-5 mt-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>Tus datos se procesan 100% en tu navegador. No se envía información a ningún servidor externo.</p>
+            <p class="font-medium text-slate-600">CheckInFácil · Adaptado al RD 933/2021</p>
         </div>
-      </div>
-    </div>
+    </footer>
 
-    <div class="form-group">
-      <label>Nombre <span class="en">First Name:</span></label>
-      <input type="text" name="Nombre" required>
-    </div>
+    <!-- =================================================================== -->
+    <!-- LÓGICA DE LA APLICACIÓN (JavaScript puro)                           -->
+    <!-- =================================================================== -->
+    <script>
+        // Estado global de la aplicación
+        let currentStep = 1;
+        let guestCounter = 0;
+        let guests = [];
+        let signatureDataUrl = '';
+        let isDrawing = false;
+        let hasSignature = false;
 
-    <div class="row">
-      <div class="form-group">
-        <label>Primer Apellido <span class="en">First Surname:</span></label>
-        <input type="text" name="Primer_Apellido" required>
-      </div>
-      <div class="form-group">
-        <label>Segundo Apellido <span class="en">(Only Spaniards):</span></label>
-        <input type="text" name="Segundo_Apellido" id="field-apellido">
-      </div>
-    </div>
+        // Elementos del DOM
+        const canvas = document.getElementById('signature-canvas');
+        const ctx = canvas.getContext('2d');
+        const sigPlaceholder = document.getElementById('signature-placeholder');
 
-    <div class="row">
-      <div class="form-group">
-        <label>Sexo <span class="en">Sex:</span></label>
-        <select name="Sexo" required>
-          <option value="" disabled selected hidden>Seleccione... Select...</option>
-          <option value="F">Femenino <span class="en">Female (F)</span></option>
-          <option value="M">Masculino <span class="en">Male (M)</span></option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Fecha de Nacimiento <span class="en">Date of Birth:</span></label>
-        <input type="date" name="Fecha_Nacimiento" required>
-      </div>
-    </div>
+        // Inicialización al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            loadPropertyFromStorage();
+            setDefaultDates();
+            addGuest(); // Primer viajero por defecto
+            updateStepperUI();
+            initSignaturePad();
+        });
 
-    <div class="form-group">
-      <label>País de Nacionalidad <span class="en">Country of Nationality:</span></label>
-      <input type="text" name="Nacionalidad" required>
-    </div>
+        // Establecer fechas por defecto (hoy y dentro de 3 días)
+        function setDefaultDates() {
+            const checkinEl = document.getElementById('res-checkin');
+            const checkoutEl = document.getElementById('res-checkout');
+            if (!checkinEl.value) {
+                const today = new Date();
+                const out = new Date(today);
+                out.setDate(today.getDate() + 3);
+                checkinEl.value = today.toISOString().split('T')[0];
+                checkoutEl.value = out.toISOString().split('T')[0];
+            }
+        }
 
-    <div class="row">
-      <div class="form-group">
-        <label>Tipo de Documento <span class="en">Document Type:</span></label>
-        <select name="Tipo_Documento" id="select-documento" required>
-          <option value="DNI">DNI (España <span class="en">Spain</span>)</option>
-          <option value="Pasaporte">Pasaporte <span class="en">Passport</span></option>
-          <option value="Carta de Identidad">Carta de identidad comunitaria <span class="en">National Identity Card</span></option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Nº Documento <span class="en">Document Number:</span></label>
-        <input type="text" name="Numero_Documento" required>
-      </div>
-    </div>
+        // Sistema de notificaciones Toast (reemplaza alert)
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-navy-900 text-white'
+            };
+            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 fade-in pointer-events-auto`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
 
-    <div class="row">
-      <div class="form-group">
-        <label>Fecha de Expedición <span class="en">Issue Date:</span></label>
-        <input type="date" name="Fecha_Expedicion_Documento" required>
-      </div>
-      <div class="form-group">
-        <label>Nº Soporte (Solo DNI español):</label>
-        <input type="text" name="Numero_Soporte" id="field-soporte" placeholder="Ej: AAA000123 / IDESP999999">
-        <small style="display: block; font-size: 11px; color: #000000; margin-top: 4px; line-height: 1.2;">
-          En el frontal del DNI, bajo la fecha de nacimiento (3 letras y 6 números). <span class="en">Front of ID, under date of birth (3 letters, 6 numbers).</span>
-        </small>
-      </div>
-    </div>
+        // ===================================================================
+        // GUARDADO / CARGA DEL ALOJAMIENTO EN localStorage
+        // ===================================================================
+        function savePropertyToStorage() {
+            const data = {
+                name: document.getElementById('prop-name').value.trim(),
+                code: document.getElementById('prop-code').value.trim(),
+                nif: document.getElementById('prop-nif').value.trim(),
+                address: document.getElementById('prop-address').value.trim(),
+                city: document.getElementById('prop-city').value.trim(),
+                cp: document.getElementById('prop-cp').value.trim()
+            };
+            localStorage.setItem('checkinfacil_property', JSON.stringify(data));
+            showToast('Datos del alojamiento guardados en este navegador.', 'success');
+        }
 
-    <div class="form-group">
-      <label>Dirección de Residencia Habitual <span class="en">Home Address:</span></label>
-      <input type="text" name="Direccion_Habitual" required>
-    </div>
+        function loadPropertyFromStorage() {
+            const saved = localStorage.getItem('checkinfacil_property');
+            if (!saved) return;
+            try {
+                const data = JSON.parse(saved);
+                if (data.name) document.getElementById('prop-name').value = data.name;
+                if (data.code) document.getElementById('prop-code').value = data.code;
+                if (data.nif) document.getElementById('prop-nif').value = data.nif;
+                if (data.address) document.getElementById('prop-address').value = data.address;
+                if (data.city) document.getElementById('prop-city').value = data.city;
+                if (data.cp) document.getElementById('prop-cp').value = data.cp;
+            } catch (e) {
+                console.error('Error al cargar alojamiento:', e);
+            }
+        }
 
-    <div class="form-group">
-      <label>Teléfono de Contacto <span class="en">Contact Phone Number:</span></label>
-      <input type="tel" name="Telefono" required>
-    </div>
+        // ===================================================================
+        // NAVEGACIÓN ENTRE PASOS (STEPPER)
+        // ===================================================================
+        function goToStep(step) {
+            if (step === 4 && !hasSignature) {
+                showToast('Completa y genera el parte desde el paso 3.', 'info');
+                return;
+            }
+            currentStep = step;
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`step-${i}`).classList.toggle('hidden', i !== step);
+            }
+            updateStepperUI();
+            if (step === 3) {
+                setTimeout(resizeCanvas, 50);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
-    <div class="form-group" style="margin-bottom: 25px;">
-      <label>Adjuntar Documento <span class="en">Attach ID/Passport:</span></label>
-      <div class="row" style="margin-bottom: 8px;">
-        <div class="form-group" style="margin-bottom: 0;">
-          <div class="file-uploader-container">
-            <label for="foto-frontal" class="custom-file-box" id="dropzone-frontal">
-              <span class="box-icon">🪪</span>
-              <span class="box-text">Anverso<span class="en-btn">/ Front</span></span>
-            </label>
-            <input type="file" id="foto-frontal" accept="image/jpeg, image/jpg, image/png" style="display: none;">
-            <div class="file-status-text" id="status-frontal">No adjuntada / Not attached</div>
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom: 0;">
-          <div class="file-uploader-container">
-            <label for="foto-reverso" class="custom-file-box" id="dropzone-reverso">
-              <span class="box-icon">🪪</span>
-              <span class="box-text">Reverso<span class="en-btn">/ Back</span></span>
-            </label>
-            <input type="file" id="foto-reverso" accept="image/jpeg, image/jpg, image/png" style="display: none;">
-            <div class="file-status-text" id="status-reverso">No adjuntada / Not attached</div>
-          </div>
-        </div>
-      </div>
+        function nextStep(fromStep) {
+            if (fromStep === 1) {
+                const name = document.getElementById('prop-name').value.trim();
+                const address = document.getElementById('prop-address').value.trim();
+                const city = document.getElementById('prop-city').value.trim();
+                const checkin = document.getElementById('res-checkin').value;
+                const checkout = document.getElementById('res-checkout').value;
 
-      <small style="display: block; font-size: 15px; color: #000000; margin-top: 14px; text-align: left;">
-        Si le preocupa la privacidad puede enviar los archivos a través de WhatsApp con visualización única al <strong>+34 635445923</strong>.
-        <span class="en" style="display: block; margin-left: 0; margin-top: 3px; font-size: 15px;">If you are concerned about privacy, you can send the files via WhatsApp using the view-once feature to <strong>+34 635445923</strong>.</span>
-      </small>
-    </div>
+                if (!name || !address || !city || !checkin || !checkout) {
+                    showToast('Por favor, rellena todos los campos obligatorios (*) del alojamiento y reserva.', 'error');
+                    return;
+                }
+                if (checkout < checkin) {
+                    showToast('La fecha de salida no puede ser anterior a la de entrada.', 'error');
+                    return;
+                }
+                goToStep(2);
+            } else if (fromStep === 2) {
+                syncGuestsFromDOM();
+                for (let i = 0; i < guests.length; i++) {
+                    const g = guests[i];
+                    if (!g.firstName || !g.lastName1 || !g.birthDate || !g.nationality || !g.docNumber) {
+                        showToast(`Faltan campos obligatorios (*) en el Viajero #${i + 1}.`, 'error');
+                        return;
+                    }
+                }
+                goToStep(3);
+            }
+        }
 
-    <div class="form-group">
-      <label>Firma <span class="en">Signature:</span></label>
-      <div class="signature-box">
-        <canvas id="canvas-firma"></canvas>
-      </div>
-      <div class="signature-actions">
-        <span id="status-firma">Sin firmar / Not signed</span>
-        <button type="button" id="btn-limpiar-firma">Borrar firma / Clear</button>
-      </div>
-    </div>
+        function updateStepperUI() {
+            document.querySelectorAll('.step-btn').forEach(btn => {
+                const step = parseInt(btn.dataset.step);
+                const circle = btn.querySelector('.step-circle');
+                btn.classList.remove('bg-brand-50', 'text-brand-700', 'text-emerald-700', 'text-slate-400');
+                circle.classList.remove('bg-brand-600', 'text-white', 'bg-emerald-500', 'bg-slate-200', 'text-slate-600');
 
-    <div class="btn-container">
-      <button type="button" id="btn-revisar">Verificar <span class="en">Review</span></button>
-    </div>
+                if (step === currentStep) {
+                    btn.classList.add('bg-brand-50', 'text-brand-700');
+                    circle.classList.add('bg-brand-600', 'text-white');
+                } else if (step < currentStep) {
+                    btn.classList.add('text-emerald-700');
+                    circle.classList.add('bg-emerald-500', 'text-white');
+                } else {
+                    btn.classList.add('text-slate-400');
+                    circle.classList.add('bg-slate-200', 'text-slate-600');
+                }
+            });
+        }
 
-    <div class="legal-container">
-      <div class="legal-block-es">
-        <div class="legal-title">Información básica sobre protección de datos:</div>
-        Los datos personales facilitados serán tratados por el propietario/gestor del alojamiento con la única finalidad de dar cumplimiento a la obligación legal de registro de viajeros y seguridad ciudadana, conforme al Real Decreto 933/2021, de 26 de octubre. Los datos se conservarán durante el plazo legal establecido por la normativa de seguridad aplicable y no serán cedidos a terceros salvo obligación legal.
-      </div>
-      <div class="legal-block-en">
-        <div class="legal-title">Basic information on data protection:</div>
-        The personal data provided will be processed by the property owner/manager for the sole purpose of complying with the legal obligation regarding guest registration and public safety, in accordance with Royal Decree 933/2021, of October 26. The data will be retained for the legal period established by the applicable safety regulations and will not be transferred to third parties except under legal obligation.
-      </div>
-    </div>
-  </form>
-</div>
+        // ===================================================================
+        // GESTIÓN DINÁMICA DE VIAJEROS
+        // ===================================================================
+        function addGuest(initialData = null) {
+            guestCounter++;
+            const id = guestCounter;
+            const guest = initialData || {
+                id,
+                firstName: '',
+                lastName1: '',
+                lastName2: '',
+                sex: 'M',
+                birthDate: '',
+                nationality: 'España',
+                residenceCountry: 'España',
+                address: '',
+                phone: '',
+                email: '',
+                docType: 'DNI',
+                docNumber: '',
+                supportNumber: '',
+                issueDate: '',
+                minorRelation: ''
+            };
+            guest.id = id;
+            guests.push(guest);
+            renderGuests();
+        }
 
-<div id="modal-confirmacion" class="modal">
-  <div class="modal-content">
-    <h3>Confirmar Datos <span class="en">Confirm Details</span></h3>
-    <p style="font-size: 13px; color: #000000; margin-bottom: 15px;">Por favor, revise que la información coincide exactamente con su documento de identidad: <span class="en">Please check that the information exactly matches your identity document:</span></p>
-    <table class="review-table" id="tabla-resumen"></table>
-    <div class="modal-buttons">
-      <button type="button" class="btn-editar" id="btn-cerrar-modal">Modificar <span class="en">Edit</span></button>
-      <button type="button" class="btn-confirmar" id="btn-enviar-final">Confirmar y Enviar <span class="en">Confirm and Send</span></button>
-    </div>
-  </div>
-</div>
+        function removeGuest(id) {
+            if (guests.length <= 1) {
+                showToast('Debe haber al menos un viajero en la reserva.', 'error');
+                return;
+            }
+            syncGuestsFromDOM();
+            guests = guests.filter(g => g.id !== id);
+            renderGuests();
+        }
 
-<script>
-const URL_CONECTOR = "https://script.google.com/macros/s/AKfycbzPWVx3TQHt_cwXGjKb3cQNVL-Y3qtkX8ut_uctftg-rODWcKxdLizJGkVY-rlfAVNYwg/exec";
+        function syncGuestsFromDOM() {
+            guests = guests.map(g => {
+                const card = document.getElementById(`guest-card-${g.id}`);
+                if (!card) return g;
+                return {
+                    ...g,
+                    firstName: card.querySelector('.g-firstName').value.trim(),
+                    lastName1: card.querySelector('.g-lastName1').value.trim(),
+                    lastName2: card.querySelector('.g-lastName2').value.trim(),
+                    sex: card.querySelector('.g-sex').value,
+                    birthDate: card.querySelector('.g-birthDate').value,
+                    nationality: card.querySelector('.g-nationality').value.trim(),
+                    residenceCountry: card.querySelector('.g-residenceCountry').value.trim(),
+                    address: card.querySelector('.g-address').value.trim(),
+                    phone: card.querySelector('.g-phone').value.trim(),
+                    email: card.querySelector('.g-email').value.trim(),
+                    docType: card.querySelector('.g-docType').value,
+                    docNumber: card.querySelector('.g-docNumber').value.trim().toUpperCase(),
+                    supportNumber: card.querySelector('.g-supportNumber').value.trim().toUpperCase(),
+                    issueDate: card.querySelector('.g-issueDate').value,
+                    minorRelation: card.querySelector('.g-minorRelation').value
+                };
+            });
+        }
 
-// Acordeón
-const accToggle = document.getElementById('accordion-toggle');
-const accContent = document.getElementById('accordion-content');
-accToggle.addEventListener('click', function() {
-  this.classList.toggle('active');
-  accContent.style.display = accContent.style.display === "block" ? "none" : "block";
-});
+        function checkIfMinor(birthDateStr, guestId) {
+            const box = document.getElementById(`minor-box-${guestId}`);
+            if (!box || !birthDateStr) return;
+            const birth = new Date(birthDateStr);
+            const today = new Date();
+            let age = today.getFullYear() - birth.getFullYear();
+            const m = today.getMonth() - birth.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
+                age--;
+            }
+            box.classList.toggle('hidden', age >= 18);
+        }
 
-// Color select dinámico
-const selectSexo = document.querySelector('select[name="Sexo"]');
-selectSexo.addEventListener('change', function() {
-  this.style.color = this.value !== "" ? "#000000" : "#8fa0ae";
-});
+        function renderGuests() {
+            const container = document.getElementById('guests-container');
+            container.innerHTML = guests.map((g, index) => {
+                const isFirst = index === 0;
+                return `
+                <div id="guest-card-${g.id}" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden fade-in">
+                    <div class="px-5 sm:px-6 py-4 bg-slate-50/70 border-b border-slate-100 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-brand-600 text-white text-xs font-bold flex items-center justify-center">${index + 1}</span>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-800">
+                                Viajero #${index + 1} ${isFirst ? '<span class="text-xs font-medium text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full ml-1">Principal</span>' : ''}
+                            </h3>
+                        </div>
+                        ${guests.length > 1 ? `
+                        <button type="button" onclick="removeGuest(${g.id})" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg transition">
+                            Eliminar
+                        </button>` : ''}
+                    </div>
 
-// Obligatoriedad DNI
-const selectDocumento = document.getElementById('select-documento');
-const fieldApellido = document.getElementById('field-apellido');
-const fieldSoporte = document.getElementById('field-soporte');
-function evaluarObligatoriedadDNI() {
-  if (selectDocumento.value === "DNI") {
-    fieldApellido.required = true;
-    fieldSoporte.required = true;
-  } else {
-    fieldApellido.required = false;
-    fieldSoporte.required = false;
-  }
-}
-selectDocumento.addEventListener('change', evaluarObligatoriedadDNI);
-evaluarObligatoriedadDNI();
+                    <div class="p-5 sm:p-6 space-y-5">
+                        <!-- Datos personales -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Nombre *</label>
+                                <input type="text" value="${g.firstName}" class="g-firstName w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" placeholder="Ej. Ana">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Primer apellido *</label>
+                                <input type="text" value="${g.lastName1}" class="g-lastName1 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" placeholder="Ej. García">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Segundo apellido</label>
+                                <input type="text" value="${g.lastName2}" class="g-lastName2 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" placeholder="Opcional">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Sexo *</label>
+                                <select class="g-sex w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm bg-white">
+                                    <option value="M" ${g.sex === 'M' ? 'selected' : ''}>Mujer (F)</option>
+                                    <option value="H" ${g.sex === 'H' ? 'selected' : ''}>Hombre (M)</option>
+                                    <option value="O" ${g.sex === 'O' ? 'selected' : ''}>Otro</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Fecha de nacimiento *</label>
+                                <input type="date" value="${g.birthDate}" onchange="checkIfMinor(this.value, ${g.id})" class="g-birthDate w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Nacionalidad *</label>
+                                <input type="text" value="${g.nationality}" class="g-nationality w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" placeholder="Ej. España">
+                            </div>
+                        </div>
 
-// Referencias de elementos para archivos
-const inputFrontal = document.getElementById('foto-frontal');
-const inputReverso = document.getElementById('foto-reverso');
-const statusFrontal = document.getElementById('status-frontal');
-const statusReverso = document.getElementById('status-reverso');
-const dropzoneFrontal = document.getElementById('dropzone-frontal');
-const dropzoneReverso = document.getElementById('dropzone-reverso');
+                        <!-- Alerta automática de menor de edad -->
+                        <div id="minor-box-${g.id}" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-200">
+                            <label class="block text-xs font-bold text-amber-800 mb-1.5">Menor de edad detectado · Parentesco con el adulto responsable</label>
+                            <select class="g-minorRelation w-full sm:w-1/2 px-3.5 py-2 rounded-xl border border-amber-300 bg-white text-sm outline-none">
+                                <option value="">-- Seleccionar parentesco --</option>
+                                <option value="Hijo/a" ${g.minorRelation === 'Hijo/a' ? 'selected' : ''}>Hijo/a</option>
+                                <option value="Nieto/a" ${g.minorRelation === 'Nieto/a' ? 'selected' : ''}>Nieto/a</option>
+                                <option value="Tutelado/a" ${g.minorRelation === 'Tutelado/a' ? 'selected' : ''}>Tutelado/a</option>
+                                <option value="Sobrino/a" ${g.minorRelation === 'Sobrino/a' ? 'selected' : ''}>Sobrino/a</option>
+                                <option value="Otro familiar" ${g.minorRelation === 'Otro familiar' ? 'selected' : ''}>Otro familiar</option>
+                            </select>
+                        </div>
 
-function manejarTextoEstado(input, statusElement) {
-  if (input.files && input.files.length > 0) {
-    statusElement.innerHTML = `📄 ${input.files[0].name}`;
-    statusElement.style.color = "#000000";
-  } else {
-    statusElement.innerHTML = "No adjuntada / Not attached";
-    statusElement.style.color = "#666666";
-  }
-}
-inputFrontal.addEventListener('change', function() { manejarTextoEstado(this, statusFrontal); });
-inputReverso.addEventListener('change', function() { manejarTextoEstado(this, statusReverso); });
+                        <!-- Documento de identidad -->
+                        <div class="pt-4 border-t border-slate-100">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-3">Documento de Identidad</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Tipo *</label>
+                                    <select class="g-docType w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm bg-white">
+                                        <option value="DNI" ${g.docType === 'DNI' ? 'selected' : ''}>DNI / NIF</option>
+                                        <option value="PAS" ${g.docType === 'PAS' ? 'selected' : ''}>Pasaporte</option>
+                                        <option value="NIE" ${g.docType === 'NIE' ? 'selected' : ''}>NIE / TIE</option>
+                                        <option value="CON" ${g.docType === 'CON' ? 'selected' : ''}>Carné conducir</option>
+                                        <option value="OTR" ${g.docType === 'OTR' ? 'selected' : ''}>Otro</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nº Documento *</label>
+                                    <input type="text" value="${g.docNumber}" class="g-docNumber w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm uppercase" placeholder="Ej. 12345678A">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nº Soporte (DNI/NIE)</label>
+                                    <input type="text" value="${g.supportNumber}" class="g-supportNumber w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm uppercase" placeholder="Ej. BAA123456">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Fecha expedición</label>
+                                    <input type="date" value="${g.issueDate}" class="g-issueDate w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
+                                </div>
+                            </div>
+                        </div>
 
-// --- CONFIGURACIÓN DRAG AND DROP (ARRASTRAR Y SOLTAR) ---
-function prevenirPorDefecto(e) {
-  e.preventDefault();
-  e.stopPropagation();
-}
-['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
-  dropzoneFrontal.addEventListener(eventName, prevenirPorDefecto, false);
-  dropzoneReverso.addEventListener(eventName, prevenirPorDefecto, false);
-});
-['dragenter', 'dragover'].forEach(eventName => {
-  dropzoneFrontal.addEventListener(eventName, () => dropzoneFrontal.classList.add('dragover'), false);
-  dropzoneReverso.addEventListener(eventName, () => dropzoneReverso.classList.add('dragover'), false);
-});
-['dragleave', 'drop'].forEach(eventName => {
-  dropzoneFrontal.addEventListener(eventName, () => dropzoneFrontal.classList.remove('dragover'), false);
-  dropzoneReverso.addEventListener(eventName, () => dropzoneReverso.classList.remove('dragover'), false);
-});
-dropzoneFrontal.addEventListener('drop', function(e) {
-  const files = e.dataTransfer.files;
-  if (files.length > 0) {
-    inputFrontal.files = files;
-    manejarTextoEstado(inputFrontal, statusFrontal);
-  }
-}, false);
-dropzoneReverso.addEventListener('drop', function(e) {
-  const files = e.dataTransfer.files;
-  if (files.length > 0) {
-    inputReverso.files = files;
-    manejarTextoEstado(inputReverso, statusReverso);
-  }
-}, false);
+                        <!-- Contacto y residencia -->
+                        <div class="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Dirección habitual</label>
+                                <input type="text" value="${g.address}" class="g-address w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" placeholder="Calle, ciudad, CP">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">País de residencia</label>
+                                <input type="text" value="${g.residenceCountry}" class="g-residenceCountry w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" placeholder="Ej. España">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Teléfono</label>
+                                <input type="tel" value="${g.phone}" class="g-phone w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" placeholder="+34 600 000 000">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Correo electrónico</label>
+                                <input type="email" value="${g.email}" class="g-email w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" placeholder="viajero@ejemplo.com">
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
 
-// --- FIRMA DIGITAL ---
-const canvasFirma = document.getElementById('canvas-firma');
-const ctxFirma = canvasFirma.getContext('2d');
-const statusFirma = document.getElementById('status-firma');
-let dibujando = false;
-let tieneFirma = false;
+            // Comprobar menores si ya hay fecha cargada
+            guests.forEach(g => {
+                if (g.birthDate) checkIfMinor(g.birthDate, g.id);
+            });
+        }
 
-function ajustarCanvasFirma() {
-  const ratio = Math.max(window.devicePixelRatio || 1, 1);
-  const rect = canvasFirma.getBoundingClientRect();
-  if (!rect.width || !rect.height) return;
-  const snapshot = tieneFirma ? canvasFirma.toDataURL("image/png") : null;
-  canvasFirma.width = rect.width * ratio;
-  canvasFirma.height = rect.height * ratio;
-  ctxFirma.setTransform(ratio, 0, 0, ratio, 0, 0);
-  ctxFirma.lineWidth = 2.2;
-  ctxFirma.lineCap = "round";
-  ctxFirma.lineJoin = "round";
-  ctxFirma.strokeStyle = "#000000";
-  if (snapshot) {
-    const img = new Image();
-    img.onload = () => ctxFirma.drawImage(img, 0, 0, rect.width, rect.height);
-    img.src = snapshot;
-  }
-}
-window.addEventListener('resize', ajustarCanvasFirma);
-ajustarCanvasFirma();
+        // ===================================================================
+        // CANVAS DE FIRMA DIGITAL (Soporte ratón y táctil)
+        // ===================================================================
+        function resizeCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0) return;
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+        }
 
-function posFirma(e) {
-  const rect = canvasFirma.getBoundingClientRect();
-  const t = e.touches && e.touches.length ? e.touches[0] : e;
-  return { x: t.clientX - rect.left, y: t.clientY - rect.top };
-}
-function iniciarFirma(e) {
-  dibujando = true;
-  tieneFirma = true;
-  statusFirma.textContent = "Firmado / Signed";
-  const p = posFirma(e);
-  ctxFirma.beginPath();
-  ctxFirma.moveTo(p.x, p.y);
-  e.preventDefault();
-}
-function moverFirma(e) {
-  if (!dibujando) return;
-  const p = posFirma(e);
-  ctxFirma.lineTo(p.x, p.y);
-  ctxFirma.stroke();
-  e.preventDefault();
-}
-function terminarFirma() { dibujando = false; }
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
 
-canvasFirma.addEventListener('mousedown', iniciarFirma);
-canvasFirma.addEventListener('mousemove', moverFirma);
-window.addEventListener('mouseup', terminarFirma);
-canvasFirma.addEventListener('touchstart', iniciarFirma, { passive: false });
-canvasFirma.addEventListener('touchmove', moverFirma, { passive: false });
-window.addEventListener('touchend', terminarFirma);
+        function initSignaturePad() {
+            window.addEventListener('resize', resizeCanvas);
 
-document.getElementById('btn-limpiar-firma').addEventListener('click', () => {
-  ctxFirma.clearRect(0, 0, canvasFirma.width, canvasFirma.height);
-  tieneFirma = false;
-  statusFirma.textContent = "Sin firmar / Not signed";
-});
+            const startDraw = (e) => {
+                e.preventDefault();
+                isDrawing = true;
+                hasSignature = true;
+                sigPlaceholder.classList.add('hidden');
+                const pos = getPos(e);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+            };
 
-// Lógica del Formulario y Modal
-const formulario = document.getElementById('formulario-viajeros');
-const modal = document.getElementById('modal-confirmacion');
-const btnRevisar = document.getElementById('btn-revisar');
-const btnCerrarModal = document.getElementById('btn-cerrar-modal');
-const btnEnviarFinal = document.getElementById('btn-enviar-final');
-const tablaResumen = document.getElementById('tabla-resumen');
+            const draw = (e) => {
+                if (!isDrawing) return;
+                e.preventDefault();
+                const pos = getPos(e);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+            };
 
-btnRevisar.addEventListener('click', function() {
-  if (!formulario.checkValidity()) {
-    formulario.reportValidity();
-    return;
-  }
-  if (!tieneFirma) {
-    alert("Por favor, firme antes de continuar. / Please sign before continuing.");
-    return;
-  }
+            const endDraw = () => {
+                isDrawing = false;
+            };
 
-  tablaResumen.innerHTML = "";
-  const formData = new FormData(formulario);
-  formData.forEach((valor, llave) => {
-    const nombreLimpio = llave.replace(/_/g, " ");
-    tablaResumen.innerHTML += `<tr><td>${nombreLimpio}:</td><td>${valor || '---'}</td></tr>`;
-  });
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', draw);
+            window.addEventListener('mouseup', endDraw);
 
-  const fileFrontal = inputFrontal.files[0];
-  const fileReverso = inputReverso.files[0];
-  tablaResumen.innerHTML += `<tr><td>Anverso / Front:</td><td>${fileFrontal ? fileFrontal.name : 'No adjuntada / Not attached'}</td></tr>`;
-  tablaResumen.innerHTML += `<tr><td>Reverso / Back:</td><td>${fileReverso ? fileReverso.name : 'No adjuntada / Not attached'}</td></tr>`;
-  tablaResumen.innerHTML += `<tr><td>Firma / Signature:</td><td>Firmado / Signed</td></tr>`;
+            canvas.addEventListener('touchstart', startDraw, { passive: false });
+            canvas.addEventListener('touchmove', draw, { passive: false });
+            window.addEventListener('touchend', endDraw);
+        }
 
-  modal.style.display = "block";
-});
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hasSignature = false;
+            signatureDataUrl = '';
+            sigPlaceholder.classList.remove('hidden');
+        }
 
-btnCerrarModal.addEventListener('click', function() { modal.style.display = "none"; });
+        // ===================================================================
+        // GENERACIÓN DE LA VISTA PREVIA OFICIAL
+        // ===================================================================
+        function getPayload() {
+            syncGuestsFromDOM();
+            return {
+                property: {
+                    name: document.getElementById('prop-name').value.trim(),
+                    code: document.getElementById('prop-code').value.trim(),
+                    nif: document.getElementById('prop-nif').value.trim(),
+                    address: document.getElementById('prop-address').value.trim(),
+                    city: document.getElementById('prop-city').value.trim(),
+                    cp: document.getElementById('prop-cp').value.trim(),
+                },
+                reservation: {
+                    checkin: document.getElementById('res-checkin').value,
+                    checkout: document.getElementById('res-checkout').value,
+                    ref: document.getElementById('res-ref').value.trim() || 'S/R',
+                    generatedAt: new Date().toLocaleString('es-ES')
+                },
+                guests: guests,
+                signature: signatureDataUrl
+            };
+        }
 
-function convertirABase64(file) {
-  return new Promise((resolve, reject) => {
-    if (!file) {
-      resolve({ base64: "", name: "", type: "" });
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const result = e.target.result;
-      const base64Data = result.split(',')[1];
-      resolve({ base64: base64Data, name: file.name, type: file.type });
-    };
-    reader.onerror = error => reject(error);
-    reader.readAsDataURL(file);
-  });
-}
+        function generateReport() {
+            if (!hasSignature) {
+                showToast('Por favor, firma en el recuadro antes de generar el parte.', 'error');
+                return;
+            }
+            if (!document.getElementById('gdpr-consent').checked) {
+                showToast('Debes aceptar la cláusula de protección de datos (RGPD).', 'error');
+                return;
+            }
 
-btnEnviarFinal.addEventListener('click', async function() {
-  btnEnviarFinal.disabled = true;
-  btnEnviarFinal.innerText = "Enviando... Sending...";
+            signatureDataUrl = canvas.toDataURL('image/png');
+            const data = getPayload();
 
-  try {
-    const fileFrontal = inputFrontal.files[0];
-    const fileReverso = inputReverso.files[0];
+            const guestsHTML = data.guests.map((g, i) => `
+                <div class="page-break-inside-avoid border border-slate-300 rounded-lg p-4 mb-4">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-3">
+                        <h3 class="text-sm font-bold text-navy-900 uppercase">Viajero #${i + 1}: ${g.firstName} ${g.lastName1} ${g.lastName2}</h3>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${g.docType}: ${g.docNumber}</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-y-2.5 gap-x-4 text-xs">
+                        <div><span class="text-slate-500 block">Sexo</span><strong class="text-slate-800">${g.sex === 'M' ? 'Mujer' : g.sex === 'H' ? 'Hombre' : 'Otro'}</strong></div>
+                        <div><span class="text-slate-500 block">Fecha Nacimiento</span><strong class="text-slate-800">${g.birthDate || '-'}</strong></div>
+                        <div><span class="text-slate-500 block">Nacionalidad</span><strong class="text-slate-800">${g.nationality || '-'}</strong></div>
+                        <div><span class="text-slate-500 block">País Residencia</span><strong class="text-slate-800">${g.residenceCountry || '-'}</strong></div>
+                        <div><span class="text-slate-500 block">Nº Soporte</span><strong class="text-slate-800">${g.supportNumber || '-'}</strong></div>
+                        <div><span class="text-slate-500 block">Fecha Expedición</span><strong class="text-slate-800">${g.issueDate || '-'}</strong></div>
+                        <div><span class="text-slate-500 block">Teléfono</span><strong class="text-slate-800">${g.phone || '-'}</strong></div>
+                        <div><span class="text-slate-500 block">Email</span><strong class="text-slate-800">${g.email || '-'}</strong></div>
+                        <div class="col-span-2 sm:col-span-4"><span class="text-slate-500 block">Dirección Habitual</span><strong class="text-slate-800">${g.address || '-'}</strong></div>
+                        ${g.minorRelation ? `<div class="col-span-2 sm:col-span-4 text-amber-800 bg-amber-50 px-2 py-1 rounded"><strong>Menor de edad · Parentesco:</strong> ${g.minorRelation}</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
 
-    const datosFrontal = await convertirABase64(fileFrontal);
-    const datosReverso = await convertirABase64(fileReverso);
+            document.getElementById('official-document').innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between border-b-2 border-navy-900 pb-4 mb-5 gap-3">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-widest text-brand-700">Registro Documental de Viajeros · RD 933/2021</p>
+                        <h1 class="text-2xl font-extrabold text-navy-900 mt-0.5">Parte de Entrada de Viajeros</h1>
+                    </div>
+                    <div class="text-left sm:text-right text-xs text-slate-600">
+                        <p><strong>Ref. Reserva:</strong> ${data.reservation.ref}</p>
+                        <p><strong>Fecha emisión:</strong> ${data.reservation.generatedAt}</p>
+                    </div>
+                </div>
 
-    const payload = {};
-    const formData = new FormData(formulario);
-    formData.forEach((value, key) => { payload[key] = value; });
+                <!-- Datos del establecimiento -->
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 mb-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div><span class="text-slate-500 block">Establecimiento</span><strong class="text-slate-900 text-sm">${data.property.name}</strong></div>
+                    <div><span class="text-slate-500 block">Código VUT / SES</span><strong class="text-slate-900">${data.property.code || '-'}</strong></div>
+                    <div><span class="text-slate-500 block">NIF / CIF Titular</span><strong class="text-slate-900">${data.property.nif || '-'}</strong></div>
+                    <div class="sm:col-span-2"><span class="text-slate-500 block">Dirección del Alojamiento</span><strong class="text-slate-900">${data.property.address}, ${data.property.cp} ${data.property.city}</strong></div>
+                    <div><span class="text-slate-500 block">Estancia</span><strong class="text-slate-900">${data.reservation.checkin} → ${data.reservation.checkout}</strong></div>
+                </div>
 
-    payload["adjunto_frontal_base64"] = datosFrontal.base64;
-    payload["adjunto_frontal_nombre"] = datosFrontal.name;
-    payload["adjunto_frontal_tipo"] = datosFrontal.type;
+                <!-- Listado de viajeros -->
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Datos de los Viajeros (${data.guests.length})</h2>
+                ${guestsHTML}
 
-    payload["adjunto_reverso_base64"] = datosReverso.base64;
-    payload["adjunto_reverso_nombre"] = datosReverso.name;
-    payload["adjunto_reverso_tipo"] = datosReverso.type;
+                <!-- Firma y RGPD -->
+                <div class="page-break-inside-avoid mt-6 pt-4 border-t border-slate-300 grid grid-cols-1 sm:grid-cols-2 gap-6 items-end">
+                    <div class="text-[10px] text-slate-500 leading-relaxed text-justify">
+                        <p class="font-bold text-slate-700 mb-1">Información Básica sobre Protección de Datos (RGPD)</p>
+                        De conformidad con la normativa vigente en materia de protección de datos personales (UE 2016/679 y LOPDGDD) y el Real Decreto 933/2021, los datos recogidos en este parte de entrada serán conservados durante 3 años y comunicados exclusivamente a las autoridades competentes (SES.Hospedajes / Fuerzas y Cuerpos de Seguridad del Estado) en cumplimiento de una obligación legal.
+                    </div>
+                    <div class="text-center">
+                        <div class="border border-slate-300 rounded-lg bg-white p-2 h-28 flex items-center justify-center">
+                            <img src="${data.signature}" alt="Firma del viajero" class="max-h-24 object-contain">
+                        </div>
+                        <p class="text-xs font-semibold text-slate-700 mt-1.5">Firma del viajero / titular de la reserva</p>
+                    </div>
+                </div>
+            `;
 
-    payload["firma_base64"] = tieneFirma ? canvasFirma.toDataURL("image/png") : "";
-    payload["Fecha_Firma"] = new Date().toISOString();
+            goToStep(4);
+            showToast('Parte de Entrada generado correctamente.', 'success');
+        }
 
-    await fetch(URL_CONECTOR, {
-      method: 'POST',
-      body: JSON.stringify(payload)
-    });
+        // ===================================================================
+        // EXPORTACIONES: XML (SES.Hospedajes), CSV y JSON
+        // ===================================================================
+        function downloadFile(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
 
-    modal.style.display = "none";
-    formulario.reset();
-    inputFrontal.value = "";
-    inputReverso.value = "";
-    manejarTextoEstado(inputFrontal, statusFrontal);
-    manejarTextoEstado(inputReverso, statusReverso);
-    ctxFirma.clearRect(0, 0, canvasFirma.width, canvasFirma.height);
-    tieneFirma = false;
-    statusFirma.textContent = "Sin firmar / Not signed";
-    evaluarObligatoriedadDNI();
-    selectSexo.style.color = "#8fa0ae";
+        function escapeXML(str) {
+            return String(str || '').replace(/[<>&'"]/g, c => ({
+                '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;'
+            }[c]));
+        }
 
-    document.getElementById('mensaje-exito').style.display = 'block';
-    setTimeout(() => { document.getElementById('mensaje-exito').style.display = 'none'; }, 5000);
-    window.scrollTo(0, 0);
-  } catch (error) {
-    alert('Hubo un error al enviar. / An error occurred while sending.');
-    console.error(error);
-  } finally {
-    btnEnviarFinal.disabled = false;
-    btnEnviarFinal.innerText = "Confirmar y Enviar Confirm and Send";
-  }
-});
-</script>
+        function exportXML() {
+            const data = getPayload();
+            const viajerosXML = data.guests.map(g => `
+        <viajero>
+            <nombre>${escapeXML(g.firstName)}</nombre>
+            <apellido1>${escapeXML(g.lastName1)}</apellido1>
+            <apellido2>${escapeXML(g.lastName2)}</apellido2>
+            <tipoDocumento>${escapeXML(g.docType)}</tipoDocumento>
+            <numeroDocumento>${escapeXML(g.docNumber)}</numeroDocumento>
+            <soporteDocumento>${escapeXML(g.supportNumber)}</soporteDocumento>
+            <fechaExpedicion>${escapeXML(g.issueDate)}</fechaExpedicion>
+            <fechaNacimiento>${escapeXML(g.birthDate)}</fechaNacimiento>
+            <sexo>${escapeXML(g.sex)}</sexo>
+            <nacionalidad>${escapeXML(g.nationality)}</nacionalidad>
+            <paisResidencia>${escapeXML(g.residenceCountry)}</paisResidencia>
+            <direccion>${escapeXML(g.address)}</direccion>
+            <telefono>${escapeXML(g.phone)}</telefono>
+            <correo>${escapeXML(g.email)}</correo>
+            <parentescoMenor>${escapeXML(g.minorRelation)}</parentescoMenor>
+        </viajero>`).join('');
+
+            const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<comunicacion>
+    <establecimiento>
+        <codigo>${escapeXML(data.property.code)}</codigo>
+        <nombre>${escapeXML(data.property.name)}</nombre>
+        <nif>${escapeXML(data.property.nif)}</nif>
+        <direccion>${escapeXML(data.property.address)}</direccion>
+        <municipio>${escapeXML(data.property.city)}</municipio>
+        <cp>${escapeXML(data.property.cp)}</cp>
+    </establecimiento>
+    <contrato>
+        <referencia>${escapeXML(data.reservation.ref)}</referencia>
+        <fechaEntrada>${escapeXML(data.reservation.checkin)}</fechaEntrada>
+        <fechaSalida>${escapeXML(data.reservation.checkout)}</fechaSalida>
+        <numViajeros>${data.guests.length}</numViajeros>
+    </contrato>
+    <viajeros>${viajerosXML}
+    </viajeros>
+</comunicacion>`;
+
+            downloadFile(xml, `parte_viajeros_${data.reservation.ref}.xml`, 'application/xml');
+            showToast('Archivo XML (formato SES.Hospedajes) descargado.', 'success');
+        }
+
+        function exportCSV() {
+            const data = getPayload();
+            const headers = ['Ref', 'Entrada', 'Salida', 'Nombre', 'Apellido1', 'Apellido2', 'Sexo', 'Nacimiento', 'Nacionalidad', 'TipoDoc', 'NumDoc', 'Soporte', 'Telefono', 'Email', 'Direccion'];
+            const rows = data.guests.map(g => [
+                data.reservation.ref, data.reservation.checkin, data.reservation.checkout,
+                g.firstName, g.lastName1, g.lastName2, g.sex, g.birthDate, g.nationality,
+                g.docType, g.docNumber, g.supportNumber, g.phone, g.email, g.address
+            ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(';'));
+            const csv = '\uFEFF' + [headers.join(';'), ...rows].join('\n');
+            downloadFile(csv, `parte_viajeros_${data.reservation.ref}.csv`, 'text/csv;charset=utf-8;');
+            showToast('Archivo CSV descargado.', 'success');
+        }
+
+        function exportJSON() {
+            const data = getPayload();
+            const { signature, ...withoutSig } = data;
+            downloadFile(JSON.stringify(withoutSig, null, 2), `parte_viajeros_${data.reservation.ref}.json`, 'application/json');
+            showToast('Archivo JSON descargado.', 'success');
+        }
+
+        // ===================================================================
+        // DATOS DE EJEMPLO (DEMO)
+        // ===================================================================
+        function loadDemoData() {
+            document.getElementById('prop-name').value = 'Apartamento Mirador de Nerja';
+            document.getElementById('prop-code').value = 'VFT/MA/48291';
+            document.getElementById('prop-nif').value = '44556677K';
+            document.getElementById('prop-address').value = 'Calle Pintada 42, 3ºB';
+            document.getElementById('prop-city').value = 'Nerja, Málaga';
+            document.getElementById('prop-cp').value = '29780';
+            document.getElementById('res-ref').value = 'HMA92K4L';
+
+            guests = [];
+            guestCounter = 0;
+            addGuest({
+                firstName: 'Carlos',
+                lastName1: 'Mendoza',
+                lastName2: 'López',
+                sex: 'H',
+                birthDate: '1988-05-14',
+                nationality: 'España',
+                residenceCountry: 'España',
+                address: 'Av. de la Castellana 120, Madrid',
+                phone: '+34 612 345 678',
+                email: 'carlos.mendoza@ejemplo.es',
+                docType: 'DNI',
+                docNumber: '51234567M',
+                supportNumber: 'BAA987654',
+                issueDate: '2021-03-10',
+                minorRelation: ''
+            });
+            addGuest({
+                firstName: 'Lucía',
+                lastName1: 'Mendoza',
+                lastName2: 'Ruiz',
+                sex: 'M',
+                birthDate: '2016-09-22',
+                nationality: 'España',
+                residenceCountry: 'España',
+                address: 'Av. de la Castellana 120, Madrid',
+                phone: '',
+                email: '',
+                docType: 'DNI',
+                docNumber: '59876543L',
+                supportNumber: '',
+                issueDate: '2023-06-15',
+                minorRelation: 'Hijo/a'
+            });
+            showToast('Datos de ejemplo cargados correctamente.', 'info');
+        }
+    </script>
 </body>
 </html>
