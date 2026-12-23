@@ -4,13 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CheckInFácil - Registro de Viajeros (SES.Hospedajes)</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fuente Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Configuración personalizada de Tailwind -->
     <script>
         tailwind.config = {
             theme: {
@@ -89,10 +86,8 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- Contenedor de notificaciones Toast -->
     <div id="toast-container" class="no-print fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
 
-    <!-- Barra de navegación superior -->
     <header class="no-print bg-navy-900 text-white shadow-md sticky top-0 z-40">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
@@ -107,7 +102,7 @@
                 </div>
             </div>
             <div class="flex items-center gap-2">
-                <button type="button" onclick="loadDemoData()" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5" title="Rellenar con datos de ejemplo para probar">
+                <button type="button" onclick="loadDemoData()" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
                     <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                     </svg>
@@ -118,10 +113,8 @@
         </div>
     </header>
 
-    <!-- Contenido principal -->
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-        <!-- Stepper / Indicador de pasos -->
         <nav aria-label="Progreso" class="no-print mb-6 sm:mb-8">
             <div class="bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-slate-200/80">
                 <ol class="grid grid-cols-4 gap-2 sm:gap-4" id="stepper-nav">
@@ -153,20 +146,15 @@
             </div>
         </nav>
 
-        <!-- =================================================================== -->
-        <!-- PASO 1: DATOS DEL ALOJAMIENTO (FIJOS) Y LA RESERVA                  -->
-        <!-- =================================================================== -->
+        <!-- PASO 1 -->
         <section id="step-1" class="no-print fade-in">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-                <div class="px-5 sm:px-7 py-5 border-b border-slate-100 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">1. Datos del Alojamiento y Reserva</h2>
-                        <p class="text-sm text-slate-500 mt-0.5">El alojamiento está fijado. Selecciona las fechas y copia el enlace para el huésped.</p>
-                    </div>
+                <div class="px-5 sm:px-7 py-5 border-b border-slate-100 bg-slate-50/60">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">1. Datos del Alojamiento y Reserva</h2>
+                    <p class="text-sm text-slate-500 mt-0.5">El alojamiento está fijado. Selecciona las fechas y copia el enlace para el huésped.</p>
                 </div>
 
                 <div class="p-5 sm:p-7 space-y-6">
-                    <!-- Bloque: Alojamiento (Datos fijos) -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nombre del alojamiento *</label>
@@ -177,8 +165,8 @@
                             <input type="text" id="prop-code" value="ESFCTU0000410320000049830000000000000000VFT/SE/000880" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm cursor-not-allowed">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">NIF / CIF del titular (opcional)</label>
-                            <input type="text" id="prop-nif" value="" placeholder="Opcional" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm uppercase cursor-not-allowed">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">NIF / CIF del titular</label>
+                            <input type="text" id="prop-nif" value="28906787L" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm uppercase cursor-not-allowed">
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Dirección completa del alojamiento *</label>
@@ -196,13 +184,12 @@
 
                     <hr class="border-slate-100">
 
-                    <!-- Bloque: Reserva -->
                     <div>
                         <h3 class="text-sm font-bold text-slate-800 mb-4 flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-brand-600"></span>
                             Detalles de la Reserva
                         </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 sm:gap-5">
                             <div>
                                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Fecha de entrada *</label>
                                 <input type="date" id="res-checkin" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm">
@@ -215,9 +202,12 @@
                                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Referencia de reserva</label>
                                 <input type="text" id="res-ref" placeholder="Ej. HM9X82K1" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm uppercase">
                             </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Habitaciones</label>
+                                <input type="number" min="1" id="res-rooms" value="1" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm">
+                            </div>
                         </div>
 
-                        <!-- Botón para copiar el enlace mágico de la reserva -->
                         <div class="mt-5 flex justify-end">
                             <button type="button" onclick="copyBookingLink()" class="text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200 transition flex items-center gap-2 shadow-sm">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -241,9 +231,7 @@
             </div>
         </section>
 
-        <!-- =================================================================== -->
-        <!-- PASO 2: DATOS DE LOS VIAJEROS                                       -->
-        <!-- =================================================================== -->
+        <!-- PASO 2 -->
         <section id="step-2" class="no-print hidden fade-in">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <div>
@@ -276,9 +264,7 @@
             </div>
         </section>
 
-        <!-- =================================================================== -->
-        <!-- PASO 3: FIRMA DIGITAL Y CONSENTIMIENTO                              -->
-        <!-- =================================================================== -->
+        <!-- PASO 3 -->
         <section id="step-3" class="no-print hidden fade-in">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
                 <div class="px-5 sm:px-7 py-5 border-b border-slate-100 bg-slate-50/60">
@@ -323,19 +309,17 @@
                         </svg>
                         Atrás
                     </button>
-                    <button type="button" onclick="generateReport()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
+                    <button type="button" id="btn-generate-report" onclick="generateReport()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
-                        Generar Parte de Entrada
+                        Generar y Enviar Parte
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- =================================================================== -->
-        <!-- PASO 4: VISTA PREVIA OFICIAL Y EXPORTACIÓN                          -->
-        <!-- =================================================================== -->
+        <!-- PASO 4 -->
         <section id="step-4" class="hidden fade-in">
             <div class="no-print mb-5 bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
                 <button type="button" onclick="goToStep(3)" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition flex items-center gap-1.5">
@@ -345,25 +329,23 @@
                     Editar datos
                 </button>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="exportXML()" class="px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
-                        </svg>
+                    <button type="button" onclick="exportXML()" class="px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-semibold text-xs sm:text-sm transition">
                         XML (SES.Hospedajes)
                     </button>
-                    <button type="button" onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
+                    <button type="button" onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold text-xs sm:text-sm transition">
                         CSV
                     </button>
-                    <button type="button" onclick="exportJSON()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
+                    <button type="button" onclick="exportJSON()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold text-xs sm:text-sm transition">
                         JSON
                     </button>
-                    <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
-                        </svg>
+                    <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
                         Imprimir / PDF
                     </button>
                 </div>
+            </div>
+
+            <div id="send-status-banner" class="no-print mb-4 px-4 py-3 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 border border-slate-200">
+                Estado de envío: pendiente.
             </div>
 
             <article id="official-document" class="print-sheet bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-10 text-slate-900"></article>
@@ -373,12 +355,15 @@
 
     <footer class="no-print border-t border-slate-200 bg-white py-5 mt-8">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <p>Tus datos se procesan 100% en tu navegador. No se envía información a ningún servidor externo.</p>
+            <p>El parte se envía a tu Google Apps Script para generar y adjuntar el PDF al correo.</p>
             <p class="font-medium text-slate-600">CheckInFácil · Adaptado al RD 933/2021</p>
         </div>
     </footer>
 
     <script>
+        // Pega aquí la URL /exec de tu Google Apps Script desplegado como Web App
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/TU_ID/exec";
+
         let currentStep = 1;
         let guestCounter = 0;
         let signatureDataUrl = '';
@@ -389,13 +374,12 @@
         const ctx = canvas.getContext('2d');
         const sigPlaceholder = document.getElementById('signature-placeholder');
 
-        // Inicialización al cargar la página
         window.addEventListener('DOMContentLoaded', () => {
             const loadedFromUrl = loadBookingFromURL();
             if (!loadedFromUrl) {
                 setDefaultDates();
             }
-            addGuest(); // Primer viajero por defecto
+            addGuest();
             updateStepperUI();
             initSignaturePad();
         });
@@ -430,13 +414,11 @@
             }, 3500);
         }
 
-        // ===================================================================
-        // ENLACE MÁGICO DE RESERVA (URL PARAMS)
-        // ===================================================================
         function copyBookingLink() {
             const checkin = document.getElementById('res-checkin').value;
             const checkout = document.getElementById('res-checkout').value;
             const ref = document.getElementById('res-ref').value.trim();
+            const rooms = document.getElementById('res-rooms').value || '1';
 
             if (!checkin || !checkout) {
                 showToast('Selecciona la fecha de entrada y salida antes de copiar.', 'error');
@@ -446,6 +428,7 @@
             const params = new URLSearchParams();
             params.set('entrada', checkin);
             params.set('salida', checkout);
+            params.set('hab', rooms);
             if (ref) params.set('ref', ref);
 
             const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
@@ -468,15 +451,13 @@
             if (params.has('entrada')) document.getElementById('res-checkin').value = params.get('entrada');
             if (params.has('salida')) document.getElementById('res-checkout').value = params.get('salida');
             if (params.has('ref')) document.getElementById('res-ref').value = params.get('ref');
+            if (params.has('hab')) document.getElementById('res-rooms').value = params.get('hab');
 
             setTimeout(() => goToStep(2), 100);
             showToast('Reserva cargada. Por favor, rellena los datos de los viajeros.', 'info');
             return true;
         }
 
-        // ===================================================================
-        // NAVEGACIÓN ENTRE PASOS
-        // ===================================================================
         function goToStep(step) {
             if (step < 1 || step > 4) return;
             currentStep = step;
@@ -540,9 +521,6 @@
             });
         }
 
-        // ===================================================================
-        // GESTIÓN DINÁMICA DE VIAJEROS
-        // ===================================================================
         function addGuest(prefill = null) {
             guestCounter++;
             const id = guestCounter;
@@ -581,7 +559,7 @@
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Tipo de documento *</label>
                         <select data-field="docType" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm bg-white">
                             <option value="DNI" ${prefill?.docType === 'DNI' ? 'selected' : ''}>DNI / NIF</option>
-                            <option value="PAS" ${prefill?.docType === 'PAS' ? 'selected' : ''}>Pasaporte</option>
+                            <option value="PASAPORTE" ${prefill?.docType === 'PASAPORTE' ? 'selected' : ''}>Pasaporte</option>
                             <option value="NIE" ${prefill?.docType === 'NIE' ? 'selected' : ''}>NIE</option>
                             <option value="OTRO" ${prefill?.docType === 'OTRO' ? 'selected' : ''}>Otro</option>
                         </select>
@@ -591,20 +569,32 @@
                         <input type="text" data-field="docNumber" value="${prefill?.docNumber || ''}" placeholder="Ej. 12345678A" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm uppercase">
                     </div>
                     <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nº soporte (DNI)</label>
+                        <input type="text" data-field="supportNumber" value="${prefill?.supportNumber || ''}" placeholder="Ej. EAA123456" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm uppercase">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Fecha expedición doc.</label>
+                        <input type="date" data-field="docIssueDate" value="${prefill?.docIssueDate || ''}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
+                    </div>
+                    <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Fecha de nacimiento *</label>
                         <input type="date" data-field="birthDate" value="${prefill?.birthDate || ''}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Sexo</label>
                         <select data-field="sex" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm bg-white">
-                            <option value="H" ${prefill?.sex === 'H' ? 'selected' : ''}>Hombre</option>
-                            <option value="M" ${prefill?.sex === 'M' ? 'selected' : ''}>Mujer</option>
+                            <option value="M" ${prefill?.sex === 'M' ? 'selected' : ''}>Masculino (M)</option>
+                            <option value="F" ${prefill?.sex === 'F' ? 'selected' : ''}>Femenino (F)</option>
                             <option value="O" ${prefill?.sex === 'O' ? 'selected' : ''}>Otro</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nacionalidad *</label>
                         <input type="text" data-field="nationality" value="${prefill?.nationality || 'España'}" placeholder="Ej. España" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">País ISO3</label>
+                        <input type="text" maxlength="3" data-field="countryIso3" value="${prefill?.countryIso3 || 'ESP'}" placeholder="ESP" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm uppercase">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Teléfono</label>
@@ -615,12 +605,16 @@
                         <input type="email" data-field="email" value="${prefill?.email || ''}" placeholder="Ej. correo@ejemplo.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Parentesco (si menor)</label>
-                        <input type="text" data-field="relationship" value="${prefill?.relationship || ''}" placeholder="Ej. Hijo/a" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Cód. municipio (INE)</label>
+                        <input type="text" data-field="municipalityCode" value="${prefill?.municipalityCode || '41091'}" placeholder="41091" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
                     </div>
-                    <div class="sm:col-span-3">
+                    <div class="sm:col-span-2">
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Dirección de residencia habitual</label>
-                        <input type="text" data-field="residence" value="${prefill?.residence || ''}" placeholder="Calle, número, ciudad, código postal, país..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
+                        <input type="text" data-field="residence" value="${prefill?.residence || ''}" placeholder="Calle, número, ciudad..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Código postal residencia</label>
+                        <input type="text" data-field="postalCode" value="${prefill?.postalCode || ''}" placeholder="Ej. 41006" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
                     </div>
                 </div>
             `;
@@ -659,7 +653,8 @@
                 reservation: {
                     checkIn: document.getElementById('res-checkin').value,
                     checkOut: document.getElementById('res-checkout').value,
-                    reference: document.getElementById('res-ref').value.trim()
+                    reference: document.getElementById('res-ref').value.trim(),
+                    rooms: document.getElementById('res-rooms').value || '1'
                 },
                 guests: collectGuestsData(),
                 signature: signatureDataUrl,
@@ -667,9 +662,6 @@
             };
         }
 
-        // ===================================================================
-        // FIRMA DIGITAL (CANVAS)
-        // ===================================================================
         function resizeCanvas() {
             const ratio = Math.max(window.devicePixelRatio || 1, 1);
             const rect = canvas.getBoundingClientRect();
@@ -735,10 +727,54 @@
             sigPlaceholder.classList.remove('hidden');
         }
 
-        // ===================================================================
-        // GENERAR PARTE OFICIAL
-        // ===================================================================
-        function generateReport() {
+        async function enviarParteAppsScript(data) {
+            if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("TU_ID")) {
+                return { ok: false, reason: "Falta configurar APPS_SCRIPT_URL con la URL /exec de tu script." };
+            }
+
+            const basePayload = {
+                Fecha_Entrada: data.reservation.checkIn,
+                Fecha_Salida: data.reservation.checkOut,
+                Referencia_Reserva: data.reservation.reference,
+                Num_Personas: String(data.guests.length),
+                Num_Habitaciones: String(data.reservation.rooms || "1"),
+                Fecha_Firma: data.generatedAt,
+                firma_base64: data.signature
+            };
+
+            for (const g of data.guests) {
+                const payload = {
+                    ...basePayload,
+                    Nombre: g.firstName,
+                    Primer_Apellido: g.lastName1,
+                    Segundo_Apellido: g.lastName2,
+                    Sexo: g.sex,
+                    Fecha_Nacimiento: g.birthDate,
+                    Nacionalidad: g.nationality,
+                    Pais_ISO3: g.countryIso3 || "ESP",
+                    Tipo_Documento: g.docType,
+                    Numero_Documento: g.docNumber,
+                    Fecha_Expedicion_Documento: g.docIssueDate || "",
+                    Numero_Soporte: g.supportNumber || "",
+                    Direccion_Habitual: g.residence,
+                    Codigo_Postal: g.postalCode || "",
+                    Codigo_Municipio: g.municipalityCode || "41091",
+                    Telefono: g.phone,
+                    Correo: g.email
+                };
+
+                await fetch(APPS_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+            }
+
+            return { ok: true };
+        }
+
+        async function generateReport() {
             if (!hasSignature) {
                 showToast('Por favor, firma en el recuadro antes de continuar.', 'error');
                 return;
@@ -748,8 +784,13 @@
                 return;
             }
 
+            const btn = document.getElementById('btn-generate-report');
+            btn.disabled = true;
+            btn.classList.add('opacity-60');
+
             const data = collectAllData();
             const doc = document.getElementById('official-document');
+            const banner = document.getElementById('send-status-banner');
 
             const guestsHtml = data.guests.map((g, i) => `
                 <div class="border border-slate-200 rounded-xl p-4 page-break-inside-avoid">
@@ -757,13 +798,14 @@
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-y-2.5 gap-x-4 text-xs">
                         <div><span class="text-slate-500 block">Nombre completo</span><span class="font-semibold">${g.firstName} ${g.lastName1} ${g.lastName2}</span></div>
                         <div><span class="text-slate-500 block">Documento</span><span class="font-semibold">${g.docType}: ${g.docNumber}</span></div>
+                        <div><span class="text-slate-500 block">Nº soporte / Expedición</span><span class="font-semibold">${g.supportNumber || '-'} / ${g.docIssueDate || '-'}</span></div>
                         <div><span class="text-slate-500 block">Fecha nacimiento</span><span class="font-semibold">${g.birthDate}</span></div>
-                        <div><span class="text-slate-500 block">Nacionalidad</span><span class="font-semibold">${g.nationality}</span></div>
-                        <div><span class="text-slate-500 block">Sexo</span><span class="font-semibold">${g.sex === 'H' ? 'Hombre' : g.sex === 'M' ? 'Mujer' : 'Otro'}</span></div>
+                        <div><span class="text-slate-500 block">Nacionalidad</span><span class="font-semibold">${g.nationality} (${g.countryIso3 || 'ESP'})</span></div>
+                        <div><span class="text-slate-500 block">Sexo</span><span class="font-semibold">${g.sex === 'F' ? 'Femenino (F)' : g.sex === 'M' ? 'Masculino (M)' : 'Otro'}</span></div>
                         <div><span class="text-slate-500 block">Teléfono</span><span class="font-semibold">${g.phone || '-'}</span></div>
-                        <div class="col-span-2"><span class="text-slate-500 block">Email</span><span class="font-semibold">${g.email || '-'}</span></div>
-                        <div><span class="text-slate-500 block">Parentesco</span><span class="font-semibold">${g.relationship || '-'}</span></div>
-                        <div class="col-span-2 sm:col-span-3"><span class="text-slate-500 block">Residencia habitual</span><span class="font-semibold">${g.residence || '-'}</span></div>
+                        <div><span class="text-slate-500 block">Email</span><span class="font-semibold">${g.email || '-'}</span></div>
+                        <div><span class="text-slate-500 block">Municipio INE</span><span class="font-semibold">${g.municipalityCode || '41091'}</span></div>
+                        <div class="col-span-2 sm:col-span-3"><span class="text-slate-500 block">Residencia habitual</span><span class="font-semibold">${g.residence || '-'} ${g.postalCode ? '(' + g.postalCode + ')' : ''}</span></div>
                     </div>
                 </div>
             `).join('');
@@ -784,6 +826,7 @@
                     <div class="space-y-1">
                         <h3 class="font-bold uppercase tracking-wider text-slate-800 mb-1.5">Datos del Alojamiento</h3>
                         <p><strong>Nombre:</strong> ${data.property.name}</p>
+                        <p><strong>NIF:</strong> ${data.property.nif}</p>
                         <p><strong>Código SES/VUT:</strong> <span class="break-all">${data.property.code}</span></p>
                         <p><strong>Dirección:</strong> ${data.property.address}</p>
                         <p><strong>Localidad:</strong> ${data.property.cp} ${data.property.city}</p>
@@ -792,6 +835,7 @@
                         <h3 class="font-bold uppercase tracking-wider text-slate-800 mb-1.5">Detalles de la Estancia</h3>
                         <p><strong>Fecha de entrada:</strong> ${data.reservation.checkIn}</p>
                         <p><strong>Fecha de salida:</strong> ${data.reservation.checkOut}</p>
+                        <p><strong>Habitaciones:</strong> ${data.reservation.rooms}</p>
                         <p><strong>Total de viajeros:</strong> ${data.guests.length}</p>
                     </div>
                 </div>
@@ -813,12 +857,28 @@
             `;
 
             goToStep(4);
-            showToast('Parte de entrada generado correctamente.', 'success');
+
+            try {
+                const res = await enviarParteAppsScript(data);
+                if (res.ok) {
+                    banner.className = 'no-print mb-4 px-4 py-3 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+                    banner.textContent = 'Parte enviado a Google Apps Script. Revisa tu correo para confirmar la recepción del PDF firmado.';
+                    showToast('Parte enviado para generar el PDF por correo.', 'success');
+                } else {
+                    banner.className = 'no-print mb-4 px-4 py-3 rounded-xl text-sm font-medium bg-amber-50 text-amber-800 border border-amber-200';
+                    banner.textContent = res.reason;
+                    showToast(res.reason, 'error');
+                }
+            } catch (err) {
+                banner.className = 'no-print mb-4 px-4 py-3 rounded-xl text-sm font-medium bg-rose-50 text-rose-800 border border-rose-200';
+                banner.textContent = 'Error al enviar a Google Apps Script. Puedes descargar XML/JSON o imprimir como respaldo.';
+                showToast('Error al enviar el parte.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-60');
+            }
         }
 
-        // ===================================================================
-        // EXPORTACIONES (XML, CSV, JSON)
-        // ===================================================================
         function downloadFile(filename, content, mimeType) {
             const blob = new Blob([content], { type: mimeType });
             const url = URL.createObjectURL(blob);
@@ -838,10 +898,10 @@
 
         function exportCSV() {
             const data = collectAllData();
-            const headers = ['Alojamiento', 'Codigo_SES', 'Entrada', 'Salida', 'Referencia', 'Nombre', 'Apellido1', 'Apellido2', 'TipoDoc', 'NumDoc', 'Nacimiento', 'Nacionalidad', 'Sexo', 'Telefono', 'Email'];
+            const headers = ['Alojamiento', 'Codigo_SES', 'Entrada', 'Salida', 'Referencia', 'Nombre', 'Apellido1', 'Apellido2', 'TipoDoc', 'NumDoc', 'Soporte', 'Expedicion', 'Nacimiento', 'Nacionalidad', 'Sexo', 'Telefono', 'Email'];
             const rows = data.guests.map(g => [
                 data.property.name, data.property.code, data.reservation.checkIn, data.reservation.checkOut, data.reservation.reference,
-                g.firstName, g.lastName1, g.lastName2, g.docType, g.docNumber, g.birthDate, g.nationality, g.sex, g.phone, g.email
+                g.firstName, g.lastName1, g.lastName2, g.docType, g.docNumber, g.supportNumber, g.docIssueDate, g.birthDate, g.nationality, g.sex, g.phone, g.email
             ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
             downloadFile(`parte_${data.reservation.reference || 'viajeros'}.csv`, [headers.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
         }
@@ -857,8 +917,9 @@
             <apellido2>${esc(g.lastName2)}</apellido2>
             <tipoDocumento>${esc(g.docType)}</tipoDocumento>
             <numeroDocumento>${esc(g.docNumber)}</numeroDocumento>
+            <soporteDocumento>${esc(g.supportNumber)}</soporteDocumento>
             <fechaNacimiento>${esc(g.birthDate)}</fechaNacimiento>
-            <nacionalidad>${esc(g.nationality)}</nacionalidad>
+            <nacionalidad>${esc(g.countryIso3 || 'ESP')}</nacionalidad>
             <sexo>${esc(g.sex)}</sexo>
             <telefono>${esc(g.phone)}</telefono>
             <correo>${esc(g.email)}</correo>
@@ -885,7 +946,6 @@
             downloadFile(`ses_${data.reservation.reference || 'hospedajes'}.xml`, xml, 'application/xml');
         }
 
-        // Datos de ejemplo rápidos para probar
         function loadDemoData() {
             document.getElementById('res-ref').value = 'HM9X82K1';
             document.getElementById('guests-container').innerHTML = '';
@@ -896,12 +956,17 @@
                 lastName2: 'Gómez',
                 docType: 'DNI',
                 docNumber: '12345678Z',
+                supportNumber: 'EAA123456',
+                docIssueDate: '2021-01-10',
                 birthDate: '1990-05-14',
-                sex: 'M',
+                sex: 'F',
                 nationality: 'España',
+                countryIso3: 'ESP',
                 phone: '+34 611 222 333',
                 email: 'laura@ejemplo.com',
-                residence: 'Calle Mayor 10, Madrid'
+                municipalityCode: '41091',
+                residence: 'Calle Mayor 10, Sevilla',
+                postalCode: '41001'
             });
             showToast('Datos de ejemplo cargados.', 'info');
         }
