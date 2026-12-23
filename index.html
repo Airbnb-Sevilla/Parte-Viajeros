@@ -12,102 +12,57 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
-                        navy: {
-                            800: '#1e293b',
-                            900: '#0f172a',
-                        },
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            900: '#312e81',
-                        },
-                        emerald: {
-                            500: '#10b981',
-                            600: '#059669',
-                        }
+                        navy: { 800: '#1e293b', 900: '#0f172a' },
+                        brand: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' },
+                        emerald: { 500: '#10b981', 600: '#059669' }
                     }
                 }
             }
         }
     </script>
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-        }
-        .signature-pad {
-            touch-action: none;
-            cursor: crosshair;
-        }
-        .fade-in {
-            animation: fadeIn 0.25s ease-in-out;
-        }
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .signature-pad { touch-action: none; cursor: crosshair; }
+        .fade-in { animation: fadeIn 0.2s ease-in-out; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
         @media print {
-            @page {
-                size: A4 portrait;
-                margin: 12mm;
-            }
-            body {
-                background-color: #ffffff !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            .print-only {
-                display: block !important;
-            }
-            .print-sheet {
-                box-shadow: none !important;
-                border: none !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                width: 100% !important;
-                max-width: 100% !important;
-            }
-            .page-break-inside-avoid {
-                break-inside: avoid;
-                page-break-inside: avoid;
-            }
+            @page { size: A4 portrait; margin: 12mm; }
+            body { background-color: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .no-print { display: none !important; }
+            .print-sheet { box-shadow: none !important; border: none !important; margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; }
+            .page-break-inside-avoid { break-inside: avoid; page-break-inside: avoid; }
         }
     </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
     <div id="toast-container" class="no-print fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+    <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" onchange="handleImportJSON(event)">
 
     <header class="no-print bg-navy-900 text-white shadow-md sticky top-0 z-40">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-emerald-500 flex items-center justify-center shadow-inner">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-emerald-500 flex items-center justify-center">
                     <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-base sm:text-lg font-bold tracking-tight leading-none">CheckIn<span class="text-emerald-400">Fácil</span></h1>
-                    <p class="text-[11px] text-slate-300 mt-0.5">Registro de Viajeros · SES.Hospedajes</p>
+                    <h1 class="text-base sm:text-lg font-bold leading-none">CheckIn<span class="text-emerald-400">Fácil</span></h1>
+                    <p class="text-[11px] text-slate-300 mt-0.5">GALICIA 8 · SES.Hospedajes</p>
                 </div>
             </div>
             <div class="flex items-center gap-2">
-                <button type="button" onclick="loadDemoData()" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                    </svg>
-                    <span class="hidden sm:inline">Datos de ejemplo</span>
-                    <span class="sm:hidden">Demo</span>
+                <button type="button" onclick="triggerImportJSON()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                    Importar JSON
+                </button>
+                <button type="button" onclick="loadDemoData()" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                    Demo
                 </button>
             </div>
         </div>
@@ -118,30 +73,10 @@
         <nav aria-label="Progreso" class="no-print mb-6 sm:mb-8">
             <div class="bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-slate-200/80">
                 <ol class="grid grid-cols-4 gap-2 sm:gap-4" id="stepper-nav">
-                    <li>
-                        <button type="button" onclick="goToStep(1)" class="step-btn w-full flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 text-left p-2 rounded-xl transition" data-step="1">
-                            <span class="step-circle w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition">1</span>
-                            <span class="text-[11px] sm:text-sm font-semibold leading-tight text-center sm:text-left">Alojamiento</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button type="button" onclick="goToStep(2)" class="step-btn w-full flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 text-left p-2 rounded-xl transition" data-step="2">
-                            <span class="step-circle w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition">2</span>
-                            <span class="text-[11px] sm:text-sm font-semibold leading-tight text-center sm:text-left">Viajeros</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button type="button" onclick="goToStep(3)" class="step-btn w-full flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 text-left p-2 rounded-xl transition" data-step="3">
-                            <span class="step-circle w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition">3</span>
-                            <span class="text-[11px] sm:text-sm font-semibold leading-tight text-center sm:text-left">Firma</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button type="button" onclick="goToStep(4)" class="step-btn w-full flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 text-left p-2 rounded-xl transition" data-step="4">
-                            <span class="step-circle w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition">4</span>
-                            <span class="text-[11px] sm:text-sm font-semibold leading-tight text-center sm:text-left">Parte Oficial</span>
-                        </button>
-                    </li>
+                    <li><button type="button" onclick="goToStep(1)" class="step-btn w-full flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 p-2 rounded-xl transition" data-step="1"><span class="step-circle w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold">1</span><span class="text-[11px] sm:text-sm font-semibold">Alojamiento</span></button></li>
+                    <li><button type="button" onclick="goToStep(2)" class="step-btn w-full flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 p-2 rounded-xl transition" data-step="2"><span class="step-circle w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold">2</span><span class="text-[11px] sm:text-sm font-semibold">Viajeros</span></button></li>
+                    <li><button type="button" onclick="goToStep(3)" class="step-btn w-full flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 p-2 rounded-xl transition" data-step="3"><span class="step-circle w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold">3</span><span class="text-[11px] sm:text-sm font-semibold">Firma</span></button></li>
+                    <li><button type="button" onclick="goToStep(4)" class="step-btn w-full flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 p-2 rounded-xl transition" data-step="4"><span class="step-circle w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold">4</span><span class="text-[11px] sm:text-sm font-semibold">Parte / PDF</span></button></li>
                 </ol>
             </div>
         </nav>
@@ -151,81 +86,72 @@
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
                 <div class="px-5 sm:px-7 py-5 border-b border-slate-100 bg-slate-50/60">
                     <h2 class="text-lg sm:text-xl font-bold text-slate-900">1. Datos del Alojamiento y Reserva</h2>
-                    <p class="text-sm text-slate-500 mt-0.5">El alojamiento está fijado. Selecciona las fechas y copia el enlace para el huésped.</p>
+                    <p class="text-sm text-slate-500 mt-0.5">Datos fijos de GALICIA 8. Configura fechas y copia el enlace para el huésped.</p>
                 </div>
 
                 <div class="p-5 sm:p-7 space-y-6">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nombre del alojamiento *</label>
-                            <input type="text" id="prop-name" value="GALICIA 8" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm cursor-not-allowed">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nombre del alojamiento</label>
+                            <input type="text" id="prop-name" value="GALICIA 8" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Código de establecimiento (SES / VUT)</label>
-                            <input type="text" id="prop-code" value="ESFCTU0000410320000049830000000000000000VFT/SE/000880" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm cursor-not-allowed">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Código NRA</label>
+                            <input type="text" id="prop-code" value="ESFCTU0000410320000049830000000000000000VFT/SE/000880" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">NIF / CIF del titular</label>
-                            <input type="text" id="prop-nif" value="28906787L" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm uppercase cursor-not-allowed">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">NIF / CIF</label>
+                            <input type="text" id="prop-nif" value="28906787L" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm">
                         </div>
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Dirección completa del alojamiento *</label>
-                            <input type="text" id="prop-address" value="Calle Galicia, 8. Tercero" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm cursor-not-allowed">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Dirección</label>
+                            <input type="text" id="prop-address" value="Calle Galicia, 8. Tercero" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Municipio y Provincia *</label>
-                            <input type="text" id="prop-city" value="Sevilla" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm cursor-not-allowed">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Municipio y Provincia</label>
+                            <input type="text" id="prop-city" value="Sevilla" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Código Postal</label>
-                            <input type="text" id="prop-cp" value="41006" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm cursor-not-allowed">
+                            <input type="text" id="prop-cp" value="41006" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm">
                         </div>
                     </div>
 
                     <hr class="border-slate-100">
 
-                    <div>
-                        <h3 class="text-sm font-bold text-slate-800 mb-4 flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-brand-600"></span>
-                            Detalles de la Reserva
-                        </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 sm:gap-5">
-                            <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Fecha de entrada *</label>
-                                <input type="date" id="res-checkin" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Fecha de salida *</label>
-                                <input type="date" id="res-checkout" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Referencia de reserva</label>
-                                <input type="text" id="res-ref" placeholder="Ej. HM9X82K1" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm uppercase">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Habitaciones</label>
-                                <input type="number" min="1" id="res-rooms" value="1" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm">
-                            </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 sm:gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Entrada *</label>
+                            <input type="date" id="res-checkin" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
                         </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Salida *</label>
+                            <input type="date" id="res-checkout" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Referencia</label>
+                            <input type="text" id="res-ref" placeholder="HM9X82K1" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm uppercase">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Habitaciones</label>
+                            <input type="number" min="1" id="res-rooms" value="1" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
 
-                        <div class="mt-5 flex justify-end">
-                            <button type="button" onclick="copyBookingLink()" class="text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200 transition flex items-center gap-2 shadow-sm">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
-                                </svg>
-                                Copiar enlace de esta reserva para el huésped
-                            </button>
-                        </div>
+                    <div class="flex flex-wrap justify-between gap-2">
+                        <button type="button" onclick="triggerImportJSON()" class="text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 transition">
+                            Cargar JSON de un huésped
+                        </button>
+                        <button type="button" onclick="copyBookingLink()" class="text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200 transition">
+                            Copiar enlace para el huésped
+                        </button>
                     </div>
                 </div>
 
                 <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
                     <span class="text-xs text-slate-500">* Campos obligatorios</span>
-                    <button type="button" onclick="nextStep(1)" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
+                    <button type="button" onclick="nextStep(1)" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">
                         Siguiente: Viajeros
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                        </svg>
                     </button>
                 </div>
             </div>
@@ -233,34 +159,21 @@
 
         <!-- PASO 2 -->
         <section id="step-2" class="no-print hidden fade-in">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div class="flex items-center justify-between gap-3 mb-4">
                 <div>
                     <h2 class="text-lg sm:text-xl font-bold text-slate-900">2. Datos de los Viajeros</h2>
-                    <p class="text-sm text-slate-500">Añade los datos de todos los huéspedes que se alojarán en el inmueble.</p>
+                    <p class="text-sm text-slate-500">Añade los datos de todos los huéspedes.</p>
                 </div>
-                <button type="button" onclick="addGuest()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2 shrink-0">
-                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                    </svg>
-                    Añadir otro viajero
+                <button type="button" onclick="addGuest()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition">
+                    + Añadir viajero
                 </button>
             </div>
 
             <div id="guests-container" class="space-y-5"></div>
 
             <div class="mt-6 bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between">
-                <button type="button" onclick="goToStep(1)" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-                    </svg>
-                    Atrás
-                </button>
-                <button type="button" onclick="nextStep(2)" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
-                    Siguiente: Firma
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                    </svg>
-                </button>
+                <button type="button" onclick="goToStep(1)" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm">Atrás</button>
+                <button type="button" onclick="nextStep(2)" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm">Siguiente: Firma</button>
             </div>
         </section>
 
@@ -269,51 +182,35 @@
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
                 <div class="px-5 sm:px-7 py-5 border-b border-slate-100 bg-slate-50/60">
                     <h2 class="text-lg sm:text-xl font-bold text-slate-900">3. Firma Digital y Declaración</h2>
-                    <p class="text-sm text-slate-500 mt-0.5">El titular de la reserva (o el viajero principal) debe firmar en el recuadro inferior.</p>
+                    <p class="text-sm text-slate-500 mt-0.5">El titular firma aquí. Al terminar se descargará el JSON para que te lo reenvíe.</p>
                 </div>
 
                 <div class="p-5 sm:p-7 space-y-6">
                     <div>
                         <div class="flex items-center justify-between mb-2">
-                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-600">Firma con el dedo o con el ratón *</label>
-                            <button type="button" onclick="clearSignature()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-rose-50 transition">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                </svg>
-                                Limpiar firma
-                            </button>
+                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-600">Firma *</label>
+                            <button type="button" onclick="clearSignature()" class="text-xs font-semibold text-rose-600 hover:underline">Limpiar firma</button>
                         </div>
                         <div class="relative rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 overflow-hidden">
                             <canvas id="signature-canvas" class="signature-pad w-full h-56 block"></canvas>
-                            <div id="signature-placeholder" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-slate-400">
-                                <svg class="w-8 h-8 mb-1 opacity-60" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
-                                </svg>
-                                <span class="text-sm font-medium">Firma aquí</span>
+                            <div id="signature-placeholder" class="pointer-events-none absolute inset-0 flex items-center justify-center text-slate-400 text-sm font-medium">
+                                Firma aquí
                             </div>
                         </div>
                     </div>
 
                     <label class="flex items-start gap-3 p-4 rounded-xl bg-brand-50/60 border border-brand-100 cursor-pointer">
-                        <input type="checkbox" id="gdpr-consent" class="mt-0.5 w-5 h-5 rounded text-brand-600 focus:ring-brand-500 border-slate-300">
+                        <input type="checkbox" id="gdpr-consent" class="mt-0.5 w-5 h-5 rounded text-brand-600 border-slate-300">
                         <span class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                            Declaro que los datos facilitados son verídicos y autorizo su tratamiento conforme al <strong>Real Decreto 933/2021</strong> y al RGPD (UE 2016/679) con la única finalidad de cumplir con la obligación legal de registro documental e información de viajeros ante las Fuerzas y Cuerpos de Seguridad del Estado (SES.Hospedajes).
+                            Declaro que los datos facilitados son verídicos y autorizo su tratamiento conforme al <strong>RD 933/2021</strong> y RGPD (SES.Hospedajes).
                         </span>
                     </label>
                 </div>
 
                 <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-                    <button type="button" onclick="goToStep(2)" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-                        </svg>
-                        Atrás
-                    </button>
-                    <button type="button" id="btn-generate-report" onclick="generateReport()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        Generar y Enviar Parte
+                    <button type="button" onclick="goToStep(2)" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm">Atrás</button>
+                    <button type="button" onclick="generateReport()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">
+                        Generar JSON y Preparar Envío
                     </button>
                 </div>
             </div>
@@ -321,31 +218,22 @@
 
         <!-- PASO 4 -->
         <section id="step-4" class="hidden fade-in">
-            <div class="no-print mb-5 bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
-                <button type="button" onclick="goToStep(3)" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition flex items-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-                    </svg>
-                    Editar datos
-                </button>
+            <div class="no-print mb-5 bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="exportXML()" class="px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-semibold text-xs sm:text-sm transition">
-                        XML (SES.Hospedajes)
-                    </button>
-                    <button type="button" onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold text-xs sm:text-sm transition">
-                        CSV
-                    </button>
-                    <button type="button" onclick="exportJSON()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold text-xs sm:text-sm transition">
-                        JSON
-                    </button>
-                    <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
-                        Imprimir / PDF
-                    </button>
+                    <button type="button" onclick="goToStep(3)" class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm">Editar</button>
+                    <button type="button" onclick="triggerImportJSON()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm">Importar JSON</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="exportJSON()" class="px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-semibold text-xs sm:text-sm">Descargar JSON</button>
+                    <button type="button" onclick="openMailDraft()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-semibold text-xs sm:text-sm">Abrir correo</button>
+                    <button type="button" onclick="copyWhatsAppSummary()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-semibold text-xs sm:text-sm">Copiar WhatsApp</button>
+                    <button type="button" onclick="exportXML()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold text-xs sm:text-sm">XML</button>
+                    <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs sm:text-sm">Imprimir / PDF</button>
                 </div>
             </div>
 
-            <div id="send-status-banner" class="no-print mb-4 px-4 py-3 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 border border-slate-200">
-                Estado de envío: pendiente.
+            <div id="relay-banner" class="no-print mb-4 px-4 py-3 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
+                Listo: descarga el JSON (o usa «Abrir correo» / «Copiar WhatsApp») y reenvíalo a <strong>info@algarcia.es</strong>. En tu ordenador pulsa <strong>Importar JSON</strong> e <strong>Imprimir / PDF</strong>.
             </div>
 
             <article id="official-document" class="print-sheet bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-10 text-slate-900"></article>
@@ -353,65 +241,40 @@
 
     </main>
 
-    <footer class="no-print border-t border-slate-200 bg-white py-5 mt-8">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <p>El parte se envía a tu Google Apps Script para generar y adjuntar el PDF al correo.</p>
-            <p class="font-medium text-slate-600">CheckInFácil · Adaptado al RD 933/2021</p>
-        </div>
-    </footer>
-
     <script>
-        // Pega aquí la URL /exec de tu Google Apps Script desplegado como Web App
-        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzhb-txjEDlUg6AfqJ05TOq8Pf4Gq1eGKpWo2f_4wW7WpQEy42KLBflMLxXRrzsSP2aHw/exec";
-
-        let currentStep = 1;
-        let guestCounter = 0;
-        let signatureDataUrl = '';
-        let isDrawing = false;
-        let hasSignature = false;
+        const OWNER_EMAIL = "info@algarcia.es";
+        let currentStep = 1, guestCounter = 0, signatureDataUrl = '', isDrawing = false, hasSignature = false;
 
         const canvas = document.getElementById('signature-canvas');
         const ctx = canvas.getContext('2d');
         const sigPlaceholder = document.getElementById('signature-placeholder');
 
         window.addEventListener('DOMContentLoaded', () => {
-            const loadedFromUrl = loadBookingFromURL();
-            if (!loadedFromUrl) {
-                setDefaultDates();
-            }
+            if (!loadBookingFromURL()) setDefaultDates();
             addGuest();
             updateStepperUI();
             initSignaturePad();
         });
 
         function setDefaultDates() {
-            const checkinEl = document.getElementById('res-checkin');
-            const checkoutEl = document.getElementById('res-checkout');
-            if (!checkinEl.value) {
-                const today = new Date();
-                const out = new Date(today);
-                out.setDate(today.getDate() + 3);
-                checkinEl.value = today.toISOString().split('T')[0];
-                checkoutEl.value = out.toISOString().split('T')[0];
+            const inEl = document.getElementById('res-checkin');
+            const outEl = document.getElementById('res-checkout');
+            if (!inEl.value) {
+                const d = new Date(), o = new Date(d);
+                o.setDate(d.getDate() + 3);
+                inEl.value = d.toISOString().split('T')[0];
+                outEl.value = o.toISOString().split('T')[0];
             }
         }
 
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const colors = {
-                success: 'bg-emerald-600 text-white',
-                error: 'bg-rose-600 text-white',
-                info: 'bg-navy-900 text-white'
-            };
-            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 fade-in pointer-events-auto`;
-            toast.innerHTML = `<span>${message}</span>`;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.3s ease';
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
+        function showToast(msg, type = 'info') {
+            const c = document.getElementById('toast-container');
+            const t = document.createElement('div');
+            const colors = { success: 'bg-emerald-600 text-white', error: 'bg-rose-600 text-white', info: 'bg-navy-900 text-white' };
+            t.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-sm font-medium fade-in`;
+            t.textContent = msg;
+            c.appendChild(t);
+            setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 3200);
         }
 
         function copyBookingLink() {
@@ -419,82 +282,44 @@
             const checkout = document.getElementById('res-checkout').value;
             const ref = document.getElementById('res-ref').value.trim();
             const rooms = document.getElementById('res-rooms').value || '1';
-
-            if (!checkin || !checkout) {
-                showToast('Selecciona la fecha de entrada y salida antes de copiar.', 'error');
-                return;
-            }
-
-            const params = new URLSearchParams();
-            params.set('entrada', checkin);
-            params.set('salida', checkout);
-            params.set('hab', rooms);
-            if (ref) params.set('ref', ref);
-
-            const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
-
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(url).then(() => {
-                    showToast('¡Enlace copiado! Ya puedes enviárselo al huésped.', 'success');
-                }).catch(() => {
-                    prompt('Copia este enlace para tu huésped:', url);
-                });
-            } else {
-                prompt('Copia este enlace para tu huésped:', url);
-            }
+            if (!checkin || !checkout) return showToast('Indica entrada y salida.', 'error');
+            const p = new URLSearchParams({ entrada: checkin, salida: checkout, hab: rooms });
+            if (ref) p.set('ref', ref);
+            const url = `${window.location.origin}${window.location.pathname}?${p.toString()}`;
+            navigator.clipboard?.writeText(url).then(() => showToast('Enlace copiado.', 'success')).catch(() => prompt('Copia este enlace:', url));
         }
 
         function loadBookingFromURL() {
-            const params = new URLSearchParams(window.location.search);
-            if (!params.has('entrada') && !params.has('salida')) return false;
-
-            if (params.has('entrada')) document.getElementById('res-checkin').value = params.get('entrada');
-            if (params.has('salida')) document.getElementById('res-checkout').value = params.get('salida');
-            if (params.has('ref')) document.getElementById('res-ref').value = params.get('ref');
-            if (params.has('hab')) document.getElementById('res-rooms').value = params.get('hab');
-
+            const p = new URLSearchParams(window.location.search);
+            if (!p.has('entrada') && !p.has('salida')) return false;
+            if (p.has('entrada')) document.getElementById('res-checkin').value = p.get('entrada');
+            if (p.has('salida')) document.getElementById('res-checkout').value = p.get('salida');
+            if (p.has('ref')) document.getElementById('res-ref').value = p.get('ref');
+            if (p.has('hab')) document.getElementById('res-rooms').value = p.get('hab');
             setTimeout(() => goToStep(2), 100);
-            showToast('Reserva cargada. Por favor, rellena los datos de los viajeros.', 'info');
             return true;
         }
 
         function goToStep(step) {
-            if (step < 1 || step > 4) return;
             currentStep = step;
-            for (let i = 1; i <= 4; i++) {
-                document.getElementById(`step-${i}`).classList.toggle('hidden', i !== step);
-            }
+            for (let i = 1; i <= 4; i++) document.getElementById(`step-${i}`).classList.toggle('hidden', i !== step);
             updateStepperUI();
-            if (step === 3) {
-                setTimeout(resizeCanvas, 50);
-            }
+            if (step === 3) setTimeout(resizeCanvas, 50);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function nextStep(from) {
             if (from === 1) {
-                const checkin = document.getElementById('res-checkin').value;
-                const checkout = document.getElementById('res-checkout').value;
-                if (!checkin || !checkout) {
-                    showToast('Por favor, indica las fechas de entrada y salida.', 'error');
-                    return;
-                }
-                if (checkout < checkin) {
-                    showToast('La fecha de salida no puede ser anterior a la de entrada.', 'error');
-                    return;
-                }
+                const ci = document.getElementById('res-checkin').value, co = document.getElementById('res-checkout').value;
+                if (!ci || !co || co < ci) return showToast('Revisa las fechas de entrada y salida.', 'error');
                 goToStep(2);
             } else if (from === 2) {
                 const list = collectGuestsData();
-                if (list.length === 0) {
-                    showToast('Añade al menos un viajero.', 'error');
-                    return;
-                }
+                if (!list.length) return showToast('Añade al menos un viajero.', 'error');
                 for (let i = 0; i < list.length; i++) {
                     const g = list[i];
                     if (!g.firstName || !g.lastName1 || !g.docNumber || !g.birthDate || !g.nationality) {
-                        showToast(`Completa los campos obligatorios (*) del Viajero #${i + 1}.`, 'error');
-                        return;
+                        return showToast(`Completa los obligatorios del Viajero #${i + 1}.`, 'error');
                     }
                 }
                 goToStep(3);
@@ -503,139 +328,56 @@
 
         function updateStepperUI() {
             document.querySelectorAll('.step-btn').forEach(btn => {
-                const s = parseInt(btn.getAttribute('data-step'), 10);
-                const circle = btn.querySelector('.step-circle');
+                const s = parseInt(btn.dataset.step, 10), circle = btn.querySelector('.step-circle');
                 btn.classList.remove('bg-brand-50', 'text-brand-700', 'text-emerald-700', 'text-slate-400');
                 circle.classList.remove('bg-brand-600', 'text-white', 'bg-emerald-500', 'bg-slate-200', 'text-slate-600');
-
-                if (s === currentStep) {
-                    btn.classList.add('bg-brand-50', 'text-brand-700');
-                    circle.classList.add('bg-brand-600', 'text-white');
-                } else if (s < currentStep) {
-                    btn.classList.add('text-emerald-700');
-                    circle.classList.add('bg-emerald-500', 'text-white');
-                } else {
-                    btn.classList.add('text-slate-400');
-                    circle.classList.add('bg-slate-200', 'text-slate-600');
-                }
+                if (s === currentStep) { btn.classList.add('bg-brand-50', 'text-brand-700'); circle.classList.add('bg-brand-600', 'text-white'); }
+                else if (s < currentStep) { btn.classList.add('text-emerald-700'); circle.classList.add('bg-emerald-500', 'text-white'); }
+                else { btn.classList.add('text-slate-400'); circle.classList.add('bg-slate-200', 'text-slate-600'); }
             });
         }
 
         function addGuest(prefill = null) {
             guestCounter++;
-            const id = guestCounter;
-            const container = document.getElementById('guests-container');
-            const isFirst = container.children.length === 0;
-
+            const id = guestCounter, container = document.getElementById('guests-container'), isFirst = container.children.length === 0;
             const card = document.createElement('div');
             card.className = 'guest-card bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden fade-in';
-            card.setAttribute('data-guest-id', id);
-
+            card.dataset.guestId = id;
             card.innerHTML = `
                 <div class="px-5 py-4 bg-slate-50/70 border-b border-slate-100 flex items-center justify-between">
-                    <h3 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 text-xs flex items-center justify-center font-bold guest-index">${container.children.length + 1}</span>
-                        <span>Viajero ${isFirst ? '(Principal / Titular)' : ''}</span>
-                    </h3>
-                    ${!isFirst ? `
-                    <button type="button" onclick="removeGuest(${id})" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg transition">
-                        Eliminar
-                    </button>` : ''}
+                    <h3 class="text-sm font-bold text-slate-800">Viajero <span class="guest-index">${container.children.length + 1}</span> ${isFirst ? '(Titular)' : ''}</h3>
+                    ${!isFirst ? `<button type="button" onclick="removeGuest(${id})" class="text-xs font-semibold text-rose-600">Eliminar</button>` : ''}
                 </div>
                 <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nombre *</label>
-                        <input type="text" data-field="firstName" value="${prefill?.firstName || ''}" placeholder="Ej. Laura" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Primer apellido *</label>
-                        <input type="text" data-field="lastName1" value="${prefill?.lastName1 || ''}" placeholder="Ej. García" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Segundo apellido</label>
-                        <input type="text" data-field="lastName2" value="${prefill?.lastName2 || ''}" placeholder="Ej. López" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Tipo de documento *</label>
-                        <select data-field="docType" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm bg-white">
-                            <option value="DNI" ${prefill?.docType === 'DNI' ? 'selected' : ''}>DNI / NIF</option>
-                            <option value="PASAPORTE" ${prefill?.docType === 'PASAPORTE' ? 'selected' : ''}>Pasaporte</option>
-                            <option value="NIE" ${prefill?.docType === 'NIE' ? 'selected' : ''}>NIE</option>
-                            <option value="OTRO" ${prefill?.docType === 'OTRO' ? 'selected' : ''}>Otro</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Número de documento *</label>
-                        <input type="text" data-field="docNumber" value="${prefill?.docNumber || ''}" placeholder="Ej. 12345678A" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm uppercase">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nº soporte (DNI)</label>
-                        <input type="text" data-field="supportNumber" value="${prefill?.supportNumber || ''}" placeholder="Ej. EAA123456" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm uppercase">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Fecha expedición doc.</label>
-                        <input type="date" data-field="docIssueDate" value="${prefill?.docIssueDate || ''}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Fecha de nacimiento *</label>
-                        <input type="date" data-field="birthDate" value="${prefill?.birthDate || ''}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Sexo</label>
-                        <select data-field="sex" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm bg-white">
-                            <option value="M" ${prefill?.sex === 'M' ? 'selected' : ''}>Masculino (M)</option>
-                            <option value="F" ${prefill?.sex === 'F' ? 'selected' : ''}>Femenino (F)</option>
-                            <option value="O" ${prefill?.sex === 'O' ? 'selected' : ''}>Otro</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nacionalidad *</label>
-                        <input type="text" data-field="nationality" value="${prefill?.nationality || 'España'}" placeholder="Ej. España" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">País ISO3</label>
-                        <input type="text" maxlength="3" data-field="countryIso3" value="${prefill?.countryIso3 || 'ESP'}" placeholder="ESP" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm uppercase">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Teléfono</label>
-                        <input type="tel" data-field="phone" value="${prefill?.phone || ''}" placeholder="Ej. +34 600 000 000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
-                    </div>
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Correo electrónico</label>
-                        <input type="email" data-field="email" value="${prefill?.email || ''}" placeholder="Ej. correo@ejemplo.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Cód. municipio (INE)</label>
-                        <input type="text" data-field="municipalityCode" value="${prefill?.municipalityCode || '41091'}" placeholder="41091" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
-                    </div>
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Dirección de residencia habitual</label>
-                        <input type="text" data-field="residence" value="${prefill?.residence || ''}" placeholder="Calle, número, ciudad..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Código postal residencia</label>
-                        <input type="text" data-field="postalCode" value="${prefill?.postalCode || ''}" placeholder="Ej. 41006" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm">
-                    </div>
-                </div>
-            `;
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nombre *</label><input data-field="firstName" value="${prefill?.firstName || ''}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Primer apellido *</label><input data-field="lastName1" value="${prefill?.lastName1 || ''}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Segundo apellido</label><input data-field="lastName2" value="${prefill?.lastName2 || ''}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tipo doc. *</label><select data-field="docType" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"><option value="DNI" ${prefill?.docType === 'DNI' ? 'selected' : ''}>DNI</option><option value="NIE" ${prefill?.docType === 'NIE' ? 'selected' : ''}>NIE</option><option value="PASAPORTE" ${prefill?.docType === 'PASAPORTE' ? 'selected' : ''}>Pasaporte</option></select></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nº documento *</label><input data-field="docNumber" value="${prefill?.docNumber || ''}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm uppercase"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nº soporte</label><input data-field="supportNumber" value="${prefill?.supportNumber || ''}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm uppercase"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Expedición doc.</label><input type="date" data-field="docIssueDate" value="${prefill?.docIssueDate || ''}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nacimiento *</label><input type="date" data-field="birthDate" value="${prefill?.birthDate || ''}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Sexo</label><select data-field="sex" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"><option value="M" ${prefill?.sex === 'M' ? 'selected' : ''}>Masculino (M)</option><option value="F" ${prefill?.sex === 'F' ? 'selected' : ''}>Femenino (F)</option><option value="O" ${prefill?.sex === 'O' ? 'selected' : ''}>Otro</option></select></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nacionalidad *</label><input data-field="nationality" value="${prefill?.nationality || 'España'}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">País ISO3</label><input maxlength="3" data-field="countryIso3" value="${prefill?.countryIso3 || 'ESP'}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm uppercase"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Teléfono</label><input data-field="phone" value="${prefill?.phone || ''}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                    <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-600 mb-1">Correo</label><input type="email" data-field="email" value="${prefill?.email || ''}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Cód. municipio</label><input data-field="municipalityCode" value="${prefill?.municipalityCode || '41091'}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                    <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-600 mb-1">Dirección habitual</label><input data-field="residence" value="${prefill?.residence || ''}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">CP</label><input data-field="postalCode" value="${prefill?.postalCode || ''}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                </div>`;
             container.appendChild(card);
         }
 
         function removeGuest(id) {
-            const card = document.querySelector(`.guest-card[data-guest-id="${id}"]`);
-            if (card) card.remove();
-            document.querySelectorAll('.guest-card .guest-index').forEach((el, idx) => {
-                el.textContent = idx + 1;
-            });
+            document.querySelector(`.guest-card[data-guest-id="${id}"]`)?.remove();
+            document.querySelectorAll('.guest-card .guest-index').forEach((el, i) => el.textContent = i + 1);
         }
 
         function collectGuestsData() {
-            const cards = document.querySelectorAll('.guest-card');
-            return Array.from(cards).map(card => {
+            return Array.from(document.querySelectorAll('.guest-card')).map(card => {
                 const obj = {};
-                card.querySelectorAll('[data-field]').forEach(el => {
-                    obj[el.getAttribute('data-field')] = el.value.trim();
-                });
+                card.querySelectorAll('[data-field]').forEach(el => obj[el.dataset.field] = el.value.trim());
                 return obj;
             });
         }
@@ -663,311 +405,183 @@
         }
 
         function resizeCanvas() {
-            const ratio = Math.max(window.devicePixelRatio || 1, 1);
-            const rect = canvas.getBoundingClientRect();
+            const ratio = Math.max(window.devicePixelRatio || 1, 1), rect = canvas.getBoundingClientRect();
             if (!rect.width) return;
-            canvas.width = rect.width * ratio;
-            canvas.height = rect.height * ratio;
+            canvas.width = rect.width * ratio; canvas.height = rect.height * ratio;
             ctx.scale(ratio, ratio);
-            ctx.lineWidth = 2.5;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#0f172a';
         }
 
         function initSignaturePad() {
-            window.addEventListener('resize', () => {
-                if (currentStep === 3 && !hasSignature) resizeCanvas();
-            });
-
             const getPos = (e) => {
-                const rect = canvas.getBoundingClientRect();
-                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-                return { x: clientX - rect.left, y: clientY - rect.top };
+                const r = canvas.getBoundingClientRect(), t = e.touches ? e.touches[0] : e;
+                return { x: t.clientX - r.left, y: t.clientY - r.top };
             };
-
-            const start = (e) => {
-                isDrawing = true;
-                hasSignature = true;
-                sigPlaceholder.classList.add('hidden');
-                const pos = getPos(e);
-                ctx.beginPath();
-                ctx.moveTo(pos.x, pos.y);
-            };
-
-            const draw = (e) => {
-                if (!isDrawing) return;
-                e.preventDefault();
-                const pos = getPos(e);
-                ctx.lineTo(pos.x, pos.y);
-                ctx.stroke();
-            };
-
-            const stop = () => {
-                isDrawing = false;
-                if (hasSignature) {
-                    signatureDataUrl = canvas.toDataURL('image/png');
-                }
-            };
-
-            canvas.addEventListener('mousedown', start);
-            canvas.addEventListener('mousemove', draw);
-            window.addEventListener('mouseup', stop);
-
-            canvas.addEventListener('touchstart', start, { passive: false });
-            canvas.addEventListener('touchmove', draw, { passive: false });
-            window.addEventListener('touchend', stop);
+            const start = (e) => { isDrawing = true; hasSignature = true; sigPlaceholder.classList.add('hidden'); const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+            const draw = (e) => { if (!isDrawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+            const stop = () => { isDrawing = false; if (hasSignature) signatureDataUrl = canvas.toDataURL('image/png'); };
+            canvas.addEventListener('mousedown', start); canvas.addEventListener('mousemove', draw); window.addEventListener('mouseup', stop);
+            canvas.addEventListener('touchstart', start, { passive: false }); canvas.addEventListener('touchmove', draw, { passive: false }); window.addEventListener('touchend', stop);
         }
 
         function clearSignature() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            hasSignature = false;
-            signatureDataUrl = '';
-            sigPlaceholder.classList.remove('hidden');
+            hasSignature = false; signatureDataUrl = ''; sigPlaceholder.classList.remove('hidden');
         }
 
-        async function enviarParteAppsScript(data) {
-            if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("TU_ID")) {
-                return { ok: false, reason: "Falta configurar APPS_SCRIPT_URL con la URL /exec de tu script." };
-            }
-
-            const basePayload = {
-                Fecha_Entrada: data.reservation.checkIn,
-                Fecha_Salida: data.reservation.checkOut,
-                Referencia_Reserva: data.reservation.reference,
-                Num_Personas: String(data.guests.length),
-                Num_Habitaciones: String(data.reservation.rooms || "1"),
-                Fecha_Firma: data.generatedAt,
-                firma_base64: data.signature
-            };
-
-            for (const g of data.guests) {
-                const payload = {
-                    ...basePayload,
-                    Nombre: g.firstName,
-                    Primer_Apellido: g.lastName1,
-                    Segundo_Apellido: g.lastName2,
-                    Sexo: g.sex,
-                    Fecha_Nacimiento: g.birthDate,
-                    Nacionalidad: g.nationality,
-                    Pais_ISO3: g.countryIso3 || "ESP",
-                    Tipo_Documento: g.docType,
-                    Numero_Documento: g.docNumber,
-                    Fecha_Expedicion_Documento: g.docIssueDate || "",
-                    Numero_Soporte: g.supportNumber || "",
-                    Direccion_Habitual: g.residence,
-                    Codigo_Postal: g.postalCode || "",
-                    Codigo_Municipio: g.municipalityCode || "41091",
-                    Telefono: g.phone,
-                    Correo: g.email
-                };
-
-                await fetch(APPS_SCRIPT_URL, {
-                    method: "POST",
-                    mode: "no-cors",
-                    headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify(payload)
-                });
-            }
-
-            return { ok: true };
-        }
-
-        async function generateReport() {
-            if (!hasSignature) {
-                showToast('Por favor, firma en el recuadro antes de continuar.', 'error');
-                return;
-            }
-            if (!document.getElementById('gdpr-consent').checked) {
-                showToast('Debes aceptar la declaración y el consentimiento RGPD.', 'error');
-                return;
-            }
-
-            const btn = document.getElementById('btn-generate-report');
-            btn.disabled = true;
-            btn.classList.add('opacity-60');
-
-            const data = collectAllData();
-            const doc = document.getElementById('official-document');
-            const banner = document.getElementById('send-status-banner');
-
+        function renderOfficialDocument(data) {
             const guestsHtml = data.guests.map((g, i) => `
                 <div class="border border-slate-200 rounded-xl p-4 page-break-inside-avoid">
                     <h4 class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-3">Viajero #${i + 1} ${i === 0 ? '(Titular)' : ''}</h4>
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-y-2.5 gap-x-4 text-xs">
-                        <div><span class="text-slate-500 block">Nombre completo</span><span class="font-semibold">${g.firstName} ${g.lastName1} ${g.lastName2}</span></div>
+                        <div><span class="text-slate-500 block">Nombre</span><span class="font-semibold">${g.firstName} ${g.lastName1} ${g.lastName2}</span></div>
                         <div><span class="text-slate-500 block">Documento</span><span class="font-semibold">${g.docType}: ${g.docNumber}</span></div>
-                        <div><span class="text-slate-500 block">Nº soporte / Expedición</span><span class="font-semibold">${g.supportNumber || '-'} / ${g.docIssueDate || '-'}</span></div>
-                        <div><span class="text-slate-500 block">Fecha nacimiento</span><span class="font-semibold">${g.birthDate}</span></div>
+                        <div><span class="text-slate-500 block">Soporte / Exp.</span><span class="font-semibold">${g.supportNumber || '-'} / ${g.docIssueDate || '-'}</span></div>
+                        <div><span class="text-slate-500 block">Nacimiento</span><span class="font-semibold">${g.birthDate}</span></div>
                         <div><span class="text-slate-500 block">Nacionalidad</span><span class="font-semibold">${g.nationality} (${g.countryIso3 || 'ESP'})</span></div>
                         <div><span class="text-slate-500 block">Sexo</span><span class="font-semibold">${g.sex === 'F' ? 'Femenino (F)' : g.sex === 'M' ? 'Masculino (M)' : 'Otro'}</span></div>
                         <div><span class="text-slate-500 block">Teléfono</span><span class="font-semibold">${g.phone || '-'}</span></div>
-                        <div><span class="text-slate-500 block">Email</span><span class="font-semibold">${g.email || '-'}</span></div>
+                        <div><span class="text-slate-500 block">Correo</span><span class="font-semibold">${g.email || '-'}</span></div>
                         <div><span class="text-slate-500 block">Municipio INE</span><span class="font-semibold">${g.municipalityCode || '41091'}</span></div>
-                        <div class="col-span-2 sm:col-span-3"><span class="text-slate-500 block">Residencia habitual</span><span class="font-semibold">${g.residence || '-'} ${g.postalCode ? '(' + g.postalCode + ')' : ''}</span></div>
+                        <div class="col-span-2 sm:col-span-3"><span class="text-slate-500 block">Dirección</span><span class="font-semibold">${g.residence || '-'} ${g.postalCode ? '(' + g.postalCode + ')' : ''}</span></div>
                     </div>
-                </div>
-            `).join('');
+                </div>`).join('');
 
-            doc.innerHTML = `
+            document.getElementById('official-document').innerHTML = `
                 <div class="border-b-2 border-slate-900 pb-4 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                     <div>
-                        <p class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Real Decreto 933/2021 · SES.Hospedajes</p>
+                        <p class="text-[11px] font-bold uppercase tracking-widest text-slate-500">RD 933/2021 · SES.Hospedajes</p>
                         <h2 class="text-2xl font-extrabold text-slate-900">Parte de Entrada de Viajeros</h2>
                     </div>
-                    <div class="text-left sm:text-right text-xs text-slate-600">
-                        <p><strong>Referencia:</strong> ${data.reservation.reference || 'N/A'}</p>
-                        <p><strong>Fecha emisión:</strong> ${new Date().toLocaleDateString('es-ES')}</p>
+                    <div class="text-xs text-slate-600 sm:text-right">
+                        <p><strong>Ref.:</strong> ${data.reservation.reference || 'N/A'}</p>
+                        <p><strong>Fecha:</strong> ${new Date().toLocaleDateString('es-ES')}</p>
                     </div>
                 </div>
-
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
-                    <div class="space-y-1">
-                        <h3 class="font-bold uppercase tracking-wider text-slate-800 mb-1.5">Datos del Alojamiento</h3>
+                    <div>
+                        <h3 class="font-bold uppercase text-slate-800 mb-1">Alojamiento</h3>
                         <p><strong>Nombre:</strong> ${data.property.name}</p>
                         <p><strong>NIF:</strong> ${data.property.nif}</p>
-                        <p><strong>Código SES/VUT:</strong> <span class="break-all">${data.property.code}</span></p>
-                        <p><strong>Dirección:</strong> ${data.property.address}</p>
-                        <p><strong>Localidad:</strong> ${data.property.cp} ${data.property.city}</p>
+                        <p><strong>NRA:</strong> <span class="break-all">${data.property.code}</span></p>
+                        <p><strong>Dirección:</strong> ${data.property.address}, ${data.property.cp} ${data.property.city}</p>
                     </div>
-                    <div class="space-y-1">
-                        <h3 class="font-bold uppercase tracking-wider text-slate-800 mb-1.5">Detalles de la Estancia</h3>
-                        <p><strong>Fecha de entrada:</strong> ${data.reservation.checkIn}</p>
-                        <p><strong>Fecha de salida:</strong> ${data.reservation.checkOut}</p>
+                    <div>
+                        <h3 class="font-bold uppercase text-slate-800 mb-1">Estancia</h3>
+                        <p><strong>Entrada:</strong> ${data.reservation.checkIn}</p>
+                        <p><strong>Salida:</strong> ${data.reservation.checkOut}</p>
                         <p><strong>Habitaciones:</strong> ${data.reservation.rooms}</p>
-                        <p><strong>Total de viajeros:</strong> ${data.guests.length}</p>
+                        <p><strong>Viajeros:</strong> ${data.guests.length}</p>
                     </div>
                 </div>
-
-                <div class="space-y-3 mb-8">
-                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800">Registro de Viajeros</h3>
-                    ${guestsHtml}
-                </div>
-
+                <div class="space-y-3 mb-8">${guestsHtml}</div>
                 <div class="border-t border-slate-200 pt-5 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 page-break-inside-avoid">
-                    <p class="text-[11px] text-slate-500 max-w-md leading-relaxed">
-                        El abajo firmante declara que los datos consignados en el presente parte son verídicos y acepta su tratamiento para el cumplimiento de la normativa vigente de registro documental de viajeros (RD 933/2021).
-                    </p>
+                    <p class="text-[11px] text-slate-500 max-w-md">Declaración responsable conforme al RD 933/2021 y RGPD.</p>
                     <div class="text-center">
-                        <img src="${data.signature}" alt="Firma del huésped" class="h-20 border-b border-slate-400 px-4 mx-auto">
-                        <p class="text-[11px] font-semibold text-slate-600 mt-1">Firma del Titular de la Reserva</p>
+                        ${data.signature ? `<img src="${data.signature}" alt="Firma" class="h-20 border-b border-slate-400 px-4 mx-auto">` : '<div class="h-20 w-44 border-b border-slate-400"></div>'}
+                        <p class="text-[11px] font-semibold text-slate-600 mt-1">Firma del Titular</p>
                     </div>
-                </div>
-            `;
-
-            goToStep(4);
-
-            try {
-                const res = await enviarParteAppsScript(data);
-                if (res.ok) {
-                    banner.className = 'no-print mb-4 px-4 py-3 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
-                    banner.textContent = 'Parte enviado a Google Apps Script. Revisa tu correo para confirmar la recepción del PDF firmado.';
-                    showToast('Parte enviado para generar el PDF por correo.', 'success');
-                } else {
-                    banner.className = 'no-print mb-4 px-4 py-3 rounded-xl text-sm font-medium bg-amber-50 text-amber-800 border border-amber-200';
-                    banner.textContent = res.reason;
-                    showToast(res.reason, 'error');
-                }
-            } catch (err) {
-                banner.className = 'no-print mb-4 px-4 py-3 rounded-xl text-sm font-medium bg-rose-50 text-rose-800 border border-rose-200';
-                banner.textContent = 'Error al enviar a Google Apps Script. Puedes descargar XML/JSON o imprimir como respaldo.';
-                showToast('Error al enviar el parte.', 'error');
-            } finally {
-                btn.disabled = false;
-                btn.classList.remove('opacity-60');
-            }
+                </div>`;
         }
 
-        function downloadFile(filename, content, mimeType) {
-            const blob = new Blob([content], { type: mimeType });
+        function generateReport() {
+            if (!hasSignature) return showToast('Falta la firma.', 'error');
+            if (!document.getElementById('gdpr-consent').checked) return showToast('Acepta el consentimiento.', 'error');
+            const data = collectAllData();
+            renderOfficialDocument(data);
+            exportJSON();
+            goToStep(4);
+            showToast('JSON descargado. Ya puedes reenviarlo.', 'success');
+        }
+
+        function triggerImportJSON() { document.getElementById('import-json-input').click(); }
+
+        function handleImportJSON(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const data = JSON.parse(reader.result);
+                    if (data.reservation) {
+                        document.getElementById('res-checkin').value = data.reservation.checkIn || '';
+                        document.getElementById('res-checkout').value = data.reservation.checkOut || '';
+                        document.getElementById('res-ref').value = data.reservation.reference || '';
+                        document.getElementById('res-rooms').value = data.reservation.rooms || '1';
+                    }
+                    document.getElementById('guests-container').innerHTML = '';
+                    guestCounter = 0;
+                    (data.guests || []).forEach(g => addGuest(g));
+                    if (data.signature) {
+                        signatureDataUrl = data.signature;
+                        hasSignature = true;
+                        sigPlaceholder.classList.add('hidden');
+                        const img = new Image();
+                        img.onload = () => { resizeCanvas(); ctx.drawImage(img, 0, 0, canvas.clientWidth, canvas.clientHeight); };
+                        img.src = data.signature;
+                    }
+                    renderOfficialDocument(data);
+                    goToStep(4);
+                    showToast('JSON importado. Ya puedes imprimir o guardar en PDF.', 'success');
+                } catch {
+                    showToast('El archivo JSON no es válido.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        function buildSummaryText(data) {
+            const g = data.guests[0] || {};
+            return [
+                `Parte GALICIA 8 (Ref: ${data.reservation.reference || '-'})`,
+                `Entrada: ${data.reservation.checkIn} | Salida: ${data.reservation.checkOut}`,
+                `Titular: ${g.firstName || ''} ${g.lastName1 || ''} ${g.lastName2 || ''} (${g.docType || ''} ${g.docNumber || ''})`,
+                `Viajeros: ${data.guests.length}`,
+                `Adjunta el archivo JSON descargado para generar el PDF.`
+            ].join('\n');
+        }
+
+        function openMailDraft() {
+            const data = collectAllData();
+            const subject = encodeURIComponent(`Parte GALICIA 8 - ${data.reservation.reference || 'Reserva'}`);
+            const body = encodeURIComponent(buildSummaryText(data));
+            window.location.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+        }
+
+        function copyWhatsAppSummary() {
+            const text = buildSummaryText(collectAllData());
+            navigator.clipboard?.writeText(text).then(() => showToast('Resumen copiado para WhatsApp.', 'success')).catch(() => prompt('Copia este texto:', text));
+        }
+
+        function downloadFile(name, content, mime) {
+            const blob = new Blob([content], { type: mime });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
+            a.href = url; a.download = name;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
             URL.revokeObjectURL(url);
         }
 
         function exportJSON() {
             const data = collectAllData();
-            downloadFile(`parte_${data.reservation.reference || 'viajeros'}.json`, JSON.stringify(data, null, 2), 'application/json');
-        }
-
-        function exportCSV() {
-            const data = collectAllData();
-            const headers = ['Alojamiento', 'Codigo_SES', 'Entrada', 'Salida', 'Referencia', 'Nombre', 'Apellido1', 'Apellido2', 'TipoDoc', 'NumDoc', 'Soporte', 'Expedicion', 'Nacimiento', 'Nacionalidad', 'Sexo', 'Telefono', 'Email'];
-            const rows = data.guests.map(g => [
-                data.property.name, data.property.code, data.reservation.checkIn, data.reservation.checkOut, data.reservation.reference,
-                g.firstName, g.lastName1, g.lastName2, g.docType, g.docNumber, g.supportNumber, g.docIssueDate, g.birthDate, g.nationality, g.sex, g.phone, g.email
-            ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
-            downloadFile(`parte_${data.reservation.reference || 'viajeros'}.csv`, [headers.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
+            const g0 = data.guests[0] || {};
+            const base = `parte_${g0.lastName1 || 'viajero'}_${data.reservation.reference || 'galicia8'}`.toLowerCase().replace(/[^a-z0-9_-]/g, '_');
+            downloadFile(`${base}.json`, JSON.stringify(data, null, 2), 'application/json');
         }
 
         function exportXML() {
             const data = collectAllData();
             const esc = (s) => String(s || '').replace(/[<>&'"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
-            const personasXml = data.guests.map(g => `
-        <persona>
-            <rol>VI</rol>
-            <nombre>${esc(g.firstName)}</nombre>
-            <apellido1>${esc(g.lastName1)}</apellido1>
-            <apellido2>${esc(g.lastName2)}</apellido2>
-            <tipoDocumento>${esc(g.docType)}</tipoDocumento>
-            <numeroDocumento>${esc(g.docNumber)}</numeroDocumento>
-            <soporteDocumento>${esc(g.supportNumber)}</soporteDocumento>
-            <fechaNacimiento>${esc(g.birthDate)}</fechaNacimiento>
-            <nacionalidad>${esc(g.countryIso3 || 'ESP')}</nacionalidad>
-            <sexo>${esc(g.sex)}</sexo>
-            <telefono>${esc(g.phone)}</telefono>
-            <correo>${esc(g.email)}</correo>
-        </persona>`).join('');
-
-            const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<comunicacion>
-    <establecimiento>
-        <codigoEstablecimiento>${esc(data.property.code)}</codigoEstablecimiento>
-        <nombre>${esc(data.property.name)}</nombre>
-        <direccion>${esc(data.property.address)}</direccion>
-        <localidad>${esc(data.property.city)}</localidad>
-        <codigoPostal>${esc(data.property.cp)}</codigoPostal>
-    </establecimiento>
-    <contrato>
-        <referencia>${esc(data.reservation.reference)}</referencia>
-        <fechaEntrada>${esc(data.reservation.checkIn)}</fechaEntrada>
-        <fechaSalida>${esc(data.reservation.checkOut)}</fechaSalida>
-        <numPersonas>${data.guests.length}</numPersonas>
-    </contrato>
-    <personas>${personasXml}
-    </personas>
-</comunicacion>`;
-            downloadFile(`ses_${data.reservation.reference || 'hospedajes'}.xml`, xml, 'application/xml');
+            const personas = data.guests.map(g => `<persona><rol>VI</rol><nombre>${esc(g.firstName)}</nombre><apellido1>${esc(g.lastName1)}</apellido1><apellido2>${esc(g.lastName2)}</apellido2><tipoDocumento>${esc(g.docType)}</tipoDocumento><numeroDocumento>${esc(g.docNumber)}</numeroDocumento><soporteDocumento>${esc(g.supportNumber)}</soporteDocumento><fechaNacimiento>${esc(g.birthDate)}</fechaNacimiento><nacionalidad>${esc(g.countryIso3 || 'ESP')}</nacionalidad><sexo>${esc(g.sex)}</sexo><telefono>${esc(g.phone)}</telefono><correo>${esc(g.email)}</correo></persona>`).join('');
+            downloadFile(`ses_${data.reservation.reference || 'galicia8'}.xml`, `<?xml version="1.0" encoding="UTF-8"?><comunicacion><establecimiento><codigoEstablecimiento>${esc(data.property.code)}</codigoEstablecimiento><nombre>${esc(data.property.name)}</nombre></establecimiento><contrato><referencia>${esc(data.reservation.reference)}</referencia><fechaEntrada>${esc(data.reservation.checkIn)}</fechaEntrada><fechaSalida>${esc(data.reservation.checkOut)}</fechaSalida><numPersonas>${data.guests.length}</numPersonas></contrato><personas>${personas}</personas></comunicacion>`, 'application/xml');
         }
 
         function loadDemoData() {
             document.getElementById('res-ref').value = 'HM9X82K1';
             document.getElementById('guests-container').innerHTML = '';
             guestCounter = 0;
-            addGuest({
-                firstName: 'Laura',
-                lastName1: 'Martínez',
-                lastName2: 'Gómez',
-                docType: 'DNI',
-                docNumber: '12345678Z',
-                supportNumber: 'EAA123456',
-                docIssueDate: '2021-01-10',
-                birthDate: '1990-05-14',
-                sex: 'F',
-                nationality: 'España',
-                countryIso3: 'ESP',
-                phone: '+34 611 222 333',
-                email: 'laura@ejemplo.com',
-                municipalityCode: '41091',
-                residence: 'Calle Mayor 10, Sevilla',
-                postalCode: '41001'
-            });
+            addGuest({ firstName: 'Laura', lastName1: 'Martínez', lastName2: 'Gómez', docType: 'DNI', docNumber: '12345678Z', supportNumber: 'EAA123456', docIssueDate: '2021-01-10', birthDate: '1990-05-14', sex: 'F', nationality: 'España', countryIso3: 'ESP', phone: '+34 611 222 333', email: 'laura@ejemplo.com', municipalityCode: '41091', residence: 'Calle Mayor 10, Sevilla', postalCode: '41001' });
             showToast('Datos de ejemplo cargados.', 'info');
         }
     </script>
