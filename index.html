@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- BUILD: 2026-12-23-v20 -->
+<!-- BUILD: 2026-12-23-v21 -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="x-build-version" content="2026-12-23-v20">
+    <meta name="x-build-version" content="2026-12-23-v21">
     <title>Parte de Viajeros - Registro de Huéspedes</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -89,7 +89,7 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
     <div class="w-full max-w-4xl mx-auto px-4 py-6 sm:py-10 flex-grow">
-        <div class="text-right font-mono text-[11px] text-slate-500 mb-2">BUILD: 2026-12-23-v20</div>
+        <div class="text-right font-mono text-[11px] text-slate-500 mb-2">BUILD: 2026-12-23-v21</div>
 
         <header class="px-2 py-4 sm:py-6 mb-6">
             <div class="flex flex-col items-center text-center">
@@ -231,7 +231,7 @@
                         <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_nat">País de nacionalidad (4) *</label>
                         <div class="relative mt-auto">
                             <i class="fa-solid fa-passport text-sky-900/70 absolute left-3.5 top-3 text-sm"></i>
-                            <input type="text" id="Nacionalidad" value="ESPAÑA" placeholder=" " required class="sky-field is-filled w-full pl-10 pr-3.5 py-2.5 rounded-xl text-sm uppercase">
+                            <input type="text" id="Nacionalidad" value="ESPAÑA" placeholder=" " required oninput="onNationalityInput()" class="sky-field is-filled w-full pl-10 pr-3.5 py-2.5 rounded-xl text-sm uppercase">
                         </div>
                         <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
@@ -239,31 +239,31 @@
                     <div class="sm:col-span-2 flex flex-col h-full">
                         <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_street">Calle y número *</label>
                         <input type="text" id="Direccion_Calle" placeholder="C/ EJEMPLO, 12, 3ºB" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase mt-auto">
-                        <p class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_street">Vía, número, portal o piso</p>
+                        <p id="hint-street" class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_street">Vía, número, portal o piso</p>
                     </div>
 
                     <div class="flex flex-col h-full">
                         <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_cp">Código postal *</label>
                         <input type="text" id="Direccion_CP" placeholder="41001" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase mt-auto">
-                        <p class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_cp">Postal code (ej. 41001)</p>
+                        <p id="hint-cp" class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_cp">Ej. 41001</p>
                     </div>
 
                     <div class="flex flex-col h-full">
                         <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_city">Ciudad / Municipio *</label>
                         <input type="text" id="Direccion_Ciudad" placeholder="SEVILLA" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase mt-auto">
-                        <p class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_city">Localidad del domicilio</p>
+                        <p id="hint-city" class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_city">Localidad del domicilio</p>
                     </div>
 
                     <div class="flex flex-col h-full">
                         <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_region">Provincia / País *</label>
                         <input type="text" id="Direccion_Provincia" placeholder="SEVILLA, ESPAÑA" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase mt-auto">
-                        <p class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_region">Provincia y país si es extranjero</p>
+                        <p id="hint-region" class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_region">Provincia y país si es extranjero</p>
                     </div>
 
                     <div class="flex flex-col h-full">
                         <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_phone">Teléfono de contacto *</label>
                         <input type="tel" id="Telefono" placeholder="+34 600123456" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm mt-auto">
-                        <p class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_phone">Con prefijo internacional (ej. +34...)</p>
+                        <p id="hint-phone" class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_phone">Con prefijo internacional (ej. +34...)</p>
                     </div>
 
                     <div class="flex flex-col h-full">
@@ -355,6 +355,48 @@
             provincia: "SEVILLA"
         };
 
+        const REGION_PRESETS = {
+            es: {
+                nationality: "ESPAÑA",
+                streetPh: "C/ EJEMPLO, 12, 3ºB",
+                streetHint: "Vía, número, portal o piso",
+                cpPh: "41001",
+                cpHint: "Ej. 41001",
+                cityPh: "SEVILLA",
+                cityHint: "Localidad del domicilio",
+                regionPh: "SEVILLA, ESPAÑA",
+                regionHint: "Provincia y país si es extranjero",
+                phonePh: "+34 600123456",
+                phoneHint: "Con prefijo internacional (ej. +34...)"
+            },
+            en: {
+                nationality: "UNITED KINGDOM",
+                streetPh: "221B BAKER STREET",
+                streetHint: "House/flat number and street",
+                cpPh: "NW1 6XE",
+                cpHint: "Postcode (e.g. NW1 6XE)",
+                cityPh: "LONDON",
+                cityHint: "City or town",
+                regionPh: "GREATER LONDON, UK",
+                regionHint: "County/state and country",
+                phonePh: "+44 7700 900077",
+                phoneHint: "Include country code (e.g. +44...)"
+            },
+            fr: {
+                nationality: "FRANCE",
+                streetPh: "15 RUE DE RIVOLI",
+                streetHint: "Numéro, voie, bâtiment ou étage",
+                cpPh: "75001",
+                cpHint: "Code postal (ex. 75001)",
+                cityPh: "PARIS",
+                cityHint: "Commune de résidence",
+                regionPh: "ÎLE-DE-FRANCE, FRANCE",
+                regionHint: "Département/région et pays",
+                phonePh: "+33 6 12 34 56 78",
+                phoneHint: "Avec indicatif pays (ex. +33...)"
+            }
+        };
+
         const i18n = {
             es: {
                 badge: "RD 933/2021 · Anexo Hoja-Registro",
@@ -371,7 +413,6 @@
                 hint_doc_dni: "8 números y 1 letra (ej. 12345678A)",
                 hint_doc_nie: "X/Y/Z + 7 números + letra (ej. X1234567L)",
                 hint_doc_pas: "6 a 15 caracteres alfanuméricos",
-                hint_phone: "Con prefijo internacional (ej. +34...)",
                 lbl_surname1: "Primer apellido *",
                 lbl_surname2: "Segundo apellido",
                 lbl_name: "Nombre *",
@@ -381,13 +422,9 @@
                 lbl_dob: "Fecha de nacimiento (3) *",
                 lbl_nat: "País de nacionalidad (4) *",
                 lbl_street: "Calle y número *",
-                hint_street: "Vía, número, portal o piso",
                 lbl_cp: "Código postal *",
-                hint_cp: "Postal code (ej. 41001)",
                 lbl_city: "Ciudad / Municipio *",
-                hint_city: "Localidad del domicilio",
                 lbl_region: "Provincia / País *",
-                hint_region: "Provincia y país si es extranjero",
                 lbl_phone: "Teléfono de contacto *",
                 lbl_checkin: "Fecha de entrada (5) *",
                 sec_docs: "Documentos de identificación",
@@ -417,7 +454,6 @@
                 hint_doc_dni: "8 digits + 1 letter (e.g. 12345678A)",
                 hint_doc_nie: "X/Y/Z + 7 digits + letter (e.g. X1234567L)",
                 hint_doc_pas: "6 to 15 alphanumeric characters",
-                hint_phone: "Include country code (e.g. +34...)",
                 lbl_surname1: "First surname *",
                 lbl_surname2: "Second surname",
                 lbl_name: "First name *",
@@ -427,13 +463,9 @@
                 lbl_dob: "Date of birth (3) *",
                 lbl_nat: "Nationality country (4) *",
                 lbl_street: "Street and number *",
-                hint_street: "Street, number, building or flat",
                 lbl_cp: "Postal code *",
-                hint_cp: "ZIP / Postal code",
                 lbl_city: "City / Municipality *",
-                hint_city: "Town or city",
                 lbl_region: "Province / Country *",
-                hint_region: "State/province and country",
                 lbl_phone: "Contact phone *",
                 lbl_checkin: "Check-in date (5) *",
                 sec_docs: "ID attachments",
@@ -463,7 +495,6 @@
                 hint_doc_dni: "8 chiffres + 1 lettre (ex. 12345678A)",
                 hint_doc_nie: "X/Y/Z + 7 chiffres + lettre (ex. X1234567L)",
                 hint_doc_pas: "6 à 15 caractères alphanumériques",
-                hint_phone: "Avec indicatif pays (ex. +34...)",
                 lbl_surname1: "Premier nom *",
                 lbl_surname2: "Deuxième nom",
                 lbl_name: "Prénom *",
@@ -473,13 +504,9 @@
                 lbl_dob: "Date de naissance (3) *",
                 lbl_nat: "Nationalité (4) *",
                 lbl_street: "Rue et numéro *",
-                hint_street: "Voie, numéro, bâtiment ou étage",
                 lbl_cp: "Code postal *",
-                hint_cp: "Code postal",
                 lbl_city: "Ville / Commune *",
-                hint_city: "Commune de résidence",
                 lbl_region: "Province / Pays *",
-                hint_region: "Département/province et pays",
                 lbl_phone: "Téléphone *",
                 lbl_checkin: "Date d'arrivée (5) *",
                 sec_docs: "Pièces d'identité",
@@ -497,17 +524,51 @@
         };
 
         let currentLang = "es";
+        let nationalityTouched = false;
         let uploadedFiles = { front: null, back: null };
         let hasSignature = false, isDrawing = false, canvas, ctx;
 
         window.addEventListener("DOMContentLoaded", () => {
             document.getElementById("Fecha_Entrada").value = new Date().toISOString().slice(0, 10);
+            applyRegionExamples("es");
             initFilledStates();
             onDocTypeChange();
             initSignaturePad();
             setupDropzone("front");
             setupDropzone("back");
         });
+
+        function detectPresetFromNationality(raw) {
+            const v = String(raw || "").trim().toUpperCase();
+            if (!v) return null;
+            if (["ESPAÑA", "ESPANA", "SPAIN", "ESPAGNE"].some(k => v.includes(k))) return "es";
+            if (["FRANCE", "FRANCIA", "FRENCH"].some(k => v.includes(k))) return "fr";
+            if (["UK", "UNITED KINGDOM", "REINO UNIDO", "BRITAIN", "ENGLAND", "ROYAUME-UNI", "ROYAUME UNI"].some(k => v.includes(k))) return "en";
+            return null;
+        }
+
+        function applyRegionExamples(regionKey) {
+            const preset = REGION_PRESETS[regionKey] || REGION_PRESETS[currentLang] || REGION_PRESETS.es;
+            document.getElementById("Direccion_Calle").placeholder = preset.streetPh;
+            document.getElementById("hint-street").textContent = preset.streetHint;
+            document.getElementById("Direccion_CP").placeholder = preset.cpPh;
+            document.getElementById("hint-cp").textContent = preset.cpHint;
+            document.getElementById("Direccion_Ciudad").placeholder = preset.cityPh;
+            document.getElementById("hint-city").textContent = preset.cityHint;
+            document.getElementById("Direccion_Provincia").placeholder = preset.regionPh;
+            document.getElementById("hint-region").textContent = preset.regionHint;
+            document.getElementById("Telefono").placeholder = preset.phonePh;
+            document.getElementById("hint-phone").textContent = preset.phoneHint;
+        }
+
+        function onNationalityInput() {
+            nationalityTouched = true;
+            const natEl = document.getElementById("Nacionalidad");
+            const detected = detectPresetFromNationality(natEl.value);
+            if (detected) {
+                applyRegionExamples(detected);
+            }
+        }
 
         function onDocTypeChange() {
             const tipo = document.getElementById("Tipo_Documento").value;
@@ -582,6 +643,15 @@
                 const k = el.getAttribute("data-i18n");
                 if (i18n[lang][k]) el.textContent = i18n[lang][k];
             });
+
+            const natEl = document.getElementById("Nacionalidad");
+            if (!nationalityTouched) {
+                natEl.value = REGION_PRESETS[lang].nationality;
+                natEl.classList.toggle("is-filled", true);
+            }
+
+            const detected = detectPresetFromNationality(natEl.value);
+            applyRegionExamples(detected || lang);
             onDocTypeChange();
         }
 
