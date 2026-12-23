@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- BUILD: 2026-12-23-v22 -->
+<!-- BUILD: 2026-12-23-v23 -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="x-build-version" content="2026-12-23-v22">
+    <meta name="x-build-version" content="2026-12-23-v23">
     <title>Parte de entrada de viajeros - Registro de Huéspedes</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -89,7 +89,7 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
     <div class="w-full max-w-4xl mx-auto px-4 py-6 sm:py-10 flex-grow">
-        <div class="text-right font-mono text-[11px] text-slate-500 mb-2">BUILD: 2026-12-23-v22</div>
+        <div class="text-right font-mono text-[11px] text-slate-500 mb-2">BUILD: 2026-12-23-v23</div>
 
         <header class="px-2 py-4 sm:py-6 mb-6">
             <div class="flex flex-col items-center text-center">
@@ -155,11 +155,25 @@
                 <h2 class="text-xl font-bold text-slate-900" data-i18n="sec_property">Datos de la Propiedad</h2>
             </div>
 
-            <div class="property-box rounded-xl p-5 text-sm sm:text-base text-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div><strong class="text-slate-900">NIF:</strong> 28906787L</div>
-                <div><strong class="text-slate-900" data-i18n="lbl_muni_prov">Municipio / Provincia:</strong> SEVILLA / SEVILLA</div>
-                <div><strong class="text-slate-900" data-i18n="lbl_est">Establecimiento:</strong> CALLE GALICIA, 8</div>
-                <div class="break-all"><strong class="text-slate-900">NRA:</strong> ESFCTU0000410320000049830000000000000000VFT/SE/000880</div>
+            <div class="property-box rounded-xl grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 items-center">
+                <div class="md:col-span-5">
+                    <div class="w-full h-48 sm:h-52 rounded-xl overflow-hidden bg-sky-50">
+                        <img
+                            src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6Mjg4OTAw/original/30a107a9-df11-4000-b9f4-2f98107cb7aa.png?im_w=960"
+                            alt="CALLE GALICIA, 8"
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                            onerror="this.closest('div').innerHTML='<div class=\'w-full h-full flex items-center justify-center text-sky-800/60 text-xs\'>Imagen no disponible</div>'"
+                        >
+                    </div>
+                </div>
+
+                <div class="md:col-span-7 text-sm sm:text-base text-slate-700 space-y-3">
+                    <div><strong class="text-slate-900">NIF:</strong> 28906787L</div>
+                    <div><strong class="text-slate-900" data-i18n="lbl_muni_prov">Municipio / Provincia:</strong> SEVILLA / SEVILLA</div>
+                    <div><strong class="text-slate-900" data-i18n="lbl_est">Establecimiento:</strong> CALLE GALICIA, 8</div>
+                    <div class="break-all"><strong class="text-slate-900">NRA:</strong> ESFCTU0000410320000049830000000000000000VFT/SE/000880</div>
+                </div>
             </div>
         </section>
 
