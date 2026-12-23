@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- BUILD: 2026-12-23-v12 -->
+<!-- BUILD: 2026-12-23-v13 -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="x-build-version" content="2026-12-23-v12">
+    <meta name="x-build-version" content="2026-12-23-v13">
     <title>Parte de Viajeros - Registro de Huéspedes</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -32,7 +32,7 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
     <div class="w-full max-w-4xl mx-auto px-4 py-6 sm:py-10 flex-grow">
-        <div class="text-right font-mono text-[11px] text-slate-500 mb-2">BUILD: 2026-12-23-v12</div>
+        <div class="text-right font-mono text-[11px] text-slate-500 mb-2">BUILD: 2026-12-23-v13</div>
 
         <header class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-6 relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-500 to-indigo-600"></div>
@@ -60,10 +60,7 @@
                 <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
                     <i class="fa-solid fa-building"></i>
                 </div>
-                <div>
-                    <h2 class="text-lg font-bold text-slate-900" data-i18n="sec_property">Datos de la Propiedad</h2>
-                    <p class="text-xs text-slate-500" data-i18n="sec_property_sub">Información permanente del alojamiento</p>
-                </div>
+                <h2 class="text-lg font-bold text-slate-900" data-i18n="sec_property">Datos de la Propiedad</h2>
             </div>
 
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 text-sm sm:text-base text-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -80,10 +77,7 @@
                     <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
                         <i class="fa-solid fa-passport"></i>
                     </div>
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900" data-i18n="sec_traveler">Datos del viajero</h2>
-                        <p class="text-xs text-slate-500" data-i18n="sec_traveler_sub">Campos del modelo oficial de parte de entrada</p>
-                    </div>
+                    <h2 class="text-lg font-bold text-slate-900" data-i18n="sec_traveler">Datos del viajero</h2>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
@@ -106,7 +100,7 @@
                         </div>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_issue_date">Fecha expedición del documento (5) *</label>
+                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_issue_date">Fecha expedición *</label>
                         <input type="date" id="Fecha_Expedicion_Documento" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 outline-none transition text-sm">
                     </div>
 
@@ -170,10 +164,7 @@
                     <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
                         <i class="fa-solid fa-passport"></i>
                     </div>
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900" data-i18n="sec_docs">Documentos de identificación (opcionales)</h2>
-                        <p class="text-xs text-slate-500" data-i18n="sec_docs_sub">Se adjuntarán al correo enviado a info@algarcia.es</p>
-                    </div>
+                    <h2 class="text-lg font-bold text-slate-900" data-i18n="sec_docs">Documentos de identificación</h2>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
@@ -199,10 +190,7 @@
                         <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                             <i class="fa-solid fa-signature"></i>
                         </div>
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-900" data-i18n="sec_sig">Firma del viajero</h2>
-                            <p class="text-xs text-slate-500" data-i18n="sec_sig_sub">Sin recuadro en el PDF final</p>
-                        </div>
+                        <h2 class="text-lg font-bold text-slate-900" data-i18n="sec_sig">Firma del viajero</h2>
                     </div>
                     <button type="button" onclick="clearSignature()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition" data-i18n="btn_clear">Borrar firma</button>
                 </div>
@@ -222,13 +210,19 @@
             </section>
 
             <div class="flex flex-col sm:flex-row gap-4">
-                <button type="button" id="btn-pdf-only" onclick="downloadPDFOnly()" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-slate-900 text-white font-semibold text-sm sm:text-base hover:bg-slate-800 transition">
-                    <i class="fa-solid fa-file-arrow-down"></i>
-                    <span data-i18n="btn_pdf">Descargar PDF</span>
+                <button type="button" id="btn-pdf-only" onclick="downloadPDFOnly()" class="flex-1 flex flex-col items-center justify-center gap-0.5 px-6 py-3.5 rounded-2xl bg-slate-900 text-white hover:bg-slate-800 transition">
+                    <span class="inline-flex items-center gap-2 font-semibold text-sm sm:text-base">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                        <span data-i18n="btn_pdf">Descargar PDF</span>
+                    </span>
+                    <span class="text-[11px] font-normal text-slate-300" data-i18n="btn_pdf_sub">copia para el huésped</span>
                 </button>
-                <button type="button" id="btn-send" onclick="submitReport()" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-brand-600 text-white font-semibold text-sm sm:text-base shadow-md shadow-brand-500/20 hover:bg-brand-700 transition">
-                    <i class="fa-solid fa-paper-plane"></i>
-                    <span data-i18n="btn_send">Enviar parte</span>
+                <button type="button" id="btn-send" onclick="submitReport()" class="flex-1 flex flex-col items-center justify-center gap-0.5 px-6 py-3.5 rounded-2xl bg-brand-600 text-white shadow-md shadow-brand-500/20 hover:bg-brand-700 transition">
+                    <span class="inline-flex items-center gap-2 font-semibold text-sm sm:text-base">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span data-i18n="btn_send">Enviar parte</span>
+                    </span>
+                    <span class="text-[11px] font-normal text-rose-100" data-i18n="btn_send_sub">copia al propietario</span>
                 </button>
             </div>
         </form>
@@ -251,14 +245,12 @@
                 badge: "RD 933/2021 · Anexo Hoja-Registro",
                 title: "Parte de entrada de viajeros",
                 sec_property: "Datos de la Propiedad",
-                sec_property_sub: "Información permanente del alojamiento",
                 lbl_muni_prov: "Municipio / Provincia:",
                 lbl_est: "Establecimiento:",
                 sec_traveler: "Datos del viajero",
-                sec_traveler_sub: "Campos del modelo oficial de parte de entrada",
                 lbl_doc_num: "Núm de documento de identidad *",
                 lbl_doc_type: "Tipo de documento (1) *",
-                lbl_issue_date: "Fecha expedición del documento (5) *",
+                lbl_issue_date: "Fecha expedición *",
                 lbl_support: "Nº soporte (DNI)",
                 lbl_surname1: "Primer apellido *",
                 lbl_surname2: "Segundo apellido",
@@ -269,30 +261,28 @@
                 lbl_address: "Dirección habitual *",
                 lbl_phone: "Teléfono de contacto *",
                 lbl_checkin: "Fecha de entrada (5) *",
-                sec_docs: "Documentos de identificación (opcionales)",
-                sec_docs_sub: "Se adjuntarán al correo enviado a info@algarcia.es",
+                sec_docs: "Documentos de identificación",
                 doc_front: "Anverso / Página de pasaporte",
                 doc_back: "Reverso del documento",
                 sec_sig: "Firma del viajero",
-                sec_sig_sub: "Sin recuadro en el PDF final",
                 btn_clear: "Borrar firma",
                 sig_placeholder: "Firme aquí...",
                 privacy: "La recogida y tratamiento de datos se realizará de acuerdo con el Reglamento (UE) 2016/679 (RGPD), la Ley Orgánica 3/2018 (LOPDGDD), el Real Decreto 933/2021 y al amparo de lo dispuesto en la Ley Orgánica 4/2015 de Protección de la Seguridad Ciudadana.",
                 btn_pdf: "Descargar PDF",
-                btn_send: "Enviar parte"
+                btn_pdf_sub: "copia para el huésped",
+                btn_send: "Enviar parte",
+                btn_send_sub: "copia al propietario"
             },
             en: {
                 badge: "RD 933/2021 · Guest Registration",
                 title: "Parte de entrada de viajeros",
                 sec_property: "Property Details",
-                sec_property_sub: "Permanent accommodation details",
                 lbl_muni_prov: "Municipality / Province:",
                 lbl_est: "Establishment:",
                 sec_traveler: "Traveler details",
-                sec_traveler_sub: "Official check-in form fields",
                 lbl_doc_num: "ID / Passport number *",
                 lbl_doc_type: "Document type (1) *",
-                lbl_issue_date: "Document issue date (5) *",
+                lbl_issue_date: "Issue date *",
                 lbl_support: "Support number (DNI)",
                 lbl_surname1: "First surname *",
                 lbl_surname2: "Second surname",
@@ -303,30 +293,28 @@
                 lbl_address: "Home address *",
                 lbl_phone: "Contact phone *",
                 lbl_checkin: "Check-in date (5) *",
-                sec_docs: "ID attachments (optional)",
-                sec_docs_sub: "Attached to the email sent to info@algarcia.es",
+                sec_docs: "ID attachments",
                 doc_front: "Front / Passport page",
                 doc_back: "Back of document",
                 sec_sig: "Traveler signature",
-                sec_sig_sub: "No border in final PDF",
                 btn_clear: "Clear signature",
                 sig_placeholder: "Sign here...",
                 privacy: "Data collection and processing comply with GDPR (EU) 2016/679, LOPDGDD 3/2018, Royal Decree 933/2021 and Organic Law 4/2015.",
                 btn_pdf: "Download PDF",
-                btn_send: "Send report"
+                btn_pdf_sub: "copy for guest",
+                btn_send: "Send report",
+                btn_send_sub: "copy to owner"
             },
             fr: {
                 badge: "RD 933/2021 · Fiche d'entrée",
                 title: "Parte de entrada de viajeros",
                 sec_property: "Données de la Propriété",
-                sec_property_sub: "Informations permanentes de l'hébergement",
                 lbl_muni_prov: "Commune / Province :",
                 lbl_est: "Établissement :",
                 sec_traveler: "Données du voyageur",
-                sec_traveler_sub: "Champs du formulaire officiel",
                 lbl_doc_num: "Numéro de document *",
                 lbl_doc_type: "Type de document (1) *",
-                lbl_issue_date: "Date de délivrance (5) *",
+                lbl_issue_date: "Date délivrance *",
                 lbl_support: "N° support (DNI)",
                 lbl_surname1: "Premier nom *",
                 lbl_surname2: "Deuxième nom",
@@ -337,17 +325,17 @@
                 lbl_address: "Adresse habituelle *",
                 lbl_phone: "Téléphone *",
                 lbl_checkin: "Date d'arrivée (5) *",
-                sec_docs: "Pièces d'identité (optionnel)",
-                sec_docs_sub: "Jointes à l'e-mail envoyé à info@algarcia.es",
+                sec_docs: "Pièces d'identité",
                 doc_front: "Recto / Page passeport",
                 doc_back: "Verso du document",
                 sec_sig: "Signature du voyageur",
-                sec_sig_sub: "Sans cadre sur le PDF final",
                 btn_clear: "Effacer",
                 sig_placeholder: "Signez ici...",
                 privacy: "Le traitement des données respecte le RGPD (UE) 2016/679, la LOPDGDD 3/2018, le décret royal 933/2021 et la loi organique 4/2015.",
                 btn_pdf: "Télécharger PDF",
-                btn_send: "Envoyer"
+                btn_pdf_sub: "copie pour l'hôte",
+                btn_send: "Envoyer",
+                btn_send_sub: "copie au propriétaire"
             }
         };
 
