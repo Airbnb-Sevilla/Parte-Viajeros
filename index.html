@@ -1,269 +1,528 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Registro de Viajeros / Guest Registration</title>
-<style>
-body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;background:#fff;color:#000;line-height:1.3;padding:20px;margin:0}
-.container{max-width:600px;background:#fff;margin:20px auto;padding:20px}
-.version-mark{max-width:600px;margin:0 auto 12px;padding:8px;text-align:center;background:#e8f5e9;color:#1b5e20;border:1px solid #a5d6a7;border-radius:4px;font-size:12px;font-weight:bold;letter-spacing:.3px}
-h2{font-weight:700;text-align:center;color:#000;margin-bottom:5px;font-size:26px;text-transform:uppercase;letter-spacing:.6px}
-.subtitle{text-align:center;color:#000;font-size:18px;margin-bottom:30px;border-bottom:1px solid #000;padding-bottom:15px}
-.en{font-style:italic;font-weight:300;opacity:.9;color:#333;margin-left:4px}
-.privacy-en{font-style:normal;font-weight:normal;opacity:1;color:#000}
-.privacy-accordion{border:1px solid #000;margin-bottom:25px}
-.accordion-header{padding:10px 15px;font-size:13px;font-weight:bold;color:#000;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none}
-.accordion-header::after{content:'▼';font-size:10px}
-.accordion-header.active::after{content:'▲'}
-.accordion-content{padding:15px;display:none;font-size:12px;color:#000;border-top:1px solid #000;background:#fff}
-.lang-section{padding:10px 0}
-.lang-section:first-child{border-bottom:1px dashed #000}
-.form-group{margin-bottom:20px}
-label{display:block;margin-bottom:8px;font-weight:bold;color:#000;font-size:15px}
-input,select{width:100%;padding:11px;border:none;box-sizing:border-box;font-size:18px;background:#e8f4fd;color:#000;border-radius:4px;font-family:inherit}
-input:focus,select:focus{outline:1px solid #000;background:#d4eafd}
-.file-uploader-container{display:flex;flex-direction:column;align-items:center;width:100%}
-.custom-file-box{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#e8f4fd;border:none;color:#000;padding:40px 15px;border-radius:12px;cursor:pointer;width:100%;box-sizing:border-box;text-align:center;transition:background-color .2s}
-.custom-file-box:hover{background:#d4eafd}
-.custom-file-box .box-icon{font-size:54px;margin-bottom:12px;line-height:1;pointer-events:none}
-.custom-file-box .box-text{font-size:14px;font-weight:bold;pointer-events:none}
-.custom-file-box .en-btn{font-style:italic;font-weight:300;opacity:.85;color:#333;margin-left:4px}
-.file-status-text{font-size:12px;color:#666;margin-top:8px;padding:0 4px;word-break:break-all;text-align:center}
-.signature-box{background:#e8f4fd;border-radius:8px;padding:12px}
-#firma-canvas{display:block;width:100%;height:170px;background:#fff;border:1px solid #000;border-radius:4px;touch-action:none;cursor:crosshair}
-.signature-actions{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px;flex-wrap:wrap}
-.btn-secundario{padding:7px 14px;background:#fff;border:1px solid #000;color:#000;font-size:12px;font-weight:bold;border-radius:4px;cursor:pointer}
-.btn-secundario:hover{background:#222;color:#fff}
-input::placeholder{color:#8fa0ae;opacity:1;font-weight:300}
-select:invalid,select option[value=""]{color:#8fa0ae}
-select option{color:#000;background:#fff}
-.row{display:flex;gap:15px}
-.row .form-group{flex:1}
-.btn-container{text-align:center;margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-#btn-revisar{width:auto;min-width:200px;padding:12px 30px;background:#fff;border:1px solid #000;color:#000;font-size:14px;font-weight:bold;cursor:pointer;border-radius:4px;text-transform:uppercase;font-family:inherit}
-#btn-revisar:hover{background:#222;color:#fff;border-color:#222}
-.legal-container{border-top:1px solid #000;padding-top:25px;margin-top:45px;font-size:11px;color:#000;text-align:justify}
-.legal-block-es{margin-bottom:20px}
-.legal-block-en{font-style:normal;font-weight:normal;opacity:.85}
-.legal-title{font-weight:bold;text-transform:uppercase;margin-bottom:6px;font-size:11.5px}
-#mensaje-exito{display:none;border:2px solid #279FF5;background:#fff;color:#000;padding:25px;border-radius:4px;text-align:center;font-weight:bold;margin-bottom:25px;font-size:19px;line-height:1.6}
-.modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.5);overflow-y:auto;padding:10px;box-sizing:border-box}
-.modal-content{background:#fff;margin:30px auto;padding:25px;border:1px solid #000;max-width:520px;border-radius:4px}
-.modal h3{margin-top:0;color:#000;border-bottom:1px solid #000;padding-bottom:10px;font-size:18px;text-transform:uppercase}
-.review-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:13px}
-.review-table td{padding:8px;border-bottom:1px solid #000;vertical-align:top;color:#000}
-.review-table td:first-child{font-weight:bold;width:45%}
-.modal-buttons{display:flex;gap:10px;margin-top:20px}
-.modal-buttons button{width:100%;padding:12px;font-size:14px;font-weight:bold;cursor:pointer;text-transform:uppercase;font-family:inherit}
-.btn-confirmar{background:#222;border:1px solid #222;color:#fff;flex:2;border-radius:4px}
-.btn-editar{background:#fff;color:#000;border:1px solid #000;flex:1;border-radius:4px}
-button:disabled{opacity:.6;cursor:wait}
-@media screen and (max-width:500px){
- body{padding:16px}.container{padding:18px;margin:10px auto}
- label{font-size:16px;margin-bottom:6px}
- label .en,.subtitle .en,#btn-revisar .en{display:block;margin-left:0;margin-top:3px;font-size:13.5px}
- .row{flex-direction:column;gap:0}.custom-file-box{padding:30px 10px}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Viajeros / Guest Registration</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.3;
+            padding: 20px;
+            margin: 0;
+        }
+        .container { max-width: 600px; background: #ffffff; margin: 20px auto; padding: 20px; }
+        h2 { font-weight: 700; text-align: center; color: #000000; margin-bottom: 5px; font-size: 26px; text-transform: uppercase; letter-spacing: 0.6px; }
+        .subtitle { text-align: center; color: #000000; font-size: 18px; margin-bottom: 30px; border-bottom: 1px solid #000000; padding-bottom: 15px; }
+
+        .en { font-style: italic; font-weight: 300; opacity: 0.9; color: #333333; margin-left: 4px; }
+        .privacy-en { font-style: normal; font-weight: normal; opacity: 1; color: #000000; }
+
+        .privacy-accordion { border: 1px solid #000000; margin-bottom: 25px; }
+        .accordion-header { padding: 10px 15px; font-size: 13px; font-weight: bold; color: #000000; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+        .accordion-header::after { content: '▼'; font-size: 10px; color: #000000; }
+        .accordion-header.active::after { content: '▲'; }
+        .accordion-content { padding: 15px; display: none; font-size: 12px; color: #000000; border-top: 1px solid #000000; background-color: #ffffff; }
+        .lang-section { padding: 10px 0; }
+        .lang-section:first-child { border-bottom: 1px dashed #000000; }
+
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #000000; font-size: 15px; }
+        input, select { width: 100%; padding: 11px; border: none; box-sizing: border-box; font-size: 18px; background-color: #e8f4fd; color: #000000; border-radius: 4px; font-family: inherit; }
+        input:focus, select:focus { outline: 1px solid #000000; background-color: #d4eafd; }
+
+        .file-uploader-container { display: flex; flex-direction: column; align-items: center; width: 100%; }
+        .custom-file-box {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background-color: #e8f4fd; border: none; color: #000000; padding: 40px 15px;
+            border-radius: 12px; cursor: pointer; width: 100%; box-sizing: border-box; text-align: center;
+            transition: background-color 0.2s;
+        }
+        .custom-file-box:hover { background-color: #d4eafd; }
+        .custom-file-box .box-icon { font-size: 54px; margin-bottom: 12px; line-height: 1; pointer-events: none; }
+        .custom-file-box .box-text { font-size: 14px; font-weight: bold; pointer-events: none; }
+        .custom-file-box .en-btn { font-style: italic; font-weight: 300; opacity: 0.85; color: #333333; margin-left: 4px; }
+        .file-status-text { font-size: 12px; color: #666666; margin-top: 8px; padding: 0 4px; word-break: break-all; text-align: center; }
+
+        .signature-box { background-color: #e8f4fd; border-radius: 8px; padding: 12px; }
+        #firma-canvas {
+            display: block; width: 100%; height: 170px; background-color: #ffffff;
+            border: 1px solid #000000; border-radius: 4px; touch-action: none; cursor: crosshair;
+        }
+        .signature-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 10px; flex-wrap: wrap; }
+        .btn-secundario {
+            padding: 7px 14px; background-color: #ffffff; border: 1px solid #000000;
+            color: #000000; font-size: 12px; font-weight: bold; border-radius: 4px; cursor: pointer;
+        }
+        .btn-secundario:hover { background-color: #222222; color: #ffffff; }
+
+        input::placeholder { color: #8fa0ae; opacity: 1; font-weight: 300; }
+        select:invalid, select option[value=""] { color: #8fa0ae; }
+        select option { color: #000000; background-color: #ffffff; }
+
+        .row { display: flex; gap: 15px; }
+        .row .form-group { flex: 1; }
+        .btn-container { text-align: center; margin-top: 10px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+        #btn-revisar {
+            width: auto; min-width: 200px; padding: 12px 30px; background-color: #ffffff;
+            border: 1px solid #000000; color: #000000; font-size: 14px; font-weight: bold;
+            cursor: pointer; border-radius: 4px; text-transform: uppercase; font-family: inherit;
+        }
+        #btn-revisar:hover { background-color: #222222; color: #ffffff; border-color: #222222; }
+
+        .legal-container { border-top: 1px solid #000000; padding-top: 25px; margin-top: 45px; font-size: 11px; color: #000000; text-align: justify; }
+        .legal-block-es { margin-bottom: 20px; }
+        .legal-block-en { font-style: normal; font-weight: normal; opacity: 0.85; }
+        .legal-title { font-weight: bold; text-transform: uppercase; margin-bottom: 6px; font-size: 11.5px; }
+
+        #mensaje-exito {
+            display: none; border: 2px solid #279FF5; background-color: #ffffff; color: #000000;
+            padding: 25px; border-radius: 4px; text-align: center; font-weight: bold;
+            margin-bottom: 25px; font-size: 19px; line-height: 1.6;
+        }
+
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); overflow-y: auto; padding: 10px; box-sizing: border-box; }
+        .modal-content { background-color: #ffffff; margin: 30px auto; padding: 25px; border: 1px solid #000000; max-width: 520px; border-radius: 4px; }
+        .modal h3 { margin-top: 0; color: #000000; border-bottom: 1px solid #000000; padding-bottom: 10px; font-size: 18px; text-transform: uppercase; }
+        .review-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
+        .review-table td { padding: 8px; border-bottom: 1px solid #000000; vertical-align: top; color: #000000; }
+        .review-table td:first-child { font-weight: bold; width: 45%; }
+
+        .modal-buttons { display: flex; gap: 10px; margin-top: 20px; }
+        .modal-buttons button { width: 100%; padding: 12px; font-size: 14px; font-weight: bold; cursor: pointer; text-transform: uppercase; font-family: inherit; }
+        .btn-confirmar { background-color: #222222; border: 1px solid #222222; color: #ffffff; flex: 2; border-radius: 4px; }
+        .btn-editar { background-color: #ffffff; color: #000000; border: 1px solid #000000; flex: 1; border-radius: 4px; }
+
+        @media screen and (max-width: 500px) {
+            body { padding: 16px; }
+            .container { padding: 18px; margin: 10px auto; }
+            label { font-size: 16px; margin-bottom: 6px; }
+            label .en, .subtitle .en, #btn-revisar .en { display: block; margin-left: 0; margin-top: 3px; font-size: 13.5px; }
+            .row { flex-direction: column; gap: 0; }
+            .custom-file-box { padding: 30px 10px; }
+        }
+    </style>
 </head>
 <body>
-<div class="version-mark">✓ VERSIÓN ACTUALIZADA — GITHUB · 23/12/2026 · v2.0</div>
+
 <div class="container">
-<div id="mensaje-exito">¡Registro enviado correctamente! Muchas gracias.<br><span class="en" style="margin-left:0;">Form submitted successfully! Thank you.</span></div>
-<form id="formulario-viajeros">
-<h2>Registro de Viajeros</h2>
-<div class="subtitle">Parte oficial de entrada <span class="en">Guest Registration Form</span></div>
-<div class="privacy-accordion">
-<div class="accordion-header" id="accordion-toggle">Seguridad y Privacidad de tus datos <span class="en">Data Security & Privacy INFO</span></div>
-<div class="accordion-content" id="accordion-content">
-<div class="lang-section">Para cumplir con la legislación española (RD 933/2021 y Seguridad Ciudadana), registramos los datos obligatorios de los viajeros.</div>
-<div class="lang-section privacy-en">To comply with Spanish law (RD 933/2021 and Public Safety regulations), mandatory guest data is registered.</div>
-</div></div>
+    <div id="mensaje-exito">
+        ¡Registro enviado correctamente! Muchas gracias.<br>
+        <span class="en" style="margin-left: 0;">Form submitted successfully! Thank you.</span>
+    </div>
 
-<div class="form-group"><label>Nombre <span class="en">First Name:</span></label><input type="text" name="Nombre" required></div>
-<div class="row">
-<div class="form-group"><label>Primer Apellido <span class="en">First Surname:</span></label><input type="text" name="Primer_Apellido" required></div>
-<div class="form-group"><label>Segundo Apellido <span class="en">(Only Spaniards):</span></label><input type="text" name="Segundo_Apellido" id="field-apellido"></div>
-</div>
-<div class="row">
-<div class="form-group"><label>Sexo <span class="en">Sex:</span></label><select name="Sexo" required><option value="" disabled selected hidden>Seleccione... Select...</option><option value="F">Femenino (F)</option><option value="M">Masculino (M)</option></select></div>
-<div class="form-group"><label>Fecha de Nacimiento <span class="en">Date of Birth:</span></label><input type="date" name="Fecha_Nacimiento" required></div>
-</div>
-<div class="row">
-<div class="form-group"><label>País de Nacionalidad <span class="en">Country of Nationality:</span></label><input type="text" name="Nacionalidad" placeholder="Ej: España" required></div>
-<div class="form-group"><label>Código País ISO-3 <span class="en">Country Code:</span></label><input type="text" name="Pais_ISO3" value="ESP" maxlength="3" placeholder="ESP" required></div>
-</div>
-<div class="row">
-<div class="form-group"><label>Fecha de Entrada <span class="en">Check-in Date:</span></label><input type="date" name="Fecha_Entrada" id="field-entrada" required></div>
-<div class="form-group"><label>Fecha de Salida <span class="en">Check-out Date:</span></label><input type="date" name="Fecha_Salida" id="field-salida" required></div>
-</div>
-<div class="row">
-<div class="form-group"><label>Nº de Personas <span class="en">Guests:</span></label><input type="number" name="Num_Personas" min="1" value="1" required></div>
-<div class="form-group"><label>Referencia Reserva <span class="en">Booking Ref.:</span></label><input type="text" name="Referencia_Reserva" placeholder="Opcional / Optional"></div>
-</div>
-<div class="row">
-<div class="form-group"><label>Tipo de Documento <span class="en">Document Type:</span></label><select name="Tipo_Documento" id="select-documento" required><option value="DNI">DNI (España)</option><option value="Pasaporte">Pasaporte</option><option value="NIE">NIE</option></select></div>
-<div class="form-group"><label>Nº Documento <span class="en">Document Number:</span></label><input type="text" name="Numero_Documento" required></div>
-</div>
-<div class="row">
-<div class="form-group"><label>Fecha de Expedición <span class="en">Issue Date:</span></label><input type="date" name="Fecha_Expedicion_Documento" required></div>
-<div class="form-group"><label>Nº Soporte (Solo DNI español):</label><input type="text" name="Numero_Soporte" id="field-soporte" placeholder="Ej: AAA000123"></div>
-</div>
-<div class="form-group"><label>Dirección de Residencia Habitual <span class="en">Home Address:</span></label><input type="text" name="Direccion_Habitual" required></div>
-<div class="row">
-<div class="form-group"><label>Código Postal <span class="en">Postal Code:</span></label><input type="text" name="Codigo_Postal" placeholder="Ej: 41001" required></div>
-<div class="form-group"><label>Cód. Municipio INE <span class="en">(España: 41091):</span></label><input type="text" name="Codigo_Municipio" id="field-municipio" value="41091" maxlength="5"></div>
-</div>
-<div class="row">
-<div class="form-group"><label>Teléfono de Contacto <span class="en">Contact Phone:</span></label><input type="tel" name="Telefono" required></div>
-<div class="form-group"><label>Correo Electrónico <span class="en">Email:</span></label><input type="email" name="Correo" required></div>
+    <form id="formulario-viajeros">
+        <h2>Registro de Viajeros</h2>
+        <div class="subtitle">Parte oficial de entrada <span class="en">Guest Registration Form</span></div>
+
+        <div class="privacy-accordion">
+            <div class="accordion-header" id="accordion-toggle">
+                Seguridad y Privacidad de tus datos <span class="en">Data Security & Privacy INFO</span>
+            </div>
+            <div class="accordion-content" id="accordion-content">
+                <div class="lang-section">
+                    Para cumplir con la legislación española (RD 933/2021 y Seguridad Ciudadana), registramos los datos obligatorios de los viajeros.
+                </div>
+                <div class="lang-section privacy-en">
+                    To comply with Spanish law (RD 933/2021 and Public Safety regulations), mandatory guest data is registered.
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Nombre <span class="en">First Name:</span></label>
+            <input type="text" name="Nombre" required>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Primer Apellido <span class="en">First Surname:</span></label>
+                <input type="text" name="Primer_Apellido" required>
+            </div>
+            <div class="form-group">
+                <label>Segundo Apellido <span class="en">(Only Spaniards):</span></label>
+                <input type="text" name="Segundo_Apellido" id="field-apellido">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Sexo <span class="en">Sex:</span></label>
+                <select name="Sexo" required>
+                    <option value="" disabled selected hidden>Seleccione... Select...</option>
+                    <option value="F">Femenino (F)</option>
+                    <option value="M">Masculino (M)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Fecha de Nacimiento <span class="en">Date of Birth:</span></label>
+                <input type="date" name="Fecha_Nacimiento" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>País de Nacionalidad <span class="en">Country of Nationality:</span></label>
+                <input type="text" name="Nacionalidad" placeholder="Ej: España" required>
+            </div>
+            <div class="form-group">
+                <label>Código País ISO-3 <span class="en">Country Code:</span></label>
+                <input type="text" name="Pais_ISO3" value="ESP" maxlength="3" placeholder="ESP" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Fecha de Entrada <span class="en">Check-in Date:</span></label>
+                <input type="date" name="Fecha_Entrada" id="field-entrada" required>
+            </div>
+            <div class="form-group">
+                <label>Fecha de Salida <span class="en">Check-out Date:</span></label>
+                <input type="date" name="Fecha_Salida" id="field-salida" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Nº de Personas <span class="en">Guests:</span></label>
+                <input type="number" name="Num_Personas" min="1" value="1" required>
+            </div>
+            <div class="form-group">
+                <label>Referencia Reserva <span class="en">Booking Ref.:</span></label>
+                <input type="text" name="Referencia_Reserva" placeholder="Opcional / Optional">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Tipo de Documento <span class="en">Document Type:</span></label>
+                <select name="Tipo_Documento" id="select-documento" required>
+                    <option value="DNI">DNI (España)</option>
+                    <option value="Pasaporte">Pasaporte</option>
+                    <option value="NIE">NIE</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Nº Documento <span class="en">Document Number:</span></label>
+                <input type="text" name="Numero_Documento" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Fecha de Expedición <span class="en">Issue Date:</span></label>
+                <input type="date" name="Fecha_Expedicion_Documento" required>
+            </div>
+            <div class="form-group">
+                <label>Nº Soporte (Solo DNI español):</label>
+                <input type="text" name="Numero_Soporte" id="field-soporte" placeholder="Ej: AAA000123">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Dirección de Residencia Habitual <span class="en">Home Address:</span></label>
+            <input type="text" name="Direccion_Habitual" required>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Código Postal <span class="en">Postal Code:</span></label>
+                <input type="text" name="Codigo_Postal" placeholder="Ej: 41001" required>
+            </div>
+            <div class="form-group">
+                <label>Cód. Municipio INE <span class="en">(España: 41091):</span></label>
+                <input type="text" name="Codigo_Municipio" id="field-municipio" value="41091" maxlength="5">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Teléfono de Contacto <span class="en">Contact Phone:</span></label>
+                <input type="tel" name="Telefono" required>
+            </div>
+            <div class="form-group">
+                <label>Correo Electrónico <span class="en">Email:</span></label>
+                <input type="email" name="Correo" required>
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 25px;">
+            <label>Adjuntar Documento <span class="en">Attach ID/Passport:</span></label>
+            <div class="row" style="margin-bottom: 8px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <div class="file-uploader-container">
+                        <label for="foto-frontal" class="custom-file-box" id="dropzone-frontal">
+                            <span class="box-icon">🪪</span>
+                            <span class="box-text">Anverso<span class="en-btn">/ Front</span></span>
+                        </label>
+                        <input type="file" id="foto-frontal" accept="image/jpeg, image/jpg, image/png" style="display: none;">
+                        <div class="file-status-text" id="status-frontal">No adjuntada / Not attached</div>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <div class="file-uploader-container">
+                        <label for="foto-reverso" class="custom-file-box" id="dropzone-reverso">
+                            <span class="box-icon">🪪</span>
+                            <span class="box-text">Reverso<span class="en-btn">/ Back</span></span>
+                        </label>
+                        <input type="file" id="foto-reverso" accept="image/jpeg, image/jpg, image/png" style="display: none;">
+                        <div class="file-status-text" id="status-reverso">No adjuntada / Not attached</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Firma del Huésped <span class="en">Guest Signature:</span></label>
+            <div class="signature-box">
+                <canvas id="firma-canvas"></canvas>
+                <div class="signature-actions">
+                    <span id="firma-estado" style="font-size: 12px; color: #333333;">Pendiente de firma / Signature required</span>
+                    <button type="button" class="btn-secundario" id="btn-limpiar-firma">Borrar firma / Clear</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button type="button" id="btn-revisar">Verificar <span class="en">Review</span></button>
+        </div>
+
+        <div class="legal-container">
+            <div class="legal-block-es">
+                <div class="legal-title">Información básica sobre protección de datos:</div>
+                La recogida y tratamiento de datos se realizará de acuerdo con el Reglamento (UE) 2016/679 (RGPD), la Ley Orgánica 3/2018 (LOPDGDD), el Real Decreto 933/2021 y al amparo de lo dispuesto en la Ley Orgánica 4/2015 de Protección de la Seguridad Ciudadana, con la única finalidad de dar cumplimiento a la obligación legal de registro de viajeros.
+            </div>
+            <div class="legal-block-en">
+                <div class="legal-title">Basic information on data protection:</div>
+                Personal data is processed in accordance with GDPR (EU 2016/679), Spanish Organic Law 3/2018 (LOPDGDD), Royal Decree 933/2021, and Organic Law 4/2015 on Citizen Security solely to comply with mandatory guest registration obligations.
+            </div>
+        </div>
+    </form>
 </div>
 
-<div class="form-group" style="margin-bottom:25px;">
-<label>Adjuntar Documento <span class="en">Attach ID/Passport:</span></label>
-<div class="row" style="margin-bottom:8px;">
-<div class="form-group" style="margin-bottom:0;"><div class="file-uploader-container">
-<label for="foto-frontal" class="custom-file-box" id="dropzone-frontal"><span class="box-icon">🪪</span><span class="box-text">Anverso<span class="en-btn">/ Front</span></span></label>
-<input type="file" id="foto-frontal" accept="image/jpeg,image/jpg,image/png" style="display:none;">
-<div class="file-status-text" id="status-frontal">No adjuntada / Not attached</div>
-</div></div>
-<div class="form-group" style="margin-bottom:0;"><div class="file-uploader-container">
-<label for="foto-reverso" class="custom-file-box" id="dropzone-reverso"><span class="box-icon">🪪</span><span class="box-text">Reverso<span class="en-btn">/ Back</span></span></label>
-<input type="file" id="foto-reverso" accept="image/jpeg,image/jpg,image/png" style="display:none;">
-<div class="file-status-text" id="status-reverso">No adjuntada / Not attached</div>
-</div></div>
-</div></div>
-
-<div class="form-group">
-<label>Firma del Huésped <span class="en">Guest Signature:</span></label>
-<div class="signature-box"><canvas id="firma-canvas"></canvas>
-<div class="signature-actions"><span id="firma-estado" style="font-size:12px;color:#333;">Pendiente de firma / Signature required</span><button type="button" class="btn-secundario" id="btn-limpiar-firma">Borrar firma / Clear</button></div>
-</div></div>
-<div class="btn-container"><button type="button" id="btn-revisar">Verificar <span class="en">Review</span></button></div>
-
-<div class="legal-container">
-<div class="legal-block-es"><div class="legal-title">Información básica sobre protección de datos:</div>La recogida y tratamiento de datos se realizará de acuerdo con el Reglamento (UE) 2016/679 (RGPD), la Ley Orgánica 3/2018 (LOPDGDD), el Real Decreto 933/2021 y al amparo de lo dispuesto en la Ley Orgánica 4/2015 de Protección de la Seguridad Ciudadana, con la única finalidad de dar cumplimiento a la obligación legal de registro de viajeros.</div>
-<div class="legal-block-en"><div class="legal-title">Basic information on data protection:</div>Personal data is processed in accordance with GDPR (EU 2016/679), Spanish Organic Law 3/2018 (LOPDGDD), Royal Decree 933/2021, and Organic Law 4/2015 on Citizen Security solely to comply with mandatory guest registration obligations.</div>
+<div id="modal-confirmacion" class="modal">
+    <div class="modal-content">
+        <h3>Confirmar Datos <span class="en">Confirm Details</span></h3>
+        <table class="review-table" id="tabla-resumen"></table>
+        <div style="margin-top: 10px;">
+            <strong style="font-size: 12px;">FIRMA / SIGNATURE:</strong>
+            <img id="preview-firma-modal" alt="Firma" style="display:block; max-height:90px; border:1px solid #000; margin-top:6px; background:#fff;">
+        </div>
+        <div class="modal-buttons">
+            <button type="button" class="btn-editar" id="btn-cerrar-modal">Modificar <span class="en">Edit</span></button>
+            <button type="button" class="btn-confirmar" id="btn-enviar-final">Confirmar y Enviar <span class="en">Confirm and Send</span></button>
+        </div>
+    </div>
 </div>
-</form></div>
-
-<div id="modal-confirmacion" class="modal"><div class="modal-content">
-<h3>Confirmar Datos <span class="en">Confirm Details</span></h3>
-<table class="review-table" id="tabla-resumen"></table>
-<div style="margin-top:10px;"><strong style="font-size:12px;">FIRMA / SIGNATURE:</strong>
-<img id="preview-firma-modal" alt="Firma" style="display:block;max-height:90px;max-width:100%;border:1px solid #000;margin-top:6px;background:#fff;"></div>
-<div class="modal-buttons"><button type="button" class="btn-editar" id="btn-cerrar-modal">Modificar <span class="en">Edit</span></button><button type="button" class="btn-confirmar" id="btn-enviar-final">Confirmar y Enviar <span class="en">Confirm and Send</span></button></div>
-</div></div>
 
 <script>
-const URL_CONECTOR="https://script.google.com/macros/s/AKfycbzPWVx3TQHt_cwXGjKb3cQNVL-Y3qtkX8ut_uctftg-rODWcKxdLizJGkVY-rlfAVNYwg/exec";
+    const URL_CONECTOR = "https://script.google.com/macros/s/AKfycbzPWVx3TQHt_cwXGjKb3cQNVL-Y3qtkX8ut_uctftg-rODWcKxdLizJGkVY-rlfAVNYwg/exec";
 
-const fieldEntrada=document.getElementById('field-entrada');
-const fieldSalida=document.getElementById('field-salida');
-const hoy=new Date().toISOString().slice(0,10);
-fieldEntrada.value=hoy; fieldSalida.value=hoy;
+    const fieldEntrada = document.getElementById('field-entrada');
+    const fieldSalida = document.getElementById('field-salida');
+    const hoy = new Date().toISOString().slice(0, 10);
+    fieldEntrada.value = hoy;
+    fieldSalida.value = hoy;
 
-const accToggle=document.getElementById('accordion-toggle');
-const accContent=document.getElementById('accordion-content');
-accToggle.addEventListener('click',()=>{accToggle.classList.toggle('active');accContent.style.display=accContent.style.display==="block"?"none":"block";});
+    const accToggle = document.getElementById('accordion-toggle');
+    const accContent = document.getElementById('accordion-content');
+    accToggle.addEventListener('click', () => {
+        accToggle.classList.toggle('active');
+        accContent.style.display = accContent.style.display === "block" ? "none" : "block";
+    });
 
-const selectDocumento=document.getElementById('select-documento');
-const fieldApellido=document.getElementById('field-apellido');
-const fieldSoporte=document.getElementById('field-soporte');
-function evaluarObligatoriedadDNI(){const esDNI=selectDocumento.value==="DNI";fieldApellido.required=esDNI;fieldSoporte.required=esDNI;}
-selectDocumento.addEventListener('change',evaluarObligatoriedadDNI); evaluarObligatoriedadDNI();
+    const selectDocumento = document.getElementById('select-documento');
+    const fieldApellido = document.getElementById('field-apellido');
+    const fieldSoporte = document.getElementById('field-soporte');
+    function evaluarObligatoriedadDNI() {
+        const esDNI = selectDocumento.value === "DNI";
+        fieldApellido.required = esDNI;
+        fieldSoporte.required = esDNI;
+    }
+    selectDocumento.addEventListener('change', evaluarObligatoriedadDNI);
+    evaluarObligatoriedadDNI();
 
-const canvas=document.getElementById('firma-canvas');
-const ctx=canvas.getContext('2d');
-const btnLimpiarFirma=document.getElementById('btn-limpiar-firma');
-const firmaEstado=document.getElementById('firma-estado');
-let dibujando=false,hayFirma=false;
+    const canvas = document.getElementById('firma-canvas');
+    const ctx = canvas.getContext('2d');
+    const btnLimpiarFirma = document.getElementById('btn-limpiar-firma');
+    const firmaEstado = document.getElementById('firma-estado');
+    let dibujando = false;
+    let hayFirma = false;
 
-function ajustarCanvas(){
- const rect=canvas.getBoundingClientRect(),ratio=window.devicePixelRatio||1;
- const snapshot=hayFirma?canvas.toDataURL('image/png'):null;
- canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);
- ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineWidth=2.2;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#000';
- if(snapshot){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,rect.width,rect.height);img.src=snapshot;}
-}
-window.addEventListener('resize',ajustarCanvas); ajustarCanvas();
-function getPos(e){const rect=canvas.getBoundingClientRect();const clientX=e.touches?e.touches[0].clientX:e.clientX;const clientY=e.touches?e.touches[0].clientY:e.clientY;return{x:clientX-rect.left,y:clientY-rect.top};}
-function iniciarTrazo(e){e.preventDefault();dibujando=true;hayFirma=true;const p=getPos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);firmaEstado.textContent="Firma capturada / Signed";}
-function moverTrazo(e){if(!dibujando)return;e.preventDefault();const p=getPos(e);ctx.lineTo(p.x,p.y);ctx.stroke();}
-function terminarTrazo(){dibujando=false;}
-canvas.addEventListener('mousedown',iniciarTrazo);canvas.addEventListener('mousemove',moverTrazo);window.addEventListener('mouseup',terminarTrazo);
-canvas.addEventListener('touchstart',iniciarTrazo,{passive:false});canvas.addEventListener('touchmove',moverTrazo,{passive:false});
-window.addEventListener('touchend',terminarTrazo);window.addEventListener('touchcancel',terminarTrazo);
-btnLimpiarFirma.addEventListener('click',()=>{ctx.clearRect(0,0,canvas.width,canvas.height);hayFirma=false;firmaEstado.textContent="Pendiente de firma / Signature required";});
+    function ajustarCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const ratio = window.devicePixelRatio || 1;
+        const snapshot = hayFirma ? canvas.toDataURL('image/png') : null;
+        canvas.width = Math.max(1, Math.round(rect.width * ratio));
+        canvas.height = Math.max(1, Math.round(rect.height * ratio));
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#000000';
+        if (snapshot) {
+            const img = new Image();
+            img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+            img.src = snapshot;
+        }
+    }
+    window.addEventListener('resize', ajustarCanvas);
+    ajustarCanvas();
 
-const inputFrontal=document.getElementById('foto-frontal'),inputReverso=document.getElementById('foto-reverso');
-const statusFrontal=document.getElementById('status-frontal'),statusReverso=document.getElementById('status-reverso');
-function manejarTextoEstado(input,el){if(input.files&&input.files.length>0){el.textContent=`📄 ${input.files[0].name}`;el.style.color="#000";}else{el.textContent="No adjuntada / Not attached";el.style.color="#666";}}
-inputFrontal.addEventListener('change',()=>manejarTextoEstado(inputFrontal,statusFrontal));
-inputReverso.addEventListener('change',()=>manejarTextoEstado(inputReverso,statusReverso));
+    function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+    }
 
-const formulario=document.getElementById('formulario-viajeros');
-const modal=document.getElementById('modal-confirmacion');
-const btnRevisar=document.getElementById('btn-revisar');
-const btnCerrarModal=document.getElementById('btn-cerrar-modal');
-const btnEnviarFinal=document.getElementById('btn-enviar-final');
-const tablaResumen=document.getElementById('tabla-resumen');
-const previewFirmaModal=document.getElementById('preview-firma-modal');
+    function iniciarTrazo(e) {
+        e.preventDefault();
+        dibujando = true;
+        hayFirma = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+        firmaEstado.textContent = "Firma capturada / Signed";
+    }
+    function moverTrazo(e) {
+        if (!dibujando) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+    }
+    function terminarTrazo() { dibujando = false; }
 
-btnRevisar.addEventListener('click',()=>{
- if(!formulario.checkValidity()){formulario.reportValidity();return;}
- if(!hayFirma){alert("Por favor, firme en el recuadro antes de continuar. / Please sign before continuing.");canvas.scrollIntoView({behavior:'smooth',block:'center'});return;}
- tablaResumen.innerHTML="";const fd=new FormData(formulario);
- fd.forEach((valor,llave)=>{const fila=document.createElement('tr'),c1=document.createElement('td'),c2=document.createElement('td');c1.textContent=llave.replace(/_/g," ")+":";c2.textContent=valor||"---";fila.appendChild(c1);fila.appendChild(c2);tablaResumen.appendChild(fila);});
- previewFirmaModal.src=canvas.toDataURL('image/png');modal.style.display="block";
-});
-btnCerrarModal.addEventListener('click',()=>{modal.style.display="none";});
+    canvas.addEventListener('mousedown', iniciarTrazo);
+    canvas.addEventListener('mousemove', moverTrazo);
+    window.addEventListener('mouseup', terminarTrazo);
+    canvas.addEventListener('touchstart', iniciarTrazo, { passive: false });
+    canvas.addEventListener('touchmove', moverTrazo, { passive: false });
+    window.addEventListener('touchend', terminarTrazo);
 
-function convertirABase64(file){
- return new Promise((resolve,reject)=>{
-  if(!file)return resolve({base64:"",name:"",type:""});
-  const reader=new FileReader();
-  reader.onload=e=>resolve({base64:e.target.result.split(',')[1],name:file.name,type:file.type});
-  reader.onerror=reject;reader.readAsDataURL(file);
- });
-}
+    btnLimpiarFirma.addEventListener('click', () => {
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+        hayFirma = false;
+        firmaEstado.textContent = "Pendiente de firma / Signature required";
+    });
 
-btnEnviarFinal.addEventListener('click',async()=>{
- if(btnEnviarFinal.disabled)return;
- if(!hayFirma){alert("La firma es obligatoria.");return;}
- btnEnviarFinal.disabled=true;btnEnviarFinal.textContent="Enviando... Sending...";
- try{
-  const datosFrontal=await convertirABase64(inputFrontal.files[0]);
-  const datosReverso=await convertirABase64(inputReverso.files[0]);
-  const payload={};new FormData(formulario).forEach((v,k)=>payload[k]=v);
-  payload.firma_base64=canvas.toDataURL('image/png');
-  payload.Fecha_Firma=new Date().toISOString();
-  payload.adjunto_frontal_base64=datosFrontal.base64;
-  payload.adjunto_frontal_nombre=datosFrontal.name;
-  payload.adjunto_frontal_tipo=datosFrontal.type;
-  payload.adjunto_reverso_base64=datosReverso.base64;
-  payload.adjunto_reverso_nombre=datosReverso.name;
-  payload.adjunto_reverso_tipo=datosReverso.type;
+    const inputFrontal = document.getElementById('foto-frontal');
+    const inputReverso = document.getElementById('foto-reverso');
+    const statusFrontal = document.getElementById('status-frontal');
+    const statusReverso = document.getElementById('status-reverso');
 
-  const respuesta=await fetch(URL_CONECTOR,{method:'POST',body:JSON.stringify(payload)});
-  const respuestaTexto=await respuesta.text();
-  let resultado;
-  try{resultado=JSON.parse(respuestaTexto);}catch(_){resultado=null;}
-  if(!respuesta.ok||(resultado&&resultado.result==="error"))throw new Error((resultado&&resultado.message)||"No se pudo completar el envío.");
-  if(resultado&&resultado.result!=="success")throw new Error("Respuesta inesperada del servidor. Comprueba el registro de Apps Script.");
+    function manejarTextoEstado(input, el) {
+        if (input.files && input.files.length > 0) {
+            el.textContent = `📄 ${input.files[0].name}`;
+            el.style.color = "#000000";
+        } else {
+            el.textContent = "No adjuntada / Not attached";
+            el.style.color = "#666666";
+        }
+    }
+    inputFrontal.addEventListener('change', () => manejarTextoEstado(inputFrontal, statusFrontal));
+    inputReverso.addEventListener('change', () => manejarTextoEstado(inputReverso, statusReverso));
 
-  modal.style.display="none";formulario.reset();fieldEntrada.value=hoy;fieldSalida.value=hoy;
-  btnLimpiarFirma.click();manejarTextoEstado(inputFrontal,statusFrontal);manejarTextoEstado(inputReverso,statusReverso);
-  evaluarObligatoriedadDNI();document.getElementById('mensaje-exito').style.display='block';window.scrollTo(0,0);
- }catch(err){
-  alert('Hubo un error al enviar. / An error occurred while sending. '+(err.message||''));
-  console.error("Error de envío:",err);
- }finally{
-  btnEnviarFinal.disabled=false;
-  btnEnviarFinal.innerHTML='Confirmar y Enviar <span class="en">Confirm and Send</span>';
- }
-});
+    const formulario = document.getElementById('formulario-viajeros');
+    const modal = document.getElementById('modal-confirmacion');
+    const btnRevisar = document.getElementById('btn-revisar');
+    const btnCerrarModal = document.getElementById('btn-cerrar-modal');
+    const btnEnviarFinal = document.getElementById('btn-enviar-final');
+    const tablaResumen = document.getElementById('tabla-resumen');
+    const previewFirmaModal = document.getElementById('preview-firma-modal');
+
+    btnRevisar.addEventListener('click', () => {
+        if (!formulario.checkValidity()) {
+            formulario.reportValidity();
+            return;
+        }
+        if (!hayFirma) {
+            alert("Por favor, firme en el recuadro antes de continuar. / Please sign before continuing.");
+            canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+        tablaResumen.innerHTML = "";
+        const fd = new FormData(formulario);
+        fd.forEach((valor, llave) => {
+            tablaResumen.innerHTML += `<tr><td>${llave.replace(/_/g, " ")}:</td><td>${valor || '---'}</td></tr>`;
+        });
+        previewFirmaModal.src = canvas.toDataURL('image/png');
+        modal.style.display = "block";
+    });
+
+    btnCerrarModal.addEventListener('click', () => { modal.style.display = "none"; });
+
+    function convertirABase64(file) {
+        return new Promise((resolve, reject) => {
+            if (!file) return resolve({ base64: "", name: "", type: "" });
+            const reader = new FileReader();
+            reader.onload = e => resolve({ base64: e.target.result.split(',')[1], name: file.name, type: file.type });
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    }
+
+    btnEnviarFinal.addEventListener('click', async () => {
+        btnEnviarFinal.disabled = true;
+        btnEnviarFinal.textContent = "Enviando... Sending...";
+        try {
+            const datosFrontal = await convertirABase64(inputFrontal.files[0]);
+            const datosReverso = await convertirABase64(inputReverso.files[0]);
+            const payload = {};
+            new FormData(formulario).forEach((v, k) => payload[k] = v);
+
+            payload.firma_base64 = canvas.toDataURL('image/png');
+            payload.Fecha_Firma = new Date().toISOString();
+            payload.adjunto_frontal_base64 = datosFrontal.base64;
+            payload.adjunto_frontal_nombre = datosFrontal.name;
+            payload.adjunto_frontal_tipo = datosFrontal.type;
+            payload.adjunto_reverso_base64 = datosReverso.base64;
+            payload.adjunto_reverso_nombre = datosReverso.name;
+            payload.adjunto_reverso_tipo = datosReverso.type;
+
+            const respuesta = await fetch(URL_CONECTOR, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+
+            const textoRespuesta = await respuesta.text();
+            let datosRespuesta = null;
+            try {
+                datosRespuesta = JSON.parse(textoRespuesta);
+            } catch (eParse) {
+                throw new Error("Respuesta no válida de Apps Script: " + textoRespuesta);
+            }
+
+            if (!respuesta.ok || !datosRespuesta || datosRespuesta.result !== "success") {
+                throw new Error((datosRespuesta && datosRespuesta.message) || "Error en el envío.");
+            }
+
+            modal.style.display = "none";
+            formulario.reset();
+            fieldEntrada.value = hoy;
+            fieldSalida.value = hoy;
+            btnLimpiarFirma.click();
+            manejarTextoEstado(inputFrontal, statusFrontal);
+            manejarTextoEstado(inputReverso, statusReverso);
+            evaluarObligatoriedadDNI();
+
+            document.getElementById('mensaje-exito').style.display = 'block';
+            window.scrollTo(0, 0);
+        } catch (err) {
+            alert('Hubo un error al enviar: ' + err.message);
+            console.error(err);
+        } finally {
+            btnEnviarFinal.disabled = false;
+            btnEnviarFinal.textContent = "Confirmar y Enviar / Confirm and Send";
+        }
+    });
 </script>
 </body>
 </html>
