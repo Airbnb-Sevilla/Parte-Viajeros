@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- BUILD: 2026-12-23-v26 -->
+<!-- BUILD: 2026-12-23-v28 -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="x-build-version" content="2026-12-23-v26">
+    <meta name="x-build-version" content="2026-12-23-v28">
     <title>Parte de entrada de viajeros - Registro de Huéspedes</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -89,8 +89,6 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
     <div class="w-full max-w-4xl mx-auto px-4 py-6 sm:py-10 flex-grow">
-        <div class="text-right font-mono text-[11px] text-slate-500 mb-2">BUILD: 2026-12-23-v26</div>
-
         <header class="px-2 py-4 sm:py-6 mb-6">
             <div class="flex flex-col items-center text-center">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100/80 text-sky-700 text-xs font-semibold mb-3">
@@ -203,8 +201,8 @@
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_surname2">Segundo apellido</label>
-                        <input type="text" id="Segundo_Apellido" placeholder=" " class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase mt-auto">
+                        <label id="lbl-surname2" class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_surname2">Segundo apellido *</label>
+                        <input type="text" id="Segundo_Apellido" placeholder=" " required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase mt-auto">
                         <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
 
@@ -474,7 +472,8 @@
                 hint_doc_nie: "X/Y/Z + 7 números + letra (ej. X1234567L)",
                 hint_doc_pas: "6 a 15 caracteres alfanuméricos",
                 lbl_surname1: "Primer apellido *",
-                lbl_surname2: "Segundo apellido",
+                lbl_surname2: "Segundo apellido *",
+                lbl_surname2_opt: "Segundo apellido",
                 lbl_name: "Nombre *",
                 lbl_sex: "Sexo (2) *",
                 sex_m: "M (Masculino)",
@@ -500,6 +499,7 @@
                 btn_sending: "Enviando...",
                 btn_sending_sub: "puede tardar unos segundos",
                 btn_send_sub: "al propietario",
+                err_surname2_es: "Para viajeros españoles el segundo apellido es obligatorio.",
                 err_dni: "El DNI debe tener 8 números y 1 letra válida (ej. 12345678A).",
                 err_nie: "El NIE debe tener X/Y/Z, 7 números y 1 letra válida.",
                 err_pas: "Revisa el número de pasaporte (6 a 15 caracteres).",
@@ -525,7 +525,8 @@
                 hint_doc_nie: "X/Y/Z + 7 digits + letter (e.g. X1234567L)",
                 hint_doc_pas: "6 to 15 alphanumeric characters",
                 lbl_surname1: "First surname *",
-                lbl_surname2: "Second surname",
+                lbl_surname2: "Second surname *",
+                lbl_surname2_opt: "Second surname",
                 lbl_name: "First name *",
                 lbl_sex: "Sex (2) *",
                 sex_m: "M (Male)",
@@ -551,6 +552,7 @@
                 btn_sending: "Sending...",
                 btn_sending_sub: "this may take a few seconds",
                 btn_send_sub: "to the owner",
+                err_surname2_es: "Second surname is required for Spanish travelers.",
                 err_dni: "Spanish DNI must have 8 digits and 1 valid letter (e.g. 12345678A).",
                 err_nie: "Spanish NIE must have X/Y/Z, 7 digits and 1 valid letter.",
                 err_pas: "Please check the passport number (6 to 15 characters).",
@@ -576,7 +578,8 @@
                 hint_doc_nie: "X/Y/Z + 7 chiffres + lettre (ex. X1234567L)",
                 hint_doc_pas: "6 à 15 caractères alphanumériques",
                 lbl_surname1: "Premier nom *",
-                lbl_surname2: "Deuxième nom",
+                lbl_surname2: "Deuxième nom *",
+                lbl_surname2_opt: "Deuxième nom",
                 lbl_name: "Prénom *",
                 lbl_sex: "Sexe (2) *",
                 sex_m: "M (Masculin)",
@@ -602,6 +605,7 @@
                 btn_sending: "Envoi...",
                 btn_sending_sub: "quelques secondes",
                 btn_send_sub: "au propriétaire",
+                err_surname2_es: "Le deuxième nom est obligatoire pour les voyageurs espagnols.",
                 err_dni: "Le DNI doit comporter 8 chiffres et 1 lettre valide (ex. 12345678A).",
                 err_nie: "Le NIE doit comporter X/Y/Z, 7 chiffres et 1 lettre valide.",
                 err_pas: "Vérifiez le numéro de passeport (6 à 15 caractères).",
@@ -627,7 +631,8 @@
                 hint_doc_nie: "X/Y/Z + 7 Ziffern + Buchstabe (z. B. X1234567L)",
                 hint_doc_pas: "6 bis 15 alphanumerische Zeichen",
                 lbl_surname1: "Erster Nachname *",
-                lbl_surname2: "Zweiter Nachname",
+                lbl_surname2: "Zweiter Nachname *",
+                lbl_surname2_opt: "Zweiter Nachname",
                 lbl_name: "Vorname *",
                 lbl_sex: "Geschlecht (2) *",
                 sex_m: "M (Männlich)",
@@ -653,6 +658,7 @@
                 btn_sending: "Wird gesendet...",
                 btn_sending_sub: "bitte kurz warten",
                 btn_send_sub: "an den Eigentümer",
+                err_surname2_es: "Der zweite Nachname ist für spanische Gäste Pflicht.",
                 err_dni: "Der DNI muss 8 Ziffern und 1 gültigen Buchstaben enthalten (z. B. 12345678A).",
                 err_nie: "Die NIE muss X/Y/Z, 7 Ziffern und 1 gültigen Buchstaben enthalten.",
                 err_pas: "Bitte Passnummer prüfen (6 bis 15 Zeichen).",
@@ -678,7 +684,8 @@
                 hint_doc_nie: "X/Y/Z + 7 cijfers + letter (bijv. X1234567L)",
                 hint_doc_pas: "6 tot 15 alfanumerieke tekens",
                 lbl_surname1: "Eerste achternaam *",
-                lbl_surname2: "Tweede achternaam",
+                lbl_surname2: "Tweede achternaam *",
+                lbl_surname2_opt: "Tweede achternaam",
                 lbl_name: "Voornaam *",
                 lbl_sex: "Geslacht (2) *",
                 sex_m: "M (Mannelijk)",
@@ -704,6 +711,7 @@
                 btn_sending: "Verzenden...",
                 btn_sending_sub: "even geduld",
                 btn_send_sub: "naar de eigenaar",
+                err_surname2_es: "De tweede achternaam is verplicht voor Spaanse reizigers.",
                 err_dni: "Een DNI moet 8 cijfers en 1 geldige letter bevatten (bijv. 12345678A).",
                 err_nie: "Een NIE moet X/Y/Z, 7 cijfers en 1 geldige letter bevatten.",
                 err_pas: "Controleer het paspoortnummer (6 tot 15 tekens).",
@@ -724,11 +732,29 @@
             document.getElementById("Fecha_Entrada").value = new Date().toISOString().slice(0, 10);
             applyRegionExamples("es");
             initFilledStates();
+            syncSurname2Requirement();
             onDocTypeChange();
             initSignaturePad();
             setupDropzone("front");
             setupDropzone("back");
         });
+
+        function isSpanishTraveler() {
+            const nat = String(document.getElementById("Nacionalidad").value || "").trim().toUpperCase();
+            const docType = document.getElementById("Tipo_Documento").value;
+            if (nat) {
+                return ["ESPAÑA", "ESPANA", "SPAIN", "ESPAGNE", "SPANIEN", "SPANJE"].some(k => nat.includes(k));
+            }
+            return docType === "DNI";
+        }
+
+        function syncSurname2Requirement() {
+            const req = isSpanishTraveler();
+            const input = document.getElementById("Segundo_Apellido");
+            const label = document.getElementById("lbl-surname2");
+            input.required = req;
+            label.textContent = req ? i18n[currentLang].lbl_surname2 : i18n[currentLang].lbl_surname2_opt;
+        }
 
         function detectPresetFromNationality(raw) {
             const v = String(raw || "").trim().toUpperCase();
@@ -762,6 +788,7 @@
             if (detected) {
                 applyRegionExamples(detected);
             }
+            syncSurname2Requirement();
         }
 
         function onDocTypeChange() {
@@ -801,6 +828,7 @@
                 wrapperBack.classList.add("hidden");
                 docsGrid.classList.remove("md:grid-cols-2");
             }
+            syncSurname2Requirement();
         }
 
         function isValidSpanishDoc(tipo, value) {
@@ -860,6 +888,7 @@
 
             const detected = detectPresetFromNationality(natEl.value);
             applyRegionExamples(detected || lang);
+            syncSurname2Requirement();
             onDocTypeChange();
             syncSubmitButtonState();
         }
@@ -991,10 +1020,17 @@
         }
 
         function validateForm() {
+            syncSurname2Requirement();
             const form = document.getElementById("traveler-form");
             if (!form.checkValidity()) { form.reportValidity(); return false; }
 
             const t = i18n[currentLang];
+            if (isSpanishTraveler() && !document.getElementById("Segundo_Apellido").value.trim()) {
+                showToast(t.err_surname2_es, "warning");
+                document.getElementById("Segundo_Apellido").focus();
+                return false;
+            }
+
             const tipo = document.getElementById("Tipo_Documento").value;
             const docNum = document.getElementById("Numero_Documento").value.trim();
             if (!isValidSpanishDoc(tipo, docNum)) {
