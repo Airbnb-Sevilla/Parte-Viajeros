@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- BUILD: 2026-12-23-v16 -->
+<!-- BUILD: 2026-12-23-v17 -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="x-build-version" content="2026-12-23-v16">
+    <meta name="x-build-version" content="2026-12-23-v17">
     <title>Parte de Viajeros - Registro de Huéspedes</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -77,13 +77,21 @@
         .sky-sig-box.is-filled {
             background-color: #cce9fb !important;
         }
+
+        .flag-svg {
+            width: 18px;
+            height: 12px;
+            border-radius: 2px;
+            flex-shrink: 0;
+            box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.12);
+        }
     </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
     <div class="w-full max-w-4xl mx-auto px-4 py-6 sm:py-10 flex-grow">
-        <div class="text-right font-mono text-[11px] text-slate-500 mb-2">BUILD: 2026-12-23-v16</div>
+        <div class="text-right font-mono text-[11px] text-slate-500 mb-2">BUILD: 2026-12-23-v17</div>
 
-        <header class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-6 relative overflow-hidden">
+        <header class="bg-white rounded-2xl shadow-sm p-6 sm:p-8 mb-6 relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-500 to-indigo-600"></div>
             <div class="flex flex-col items-center text-center">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
@@ -94,15 +102,37 @@
                     Parte de entrada de viajeros
                 </h1>
 
-                <div class="flex items-center bg-slate-100 p-1 rounded-xl mt-4 border border-slate-200">
-                    <button type="button" id="lang-es" onclick="setLanguage('es')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm">🇪🇸 ES</button>
-                    <button type="button" id="lang-en" onclick="setLanguage('en')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">🇬🇧 EN</button>
-                    <button type="button" id="lang-fr" onclick="setLanguage('fr')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">🇫🇷 FR</button>
+                <div class="flex items-center bg-slate-100 p-1 rounded-xl mt-4">
+                    <button type="button" id="lang-es" onclick="setLanguage('es')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm">
+                        <svg class="flag-svg" viewBox="0 0 3 2" aria-hidden="true">
+                            <rect width="3" height="2" fill="#AA151B"/>
+                            <rect y="0.5" width="3" height="1" fill="#F1BF00"/>
+                        </svg>
+                        <span>ES</span>
+                    </button>
+                    <button type="button" id="lang-en" onclick="setLanguage('en')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
+                        <svg class="flag-svg" viewBox="0 0 60 30" aria-hidden="true">
+                            <rect width="60" height="30" fill="#012169"/>
+                            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFF" stroke-width="6"/>
+                            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3.6"/>
+                            <path d="M30,0 V30 M0,15 H60" stroke="#FFF" stroke-width="10"/>
+                            <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/>
+                        </svg>
+                        <span>EN</span>
+                    </button>
+                    <button type="button" id="lang-fr" onclick="setLanguage('fr')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
+                        <svg class="flag-svg" viewBox="0 0 3 2" aria-hidden="true">
+                            <rect width="1" height="2" fill="#0055A4"/>
+                            <rect x="1" width="1" height="2" fill="#FFF"/>
+                            <rect x="2" width="1" height="2" fill="#EF4135"/>
+                        </svg>
+                        <span>FR</span>
+                    </button>
                 </div>
             </div>
         </header>
 
-        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-6">
+        <section class="bg-white rounded-2xl shadow-sm p-6 sm:p-8 mb-6">
             <div class="flex items-center gap-3 pb-4 mb-6 border-b border-slate-100">
                 <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
                     <i class="fa-solid fa-building"></i>
@@ -119,7 +149,7 @@
         </section>
 
         <form id="traveler-form" class="space-y-6" novalidate>
-            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <section class="bg-white rounded-2xl shadow-sm p-6 sm:p-8">
                 <div class="flex items-center gap-3 pb-4 mb-6 border-b border-slate-100">
                     <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
                         <i class="fa-solid fa-passport"></i>
@@ -206,7 +236,7 @@
                 </div>
             </section>
 
-            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <section class="bg-white rounded-2xl shadow-sm p-6 sm:p-8">
                 <div class="flex items-center gap-3 pb-4 mb-6 border-b border-slate-100">
                     <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
                         <i class="fa-solid fa-passport"></i>
@@ -231,7 +261,7 @@
                 </div>
             </section>
 
-            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <section class="bg-white rounded-2xl shadow-sm p-6 sm:p-8">
                 <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
@@ -247,7 +277,7 @@
                 </div>
             </section>
 
-            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <section class="bg-white rounded-2xl shadow-sm p-6">
                 <label class="flex items-start gap-3 cursor-pointer">
                     <input type="checkbox" id="privacy_check" required class="mt-1 w-5 h-5 rounded border-slate-300 text-brand-600 focus:ring-brand-500">
                     <span class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="privacy">
@@ -413,8 +443,8 @@
             ["es", "en", "fr"].forEach(l => {
                 const b = document.getElementById("lang-" + l);
                 b.className = l === lang
-                    ? "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm"
-                    : "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900";
+                    ? "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm"
+                    : "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900";
             });
             document.querySelectorAll("[data-i18n]").forEach(el => {
                 const k = el.getAttribute("data-i18n");
