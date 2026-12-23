@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- BUILD: 2026-12-23-v18 -->
+<!-- BUILD: 2026-12-23-v19 -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="x-build-version" content="2026-12-23-v18">
+    <meta name="x-build-version" content="2026-12-23-v19">
     <title>Parte de Viajeros - Registro de Huéspedes</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -89,7 +89,7 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
     <div class="w-full max-w-4xl mx-auto px-4 py-6 sm:py-10 flex-grow">
-        <div class="text-right font-mono text-[11px] text-slate-500 mb-2">BUILD: 2026-12-23-v18</div>
+        <div class="text-right font-mono text-[11px] text-slate-500 mb-2">BUILD: 2026-12-23-v19</div>
 
         <header class="px-2 py-4 sm:py-6 mb-6">
             <div class="flex flex-col items-center text-center">
@@ -97,7 +97,7 @@
                     <i class="fa-solid fa-passport"></i>
                     <span data-i18n="badge">RD 933/2021 · Anexo Hoja-Registro</span>
                 </div>
-                <h1 class="text-2xl sm:text-3xl font-bold text-sky-600 tracking-tight" data-i18n="title">
+                <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight" data-i18n="title">
                     Parte de entrada de viajeros
                 </h1>
 
@@ -156,81 +156,102 @@
                     <h2 class="text-xl font-bold text-slate-900" data-i18n="sec_traveler">Datos del viajero</h2>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                    <div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+                    <div class="flex flex-col h-full">
                         <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_doc_num">Núm de documento de identidad *</label>
-                        <div class="relative">
+                        <div class="relative mt-auto">
                             <i class="fa-solid fa-passport text-sky-900/70 absolute left-3.5 top-3 text-sm"></i>
                             <input type="text" id="Numero_Documento" placeholder=" " required class="sky-field w-full pl-10 pr-3.5 py-2.5 rounded-xl text-sm uppercase">
                         </div>
+                        <p id="hint-doc" class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_doc_dni">8 números y 1 letra (ej. 12345678A)</p>
                     </div>
-                    <div>
+
+                    <div class="flex flex-col h-full">
                         <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_doc_type">Tipo de documento (1) *</label>
-                        <div class="relative">
+                        <div class="relative mt-auto">
                             <i class="fa-solid fa-id-card text-sky-900/70 absolute left-3.5 top-3 text-sm"></i>
-                            <select id="Tipo_Documento" required class="sky-field w-full pl-10 pr-3.5 py-2.5 rounded-xl text-sm">
+                            <select id="Tipo_Documento" required onchange="onDocTypeChange()" class="sky-field w-full pl-10 pr-3.5 py-2.5 rounded-xl text-sm">
                                 <option value="DNI" selected>DNI</option>
                                 <option value="PASAPORTE">PASAPORTE</option>
                                 <option value="NIE">NIE</option>
                             </select>
                         </div>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_issue_date">Fecha expedición *</label>
-                        <input type="date" id="Fecha_Expedicion_Documento" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm">
+                        <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
 
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_support">Nº soporte (DNI)</label>
-                        <div class="relative">
+                    <div class="flex flex-col h-full">
+                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_issue_date">Fecha expedición *</label>
+                        <input type="date" id="Fecha_Expedicion_Documento" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm mt-auto">
+                        <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
+                    </div>
+
+                    <div class="flex flex-col h-full">
+                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_support">Nº soporte DNI (solo españoles)</label>
+                        <div class="relative mt-auto">
                             <i class="fa-solid fa-passport text-sky-900/70 absolute left-3.5 top-3 text-sm"></i>
                             <input type="text" id="Numero_Soporte" placeholder=" " class="sky-field w-full pl-10 pr-3.5 py-2.5 rounded-xl text-sm uppercase">
                         </div>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_surname1">Primer apellido *</label>
-                        <input type="text" id="Primer_Apellido" placeholder=" " required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_surname2">Segundo apellido</label>
-                        <input type="text" id="Segundo_Apellido" placeholder=" " class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase">
+                        <p class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_support">Opcional; solo DNI español</p>
                     </div>
 
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_name">Nombre *</label>
-                        <input type="text" id="Nombre" placeholder=" " required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase">
+                    <div class="flex flex-col h-full">
+                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_surname1">Primer apellido *</label>
+                        <input type="text" id="Primer_Apellido" placeholder=" " required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase mt-auto">
+                        <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
-                    <div>
+
+                    <div class="flex flex-col h-full">
+                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_surname2">Segundo apellido</label>
+                        <input type="text" id="Segundo_Apellido" placeholder=" " class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase mt-auto">
+                        <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
+                    </div>
+
+                    <div class="flex flex-col h-full">
+                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_name">Nombre *</label>
+                        <input type="text" id="Nombre" placeholder=" " required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase mt-auto">
+                        <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
+                    </div>
+
+                    <div class="flex flex-col h-full">
                         <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_sex">Sexo (2) *</label>
-                        <select id="Sexo" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm">
+                        <select id="Sexo" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm mt-auto">
                             <option value="M">M</option>
                             <option value="F">F</option>
                         </select>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_dob">Fecha de nacimiento (3) *</label>
-                        <input type="date" id="Fecha_Nacimiento" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm">
+                        <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
 
-                    <div>
+                    <div class="flex flex-col h-full">
+                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_dob">Fecha de nacimiento (3) *</label>
+                        <input type="date" id="Fecha_Nacimiento" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm mt-auto">
+                        <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
+                    </div>
+
+                    <div class="flex flex-col h-full">
                         <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_nat">País de nacionalidad (4) *</label>
-                        <div class="relative">
+                        <div class="relative mt-auto">
                             <i class="fa-solid fa-passport text-sky-900/70 absolute left-3.5 top-3 text-sm"></i>
                             <input type="text" id="Nacionalidad" value="ESPAÑA" placeholder=" " required class="sky-field is-filled w-full pl-10 pr-3.5 py-2.5 rounded-xl text-sm uppercase">
                         </div>
-                    </div>
-                    <div class="sm:col-span-2">
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_address">Dirección habitual *</label>
-                        <input type="text" id="Direccion_Habitual" placeholder=" " required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase">
+                        <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
 
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_phone">Teléfono de contacto *</label>
-                        <input type="tel" id="Telefono" placeholder=" " required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm">
+                    <div class="sm:col-span-2 flex flex-col h-full">
+                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_address">Dirección habitual *</label>
+                        <input type="text" id="Direccion_Habitual" placeholder=" " required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase mt-auto">
+                        <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
-                    <div>
+
+                    <div class="flex flex-col h-full">
+                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_phone">Teléfono de contacto *</label>
+                        <input type="tel" id="Telefono" placeholder="+34 600123456" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm mt-auto">
+                        <p class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_phone">Con prefijo internacional (ej. +34...)</p>
+                    </div>
+
+                    <div class="flex flex-col h-full">
                         <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_checkin">Fecha de entrada (5) *</label>
-                        <input type="date" id="Fecha_Entrada" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm">
+                        <input type="date" id="Fecha_Entrada" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm mt-auto">
+                        <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
                 </div>
             </section>
@@ -327,7 +348,12 @@
                 lbl_doc_num: "Núm de documento de identidad *",
                 lbl_doc_type: "Tipo de documento (1) *",
                 lbl_issue_date: "Fecha expedición *",
-                lbl_support: "Nº soporte (DNI)",
+                lbl_support: "Nº soporte DNI (solo españoles)",
+                hint_support: "Opcional; solo DNI español",
+                hint_doc_dni: "8 números y 1 letra (ej. 12345678A)",
+                hint_doc_nie: "X/Y/Z + 7 números + letra (ej. X1234567L)",
+                hint_doc_pas: "6 a 15 caracteres alfanuméricos",
+                hint_phone: "Con prefijo internacional (ej. +34...)",
                 lbl_surname1: "Primer apellido *",
                 lbl_surname2: "Segundo apellido",
                 lbl_name: "Nombre *",
@@ -359,7 +385,12 @@
                 lbl_doc_num: "ID / Passport number *",
                 lbl_doc_type: "Document type (1) *",
                 lbl_issue_date: "Issue date *",
-                lbl_support: "Support number (DNI)",
+                lbl_support: "DNI support no. (Spanish only)",
+                hint_support: "Optional; Spanish DNI only",
+                hint_doc_dni: "8 digits + 1 letter (e.g. 12345678A)",
+                hint_doc_nie: "X/Y/Z + 7 digits + letter (e.g. X1234567L)",
+                hint_doc_pas: "6 to 15 alphanumeric characters",
+                hint_phone: "Include country code (e.g. +34...)",
                 lbl_surname1: "First surname *",
                 lbl_surname2: "Second surname",
                 lbl_name: "First name *",
@@ -391,7 +422,12 @@
                 lbl_doc_num: "Numéro de document *",
                 lbl_doc_type: "Type de document (1) *",
                 lbl_issue_date: "Date délivrance *",
-                lbl_support: "N° support (DNI)",
+                lbl_support: "N° support DNI (Espagnols)",
+                hint_support: "Optionnel ; DNI espagnol uniquement",
+                hint_doc_dni: "8 chiffres + 1 lettre (ex. 12345678A)",
+                hint_doc_nie: "X/Y/Z + 7 chiffres + lettre (ex. X1234567L)",
+                hint_doc_pas: "6 à 15 caractères alphanumériques",
+                hint_phone: "Avec indicatif pays (ex. +34...)",
                 lbl_surname1: "Premier nom *",
                 lbl_surname2: "Deuxième nom",
                 lbl_name: "Prénom *",
@@ -415,16 +451,67 @@
             }
         };
 
+        let currentLang = "es";
         let uploadedFiles = { front: null, back: null };
         let hasSignature = false, isDrawing = false, canvas, ctx;
 
         window.addEventListener("DOMContentLoaded", () => {
             document.getElementById("Fecha_Entrada").value = new Date().toISOString().slice(0, 10);
             initFilledStates();
+            onDocTypeChange();
             initSignaturePad();
             setupDropzone("front");
             setupDropzone("back");
         });
+
+        function onDocTypeChange() {
+            const tipo = document.getElementById("Tipo_Documento").value;
+            const hint = document.getElementById("hint-doc");
+            const support = document.getElementById("Numero_Soporte");
+
+            if (tipo === "DNI") {
+                hint.setAttribute("data-i18n", "hint_doc_dni");
+                hint.textContent = i18n[currentLang].hint_doc_dni;
+                support.disabled = false;
+                support.classList.remove("opacity-60");
+            } else if (tipo === "NIE") {
+                hint.setAttribute("data-i18n", "hint_doc_nie");
+                hint.textContent = i18n[currentLang].hint_doc_nie;
+                support.disabled = true;
+                support.value = "";
+                support.classList.remove("is-filled");
+                support.classList.add("opacity-60");
+            } else {
+                hint.setAttribute("data-i18n", "hint_doc_pas");
+                hint.textContent = i18n[currentLang].hint_doc_pas;
+                support.disabled = true;
+                support.value = "";
+                support.classList.remove("is-filled");
+                support.classList.add("opacity-60");
+            }
+        }
+
+        function isValidSpanishDoc(tipo, value) {
+            const letras = "TRWAGMYFPDXBNJZSQVHLCKE";
+            const clean = String(value || "").replace(/[^A-Z0-9]/gi, "").toUpperCase();
+            if (tipo === "DNI") {
+                const m = clean.match(/^(\d{8})([A-Z])$/);
+                if (!m) return false;
+                return letras[parseInt(m[1], 10) % 23] === m[2];
+            }
+            if (tipo === "NIE") {
+                const m = clean.match(/^([XYZ])(\d{7})([A-Z])$/);
+                if (!m) return false;
+                const prefix = m[1] === "X" ? "0" : (m[1] === "Y" ? "1" : "2");
+                return letras[parseInt(prefix + m[2], 10) % 23] === m[3];
+            }
+            return /^[A-Z0-9]{6,15}$/.test(clean);
+        }
+
+        function isValidPhone(value) {
+            const compact = String(value || "").replace(/[\s().-]/g, "");
+            return /^\+?\d{7,15}$/.test(compact);
+        }
 
         function initFilledStates() {
             const controls = document.querySelectorAll("input.sky-field, select.sky-field");
@@ -439,6 +526,7 @@
         }
 
         function setLanguage(lang) {
+            currentLang = lang;
             ["es", "en", "fr"].forEach(l => {
                 const b = document.getElementById("lang-" + l);
                 b.className = l === lang
@@ -449,6 +537,7 @@
                 const k = el.getAttribute("data-i18n");
                 if (i18n[lang][k]) el.textContent = i18n[lang][k];
             });
+            onDocTypeChange();
         }
 
         function showToast(msg, type = "info") {
@@ -554,6 +643,27 @@
         function validateForm() {
             const form = document.getElementById("traveler-form");
             if (!form.checkValidity()) { form.reportValidity(); return false; }
+
+            const tipo = document.getElementById("Tipo_Documento").value;
+            const docNum = document.getElementById("Numero_Documento").value.trim();
+            if (!isValidSpanishDoc(tipo, docNum)) {
+                const msg = tipo === "DNI"
+                    ? "El DNI debe tener 8 números y 1 letra válida (ej. 12345678A)."
+                    : tipo === "NIE"
+                        ? "El NIE debe tener X/Y/Z, 7 números y 1 letra válida."
+                        : "Revisa el número de pasaporte (6 a 15 caracteres).";
+                showToast(msg, "warning");
+                document.getElementById("Numero_Documento").focus();
+                return false;
+            }
+
+            const phone = document.getElementById("Telefono").value.trim();
+            if (!isValidPhone(phone)) {
+                showToast("Introduce un teléfono válido, preferiblemente con prefijo (ej. +34 600123456).", "warning");
+                document.getElementById("Telefono").focus();
+                return false;
+            }
+
             if (!hasSignature) { showToast("Falta la firma del viajero.", "warning"); return false; }
             return true;
         }
