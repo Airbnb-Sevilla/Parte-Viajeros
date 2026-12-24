@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<!-- BUILD: 2026-12-23-v28 -->
+<!-- BUILD: 2026-12-23-v28-official -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="x-build-version" content="2026-12-23-v28">
+    <meta name="x-build-version" content="2026-12-23-v28-official">
     <title>Parte de entrada de viajeros - Registro de Huéspedes</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script>
@@ -16,104 +16,133 @@
                 extend: {
                     fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
-                        brand: { 50: '#fff1f2', 100: '#ffe4e6', 500: '#f43f5e', 600: '#e11d48', 700: '#be123c' }
+                        brand: { 50: '#f1f5f9', 100: '#e2e8f0', 500: '#1e3a5f', 600: '#0f2942', 700: '#091b2c' }
                     }
                 }
             }
         }
     </script>
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #cce9fb; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #eef1f4;
+            color: #1e293b;
+        }
         #signature-pad { touch-action: none; cursor: crosshair; }
         @keyframes slideIn { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-        .toast-animate { animation: slideIn 0.3s ease-out forwards; }
+        .toast-animate { animation: slideIn 0.25s ease-out forwards; }
 
-        /* Celeste aún más pálido inactivo; contraste suave al enfocar y rellenar */
+        .official-card {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+        }
+
+        /* Campos sobrios con borde fino y contraste institucional */
         .sky-field {
-            background-color: #f0f9ff;
-            border: none !important;
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1 !important;
+            color: #0f172a;
             outline: none;
-            transition: background-color 0.18s ease, box-shadow 0.18s ease;
+            transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .sky-field:hover:not(:disabled) {
+            border-color: #94a3b8 !important;
         }
         .sky-field:focus {
-            background-color: #e0f2fe !important;
-            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+            background-color: #ffffff !important;
+            border-color: #0f2942 !important;
+            box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.1);
         }
         .sky-field.is-filled,
         .sky-field:not(:placeholder-shown)[type="text"],
         .sky-field:not(:placeholder-shown)[type="tel"] {
-            background-color: #cce9fb !important;
+            background-color: #f1f5f9 !important;
+            border-color: #94a3b8 !important;
         }
         .sky-field:-webkit-autofill,
         .sky-field:-webkit-autofill:focus {
-            -webkit-box-shadow: 0 0 0 1000px #cce9fb inset !important;
+            -webkit-box-shadow: 0 0 0 1000px #f1f5f9 inset !important;
             -webkit-text-fill-color: #0f172a !important;
         }
 
         .property-box {
-            background-color: #ffffff;
-            border: none !important;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0 !important;
         }
 
         .sky-dropzone {
-            background-color: #f0f9ff;
-            border: none !important;
-            transition: background-color 0.18s ease, box-shadow 0.18s ease;
+            background-color: #f8fafc;
+            border: 1px dashed #94a3b8 !important;
+            transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
         }
         .sky-dropzone:hover {
-            background-color: #e6f4fe;
+            background-color: #f1f5f9;
+            border-color: #0f2942 !important;
         }
         .sky-dropzone.is-filled,
         .drag-active {
-            background-color: #cce9fb !important;
-            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+            background-color: #eef2f6 !important;
+            border-style: solid !important;
+            border-color: #0f2942 !important;
+            box-shadow: 0 0 0 2px rgba(15, 41, 66, 0.08);
         }
 
         .sky-sig-box {
-            background-color: #f0f9ff;
-            border: none !important;
-            transition: background-color 0.18s ease;
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1 !important;
+            transition: background-color 0.16s ease, border-color 0.16s ease;
         }
         .sky-sig-box.is-filled {
-            background-color: #cce9fb !important;
+            background-color: #ffffff !important;
+            border-color: #64748b !important;
+        }
+        .sig-baseline {
+            position: absolute;
+            left: 28px;
+            right: 28px;
+            bottom: 34px;
+            height: 1px;
+            background-color: #cbd5e1;
+            pointer-events: none;
         }
 
         .flag-svg {
-            width: 18px;
-            height: 12px;
-            border-radius: 2px;
+            width: 16px;
+            height: 11px;
+            border-radius: 1px;
             flex-shrink: 0;
-            box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.2);
         }
         section.bg-white {
-    box-shadow: none !important;
-}
+            box-shadow: none !important;
+        }
     </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
     <div class="w-full max-w-4xl mx-auto px-4 py-6 sm:py-10 flex-grow">
-        <header class="px-2 py-4 sm:py-6 mb-6">
+        <header class="official-card rounded-sm border-t-4 border-t-[#0f2942] px-5 py-6 sm:px-8 sm:py-7 mb-6">
             <div class="flex flex-col items-center text-center">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100/80 text-sky-700 text-xs font-semibold mb-3">
-                    <i class="fa-solid fa-passport"></i>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-sm border border-slate-300 bg-slate-50 text-[#0f2942] text-[11px] font-semibold uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-landmark text-slate-600"></i>
                     <span data-i18n="badge">RD 933/2021 · Anexo Hoja-Registro</span>
                 </div>
-                <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight" data-i18n="title">
+                <h1 class="text-2xl sm:text-3xl font-bold text-[#0f2942] tracking-tight" data-i18n="title">
                     Parte de entrada de viajeros
                 </h1>
-                <p class="text-xs sm:text-sm font-normal text-slate-500 mt-1 tracking-wide">
+                <p class="text-xs sm:text-sm font-mono text-slate-600 mt-1.5 tracking-wider">
                     VFT/SE/000880
                 </p>
 
-                <div class="flex flex-wrap items-center justify-center bg-white/80 p-1 rounded-xl mt-4 gap-0.5">
-                    <button type="button" id="lang-es" onclick="setLanguage('es')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm">
+                <div class="flex flex-wrap items-center justify-center bg-slate-100 border border-slate-200 p-1 rounded-sm mt-5 gap-1">
+                    <button type="button" id="lang-es" onclick="setLanguage('es')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-semibold transition-all bg-[#0f2942] text-white">
                         <svg class="flag-svg" viewBox="0 0 3 2" aria-hidden="true">
                             <rect width="3" height="2" fill="#AA151B"/>
                             <rect y="0.5" width="3" height="1" fill="#F1BF00"/>
                         </svg>
                         <span>ES</span>
                     </button>
-                    <button type="button" id="lang-en" onclick="setLanguage('en')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
+                    <button type="button" id="lang-en" onclick="setLanguage('en')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-semibold transition-all text-slate-700 hover:bg-white hover:text-[#0f2942]">
                         <svg class="flag-svg" viewBox="0 0 60 30" aria-hidden="true">
                             <rect width="60" height="30" fill="#012169"/>
                             <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFF" stroke-width="6"/>
@@ -123,7 +152,7 @@
                         </svg>
                         <span>EN</span>
                     </button>
-                    <button type="button" id="lang-fr" onclick="setLanguage('fr')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
+                    <button type="button" id="lang-fr" onclick="setLanguage('fr')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-semibold transition-all text-slate-700 hover:bg-white hover:text-[#0f2942]">
                         <svg class="flag-svg" viewBox="0 0 3 2" aria-hidden="true">
                             <rect width="1" height="2" fill="#0055A4"/>
                             <rect x="1" width="1" height="2" fill="#FFF"/>
@@ -131,7 +160,7 @@
                         </svg>
                         <span>FR</span>
                     </button>
-                    <button type="button" id="lang-de" onclick="setLanguage('de')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
+                    <button type="button" id="lang-de" onclick="setLanguage('de')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-semibold transition-all text-slate-700 hover:bg-white hover:text-[#0f2942]">
                         <svg class="flag-svg" viewBox="0 0 5 3" aria-hidden="true">
                             <rect width="5" height="1" fill="#000000"/>
                             <rect y="1" width="5" height="1" fill="#DD0000"/>
@@ -139,7 +168,7 @@
                         </svg>
                         <span>DE</span>
                     </button>
-                    <button type="button" id="lang-nl" onclick="setLanguage('nl')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
+                    <button type="button" id="lang-nl" onclick="setLanguage('nl')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-semibold transition-all text-slate-700 hover:bg-white hover:text-[#0f2942]">
                         <svg class="flag-svg" viewBox="0 0 3 2" aria-hidden="true">
                             <rect width="3" height="0.67" fill="#AE1C28"/>
                             <rect y="0.67" width="3" height="0.67" fill="#FFFFFF"/>
@@ -151,78 +180,78 @@
             </div>
         </header>
 
-        <section class="bg-white rounded-2xl shadow-sm p-6 sm:p-8 mb-6">
-            <div class="flex items-center gap-3 pb-4 mb-6 border-b border-slate-100">
-                <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                    <i class="fa-solid fa-building"></i>
+        <section class="official-card bg-white rounded-sm p-6 sm:p-7 mb-6">
+            <div class="flex items-center gap-3 pb-3.5 mb-5 border-b border-slate-300">
+                <div class="w-8 h-8 rounded-sm border border-slate-300 bg-slate-100 text-[#0f2942] flex items-center justify-center">
+                    <i class="fa-solid fa-building-columns text-sm"></i>
                 </div>
-                <h2 class="text-xl font-bold text-slate-900" data-i18n="sec_property">Datos de la Propiedad</h2>
+                <h2 class="text-base sm:text-lg font-bold text-[#0f2942] uppercase tracking-wide" data-i18n="sec_property">Datos de la Propiedad</h2>
             </div>
 
-            <div class="property-box rounded-xl grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 items-center">
+            <div class="property-box rounded-sm p-4 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 items-center">
                 <div class="md:col-span-5">
-                    <div class="w-full h-48 sm:h-52 rounded-xl overflow-hidden bg-sky-50">
+                    <div class="w-full h-48 sm:h-52 rounded-sm overflow-hidden border border-slate-300 bg-slate-100">
                         <img
                             src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6Mjg4OTAw/original/30a107a9-df11-4000-b9f4-2f98107cb7aa.png?im_w=960"
                             alt="CALLE GALICIA, 8"
                             class="w-full h-full object-cover"
                             loading="lazy"
-                            onerror="this.closest('div').innerHTML='<div class=\'w-full h-full flex items-center justify-center text-sky-800/60 text-xs\'>Imagen no disponible</div>'"
+                            onerror="this.closest('div').innerHTML='<div class=\'w-full h-full flex items-center justify-center text-slate-600 text-xs\'>Imagen no disponible</div>'"
                         >
                     </div>
                 </div>
 
-                <div class="md:col-span-7 text-sm sm:text-base text-slate-700 space-y-3">
-                    <div><strong class="text-slate-900">NIF:</strong> 28906787L</div>
-                    <div><strong class="text-slate-900" data-i18n="lbl_est">Establecimiento:</strong> CALLE GALICIA, 8</div>
-                    <div><strong class="text-slate-900" data-i18n="lbl_muni_prov">Municipio / Provincia:</strong> SEVILLA / SEVILLA</div>
-                    <div class="break-all"><strong class="text-slate-900">NRA:</strong> ESFCTU0000410320000049830000000000000000VFT/SE/000880</div>
+                <div class="md:col-span-7 text-sm text-slate-700 divide-y divide-slate-200">
+                    <div class="py-2.5"><strong class="text-[#0f2942] font-semibold">NIF:</strong> <span class="font-mono text-slate-900">28906787L</span></div>
+                    <div class="py-2.5"><strong class="text-[#0f2942] font-semibold" data-i18n="lbl_est">Establecimiento:</strong> <span class="text-slate-900">CALLE GALICIA, 8</span></div>
+                    <div class="py-2.5"><strong class="text-[#0f2942] font-semibold" data-i18n="lbl_muni_prov">Municipio / Provincia:</strong> <span class="text-slate-900">SEVILLA / SEVILLA</span></div>
+                    <div class="py-2.5 break-all"><strong class="text-[#0f2942] font-semibold">NRA:</strong> <span class="font-mono text-xs text-slate-900">ESFCTU0000410320000049830000000000000000VFT/SE/000880</span></div>
                 </div>
             </div>
         </section>
 
         <form id="traveler-form" class="space-y-6" novalidate>
-            <section class="bg-white rounded-2xl shadow-sm p-6 sm:p-8">
-                <div class="flex items-center gap-3 pb-4 mb-6 border-b border-slate-100">
-                    <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
-                        <i class="fa-solid fa-passport"></i>
+            <section class="official-card bg-white rounded-sm p-6 sm:p-7">
+                <div class="flex items-center gap-3 pb-3.5 mb-5 border-b border-slate-300">
+                    <div class="w-8 h-8 rounded-sm border border-slate-300 bg-slate-100 text-[#0f2942] flex items-center justify-center">
+                        <i class="fa-solid fa-id-card text-sm"></i>
                     </div>
-                    <h2 class="text-xl font-bold text-slate-900" data-i18n="sec_traveler">Datos del viajero</h2>
+                    <h2 class="text-base sm:text-lg font-bold text-[#0f2942] uppercase tracking-wide" data-i18n="sec_traveler">Datos del viajero</h2>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_name">Nombre *</label>
-                        <input type="text" id="Nombre" placeholder=" " required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase mt-auto">
+                        <label class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5" data-i18n="lbl_name">Nombre *</label>
+                        <input type="text" id="Nombre" placeholder=" " required class="sky-field w-full px-3.5 py-2.5 rounded-sm text-sm uppercase mt-auto">
                         <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_surname1">Primer apellido *</label>
-                        <input type="text" id="Primer_Apellido" placeholder=" " required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase mt-auto">
+                        <label class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5" data-i18n="lbl_surname1">Primer apellido *</label>
+                        <input type="text" id="Primer_Apellido" placeholder=" " required class="sky-field w-full px-3.5 py-2.5 rounded-sm text-sm uppercase mt-auto">
                         <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label id="lbl-surname2" class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_surname2">Segundo apellido *</label>
-                        <input type="text" id="Segundo_Apellido" placeholder=" " required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase mt-auto">
+                        <label id="lbl-surname2" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5" data-i18n="lbl_surname2">Segundo apellido *</label>
+                        <input type="text" id="Segundo_Apellido" placeholder=" " required class="sky-field w-full px-3.5 py-2.5 rounded-sm text-sm uppercase mt-auto">
                         <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_doc_num">Núm de documento de identidad *</label>
+                        <label class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5" data-i18n="lbl_doc_num">Núm de documento de identidad *</label>
                         <div class="relative mt-auto">
-                            <i class="fa-solid fa-passport text-sky-900/70 absolute left-3.5 top-3 text-sm"></i>
-                            <input type="text" id="Numero_Documento" placeholder=" " required class="sky-field w-full pl-10 pr-3.5 py-2.5 rounded-xl text-sm uppercase">
+                            <i class="fa-solid fa-passport text-slate-500 absolute left-3.5 top-3 text-sm"></i>
+                            <input type="text" id="Numero_Documento" placeholder=" " required class="sky-field w-full pl-10 pr-3.5 py-2.5 rounded-sm text-sm uppercase">
                         </div>
                         <p id="hint-doc" class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_doc_dni">8 números y 1 letra (ej. 12345678A)</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_doc_type">Tipo de documento (1) *</label>
+                        <label class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5" data-i18n="lbl_doc_type">Tipo de documento (1) *</label>
                         <div class="relative mt-auto">
-                            <i class="fa-solid fa-id-card text-sky-900/70 absolute left-3.5 top-3 text-sm"></i>
-                            <select id="Tipo_Documento" required onchange="onDocTypeChange()" class="sky-field w-full pl-10 pr-3.5 py-2.5 rounded-xl text-sm">
+                            <i class="fa-solid fa-id-card text-slate-500 absolute left-3.5 top-3 text-sm"></i>
+                            <select id="Tipo_Documento" required onchange="onDocTypeChange()" class="sky-field w-full pl-10 pr-3.5 py-2.5 rounded-sm text-sm">
                                 <option value="DNI" selected>DNI</option>
                                 <option value="PASAPORTE">PASAPORTE</option>
                                 <option value="NIE">NIE</option>
@@ -232,23 +261,23 @@
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_issue_date">Fecha expedición *</label>
-                        <input type="date" id="Fecha_Expedicion_Documento" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm mt-auto">
+                        <label class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5" data-i18n="lbl_issue_date">Fecha expedición *</label>
+                        <input type="date" id="Fecha_Expedicion_Documento" required class="sky-field w-full px-3.5 py-2.5 rounded-sm text-sm mt-auto">
                         <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_support">Nº soporte DNI (solo españoles)</label>
+                        <label class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5" data-i18n="lbl_support">Nº soporte DNI (solo españoles)</label>
                         <div class="relative mt-auto">
-                            <i class="fa-solid fa-passport text-sky-900/70 absolute left-3.5 top-3 text-sm"></i>
-                            <input type="text" id="Numero_Soporte" placeholder=" " class="sky-field w-full pl-10 pr-3.5 py-2.5 rounded-xl text-sm uppercase">
+                            <i class="fa-solid fa-passport text-slate-500 absolute left-3.5 top-3 text-sm"></i>
+                            <input type="text" id="Numero_Soporte" placeholder=" " class="sky-field w-full pl-10 pr-3.5 py-2.5 rounded-sm text-sm uppercase">
                         </div>
                         <p class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_support">Opcional; solo DNI español</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_sex">Sexo (2) *</label>
-                        <select id="Sexo" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm mt-auto">
+                        <label class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5" data-i18n="lbl_sex">Sexo (2) *</label>
+                        <select id="Sexo" required class="sky-field w-full px-3.5 py-2.5 rounded-sm text-sm mt-auto">
                             <option value="M" data-i18n="sex_m">M (Masculino)</option>
                             <option value="F" data-i18n="sex_f">F (Femenino)</option>
                         </select>
@@ -256,102 +285,103 @@
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_dob">Fecha de nacimiento (3) *</label>
-                        <input type="date" id="Fecha_Nacimiento" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm mt-auto">
+                        <label class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5" data-i18n="lbl_dob">Fecha de nacimiento (3) *</label>
+                        <input type="date" id="Fecha_Nacimiento" required class="sky-field w-full px-3.5 py-2.5 rounded-sm text-sm mt-auto">
                         <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_nat">País de nacionalidad (4) *</label>
+                        <label class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5" data-i18n="lbl_nat">País de nacionalidad (4) *</label>
                         <div class="relative mt-auto">
-                            <i class="fa-solid fa-passport text-sky-900/70 absolute left-3.5 top-3 text-sm"></i>
-                            <input type="text" id="Nacionalidad" value="ESPAÑA" placeholder=" " required oninput="onNationalityInput()" class="sky-field is-filled w-full pl-10 pr-3.5 py-2.5 rounded-xl text-sm uppercase">
+                            <i class="fa-solid fa-earth-europe text-slate-500 absolute left-3.5 top-3 text-sm"></i>
+                            <input type="text" id="Nacionalidad" value="ESPAÑA" placeholder=" " required oninput="onNationalityInput()" class="sky-field is-filled w-full pl-10 pr-3.5 py-2.5 rounded-sm text-sm uppercase">
                         </div>
                         <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
 
                     <div class="sm:col-span-2 flex flex-col h-full">
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_street">Calle y número *</label>
-                        <input type="text" id="Direccion_Calle" placeholder="C/ EJEMPLO, 12, 3ºB" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase mt-auto">
+                        <label class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5" data-i18n="lbl_street">Calle y número *</label>
+                        <input type="text" id="Direccion_Calle" placeholder="C/ EJEMPLO, 12, 3ºB" required class="sky-field w-full px-3.5 py-2.5 rounded-sm text-sm uppercase mt-auto">
                         <p id="hint-street" class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_street">Vía, número, portal o piso</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_cp">Código postal *</label>
-                        <input type="text" id="Direccion_CP" placeholder="41001" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase mt-auto">
+                        <label class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5" data-i18n="lbl_cp">Código postal *</label>
+                        <input type="text" id="Direccion_CP" placeholder="41001" required class="sky-field w-full px-3.5 py-2.5 rounded-sm text-sm uppercase mt-auto">
                         <p id="hint-cp" class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_cp">Ej. 41001</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_city">Ciudad / Municipio *</label>
-                        <input type="text" id="Direccion_Ciudad" placeholder="SEVILLA" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase mt-auto">
+                        <label class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5" data-i18n="lbl_city">Ciudad / Municipio *</label>
+                        <input type="text" id="Direccion_Ciudad" placeholder="SEVILLA" required class="sky-field w-full px-3.5 py-2.5 rounded-sm text-sm uppercase mt-auto">
                         <p id="hint-city" class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_city">Localidad del domicilio</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_region">Provincia / País *</label>
-                        <input type="text" id="Direccion_Provincia" placeholder="SEVILLA, ESPAÑA" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase mt-auto">
+                        <label class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5" data-i18n="lbl_region">Provincia / País *</label>
+                        <input type="text" id="Direccion_Provincia" placeholder="SEVILLA, ESPAÑA" required class="sky-field w-full px-3.5 py-2.5 rounded-sm text-sm uppercase mt-auto">
                         <p id="hint-region" class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_region">Provincia y país si es extranjero</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_phone">Teléfono de contacto *</label>
-                        <input type="tel" id="Telefono" placeholder="+34 600123456" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm mt-auto">
+                        <label class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5" data-i18n="lbl_phone">Teléfono de contacto *</label>
+                        <input type="tel" id="Telefono" placeholder="+34 600123456" required class="sky-field w-full px-3.5 py-2.5 rounded-sm text-sm mt-auto">
                         <p id="hint-phone" class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_phone">Con prefijo internacional (ej. +34...)</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="lbl_checkin">Fecha de entrada (5) *</label>
-                        <input type="date" id="Fecha_Entrada" required class="sky-field w-full px-3.5 py-2.5 rounded-xl text-sm mt-auto">
+                        <label class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5" data-i18n="lbl_checkin">Fecha de entrada (5) *</label>
+                        <input type="date" id="Fecha_Entrada" required class="sky-field w-full px-3.5 py-2.5 rounded-sm text-sm mt-auto">
                         <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
                 </div>
             </section>
 
-            <section class="bg-white rounded-2xl shadow-sm p-6 sm:p-8">
-                <div class="flex items-center gap-3 pb-4 mb-6 border-b border-slate-100">
-                    <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                        <i class="fa-solid fa-passport"></i>
+            <section class="official-card bg-white rounded-sm p-6 sm:p-7">
+                <div class="flex items-center gap-3 pb-3.5 mb-5 border-b border-slate-300">
+                    <div class="w-8 h-8 rounded-sm border border-slate-300 bg-slate-100 text-[#0f2942] flex items-center justify-center">
+                        <i class="fa-solid fa-folder-open text-sm"></i>
                     </div>
-                    <h2 class="text-xl font-bold text-slate-900" data-i18n="sec_docs">Documentos de identificación</h2>
+                    <h2 class="text-base sm:text-lg font-bold text-[#0f2942] uppercase tracking-wide" data-i18n="sec_docs">Documentos de identificación</h2>
                 </div>
                 <div id="docs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div id="wrapper-front">
-                        <div id="dropzone-front" onclick="document.getElementById('file-front').click()" class="sky-dropzone rounded-2xl p-5 text-center cursor-pointer">
+                        <div id="dropzone-front" onclick="document.getElementById('file-front').click()" class="sky-dropzone rounded-sm p-5 text-center cursor-pointer">
                             <input type="file" id="file-front" accept="image/*" class="hidden" onchange="handleFileSelect(event, 'front')">
-                            <i class="fa-solid fa-passport text-2xl text-sky-800 mb-2"></i>
+                            <i class="fa-solid fa-file-lines text-2xl text-[#0f2942] mb-2"></i>
                             <p id="label-front" class="text-sm font-medium text-slate-700" data-i18n="doc_front">Anverso / Página de pasaporte</p>
                         </div>
                     </div>
                     <div id="wrapper-back">
-                        <div id="dropzone-back" onclick="document.getElementById('file-back').click()" class="sky-dropzone rounded-2xl p-5 text-center cursor-pointer">
+                        <div id="dropzone-back" onclick="document.getElementById('file-back').click()" class="sky-dropzone rounded-sm p-5 text-center cursor-pointer">
                             <input type="file" id="file-back" accept="image/*" class="hidden" onchange="handleFileSelect(event, 'back')">
-                            <i class="fa-solid fa-passport text-2xl text-sky-800 mb-2"></i>
+                            <i class="fa-solid fa-file-lines text-2xl text-[#0f2942] mb-2"></i>
                             <p id="label-back" class="text-sm font-medium text-slate-700" data-i18n="doc_back">Reverso del documento</p>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <section class="bg-white rounded-2xl shadow-sm p-6 sm:p-8">
-                <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+            <section class="official-card bg-white rounded-sm p-6 sm:p-7">
+                <div class="flex items-center justify-between gap-3 pb-3.5 mb-5 border-b border-slate-300">
                     <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                            <i class="fa-solid fa-signature"></i>
+                        <div class="w-8 h-8 rounded-sm border border-slate-300 bg-slate-100 text-[#0f2942] flex items-center justify-center">
+                            <i class="fa-solid fa-file-signature text-sm"></i>
                         </div>
-                        <h2 class="text-xl font-bold text-slate-900" data-i18n="sec_sig">Firma del viajero</h2>
+                        <h2 class="text-base sm:text-lg font-bold text-[#0f2942] uppercase tracking-wide" data-i18n="sec_sig">Firma del viajero</h2>
                     </div>
-                    <button type="button" onclick="clearSignature()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition" data-i18n="btn_clear">Borrar firma</button>
+                    <button type="button" onclick="clearSignature()" class="px-3.5 py-2 rounded-sm border border-slate-300 bg-slate-50 text-slate-700 text-xs font-semibold uppercase tracking-wide hover:bg-slate-200 transition" data-i18n="btn_clear">Borrar firma</button>
                 </div>
-                <div id="sig-box" class="sky-sig-box relative w-full h-48 rounded-2xl overflow-hidden">
+                <div id="sig-box" class="sky-sig-box relative w-full h-48 rounded-sm overflow-hidden">
                     <canvas id="signature-pad" class="w-full h-full block"></canvas>
-                    <div id="sig-placeholder" class="pointer-events-none absolute inset-0 flex items-center justify-center text-sky-900/50 text-sm select-none" data-i18n="sig_placeholder">Firme aquí...</div>
+                    <div class="sig-baseline"></div>
+                    <div id="sig-placeholder" class="pointer-events-none absolute inset-0 flex items-center justify-center text-slate-500 text-sm select-none" data-i18n="sig_placeholder">Firme aquí...</div>
                 </div>
             </section>
 
-            <section class="bg-white rounded-2xl shadow-sm p-6">
+            <section class="official-card bg-white rounded-sm p-5 sm:p-6">
                 <label class="flex items-start gap-3 cursor-pointer">
-                    <input type="checkbox" id="privacy_check" required class="mt-1 w-5 h-5 rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+                    <input type="checkbox" id="privacy_check" required class="mt-1 w-4 h-4 rounded-sm border-slate-400 text-[#0f2942] focus:ring-[#0f2942]">
                     <span class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="privacy">
                         La recogida y tratamiento de datos se realizará de acuerdo con el Reglamento (UE) 2016/679 (RGPD), la Ley Orgánica 3/2018 (LOPDGDD), el Real Decreto 933/2021 y al amparo de lo dispuesto en la Ley Orgánica 4/2015 de Protección de la Seguridad Ciudadana.
                     </span>
@@ -359,19 +389,19 @@
             </section>
 
             <div class="flex flex-col sm:flex-row gap-4">
-                <button type="button" id="btn-pdf-only" onclick="downloadPDFOnly()" class="flex-1 flex flex-col items-center justify-center gap-0.5 px-6 py-3.5 rounded-2xl bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-60 disabled:cursor-not-allowed transition">
-                    <span class="inline-flex items-center gap-2 font-semibold text-sm sm:text-base">
+                <button type="button" id="btn-pdf-only" onclick="downloadPDFOnly()" class="flex-1 flex flex-col items-center justify-center gap-0.5 px-6 py-3.5 rounded-sm bg-slate-800 text-white border border-slate-900 hover:bg-slate-900 disabled:opacity-60 disabled:cursor-not-allowed transition">
+                    <span class="inline-flex items-center gap-2 font-semibold text-sm uppercase tracking-wide">
                         <i class="fa-solid fa-file-arrow-down"></i>
                         <span data-i18n="btn_pdf">Descargar PDF</span>
                     </span>
                     <span class="text-[11px] font-normal text-slate-300" data-i18n="btn_pdf_sub">para el huésped</span>
                 </button>
-                <button type="button" id="btn-send" onclick="submitReport()" class="flex-1 flex flex-col items-center justify-center gap-0.5 px-6 py-3.5 rounded-2xl bg-brand-600 text-white shadow-md shadow-brand-500/20 hover:bg-brand-700 disabled:opacity-75 disabled:cursor-not-allowed transition">
-                    <span id="btn-send-main" class="inline-flex items-center gap-2 font-semibold text-sm sm:text-base">
+                <button type="button" id="btn-send" onclick="submitReport()" class="flex-1 flex flex-col items-center justify-center gap-0.5 px-6 py-3.5 rounded-sm bg-[#0f2942] text-white border border-[#091b2c] hover:bg-[#163a5c] disabled:opacity-75 disabled:cursor-not-allowed transition">
+                    <span id="btn-send-main" class="inline-flex items-center gap-2 font-semibold text-sm uppercase tracking-wide">
                         <i id="btn-send-icon" class="fa-solid fa-paper-plane"></i>
                         <span id="btn-send-label" data-i18n="btn_send">Enviar parte</span>
                     </span>
-                    <span id="btn-send-sub" class="text-[11px] font-normal text-rose-100" data-i18n="btn_send_sub">al propietario</span>
+                    <span id="btn-send-sub" class="text-[11px] font-normal text-slate-200" data-i18n="btn_send_sub">al propietario</span>
                 </button>
             </div>
         </form>
@@ -874,8 +904,8 @@
             ["es", "en", "fr", "de", "nl"].forEach(l => {
                 const b = document.getElementById("lang-" + l);
                 b.className = l === lang
-                    ? "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm"
-                    : "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900";
+                    ? "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-semibold transition-all bg-[#0f2942] text-white"
+                    : "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-semibold transition-all text-slate-700 hover:bg-white hover:text-[#0f2942]";
             });
             document.querySelectorAll("[data-i18n]").forEach(el => {
                 const k = el.getAttribute("data-i18n");
@@ -914,9 +944,9 @@
 
         function showToast(msg, type = "info") {
             const c = document.getElementById("toast-container");
-            const colors = { success: "bg-emerald-600 text-white", error: "bg-rose-600 text-white", warning: "bg-amber-500 text-white", info: "bg-slate-800 text-white" };
+            const colors = { success: "bg-emerald-800 text-white", error: "bg-red-900 text-white", warning: "bg-amber-800 text-white", info: "bg-[#0f2942] text-white" };
             const el = document.createElement("div");
-            el.className = `toast-animate pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium ${colors[type] || colors.info}`;
+            el.className = `toast-animate pointer-events-auto px-4 py-3 rounded-sm shadow-lg text-sm font-medium ${colors[type] || colors.info}`;
             el.textContent = msg;
             c.appendChild(el);
             setTimeout(() => el.remove(), 4000);
@@ -932,9 +962,9 @@
                 canvas.width = Math.max(1, Math.round(r.width * ratio));
                 canvas.height = Math.max(1, Math.round(r.height * ratio));
                 ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-                ctx.lineWidth = 2.5;
+                ctx.lineWidth = 2.2;
                 ctx.lineCap = "round";
-                ctx.strokeStyle = "#0f172a";
+                ctx.strokeStyle = "#0f2942";
                 if (snap) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, r.width, r.height); img.src = snap; }
             };
             resize();
