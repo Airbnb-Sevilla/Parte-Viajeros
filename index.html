@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<!-- BUILD: 2026-12-24-v30-coral -->
+<!-- BUILD: 2026-12-24-v31-coral -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="x-build-version" content="2026-12-24-v30-coral">
+    <meta name="x-build-version" content="2026-12-24-v31-coral">
     <title>Parte de entrada de viajeros - Registro de Huéspedes</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    fontFamily: { sans: ['Inter', 'Noto Sans SC', 'sans-serif'] },
                     colors: {
                         brand: { 50: '#fff5f5', 100: '#ffe3e3', 500: '#ff5a5f', 600: '#f45050', 700: '#e03e3e' }
                     }
@@ -24,7 +24,7 @@
     </script>
     <style>
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
             background-color: #ffffff;
             color: #222222;
         }
@@ -106,17 +106,17 @@
             box-shadow: none !important;
         }
         .sky-field {
-    height: 44px;
-    box-sizing: border-box;
-}
+            height: 44px;
+            box-sizing: border-box;
+        }
 
-select.sky-field {
-    line-height: normal;
-}
+        select.sky-field {
+            line-height: normal;
+        }
 
-input[type="date"].sky-field {
-    line-height: normal;
-}
+        input[type="date"].sky-field {
+            line-height: normal;
+        }
     </style>
 </head>
 <body class="text-[#222222] antialiased min-h-screen flex flex-col bg-white">
@@ -134,6 +134,8 @@ input[type="date"].sky-field {
                     <option value="fr">Français (FR)</option>
                     <option value="de">Deutsch (DE)</option>
                     <option value="nl">Nederlands (NL)</option>
+                    <option value="pt">Português (PT)</option>
+                    <option value="zh">简体中文 (ZH)</option>
                 </select>
                 <i class="fa-solid fa-chevron-down text-[11px] text-slate-500 pointer-events-none absolute right-2"></i>
             </div>
@@ -146,9 +148,10 @@ input[type="date"].sky-field {
                 </h1>
                 <p class="text-xs sm:text-sm font-normal text-[#ff7b7f] mt-2 tracking-wide" data-i18n="badge">
                     RD 933/2021 · Anexo Hoja-Registro
-<p class="text-[19px] sm:text-[22px] font-normal text-[#ff7b7f] mt-5 mb-6 tracking-wider">
-    VFT/SE/000880
-</p>
+                </p>
+                <p class="text-[19px] sm:text-[22px] font-normal text-[#ff7b7f] mt-5 mb-6 tracking-wider">
+                    VFT/SE/000880
+                </p>
             </div>
         </header>
 
@@ -435,6 +438,32 @@ input[type="date"].sky-field {
                 regionHint: "Provincie en land",
                 phonePh: "+31 6 12345678",
                 phoneHint: "Met landcode (bijv. +31...)"
+            },
+            pt: {
+                nationality: "PORTUGAL",
+                streetPh: "RUA AUGUSTA, 120, 2º",
+                streetHint: "Rua, número, andar ou fração",
+                cpPh: "1100-048",
+                cpHint: "Código postal (ex. 1100-048)",
+                cityPh: "LISBOA",
+                cityHint: "Localidade de residência",
+                regionPh: "LISBOA, PORTUGAL",
+                regionHint: "Distrito/estado e país",
+                phonePh: "+351 912 345 678",
+                phoneHint: "Com indicativo internacional (ex. +351...)"
+            },
+            zh: {
+                nationality: "CHINA",
+                streetPh: "建国门外大街1号",
+                streetHint: "街道、门牌号、楼层或房号",
+                cpPh: "100004",
+                cpHint: "邮政编码（如 100004）",
+                cityPh: "北京",
+                cityHint: "居住城市",
+                regionPh: "北京, 中国",
+                regionHint: "省份/州及国家",
+                phonePh: "+86 138 0013 8000",
+                phoneHint: "请含国际区号（如 +86...）"
             }
         };
 
@@ -728,6 +757,122 @@ input[type="date"].sky-field {
                 err_sig: "De handtekening van de reiziger ontbreekt.",
                 pdf_ok: "PDF gedownload.",
                 send_ok: "Aangifte succesvol verzonden."
+            },
+            pt: {
+                page_title: "Boletim de alojamento - Registo de Hóspedes",
+                lbl_lang: "Escolher idioma",
+                badge: "RD 933/2021 · Anexo Hoja-Registro",
+                title: "Boletim de alojamento",
+                sec_property: "Dados da propriedade",
+                lbl_muni_prov: "Município / Província:",
+                lbl_est: "Estabelecimento:",
+                sec_traveler: "Dados do hóspede",
+                lbl_doc_num: "Número de documento *",
+                lbl_doc_type: "Tipo de documento (1) *",
+                lbl_issue_date: "Data de emissão *",
+                lbl_support: "Nº suporte DNI (apenas espanhóis)",
+                hint_support: "Opcional; apenas DNI espanhol",
+                hint_doc_dni: "8 dígitos + 1 letra (ex. 12345678A)",
+                hint_doc_nie: "X/Y/Z + 7 dígitos + letra (ex. X1234567L)",
+                hint_doc_pas: "6 a 15 caracteres alfanuméricos",
+                lbl_surname1_clean: "Primeiro apelido",
+                lbl_surname2: "Segundo apelido *",
+                lbl_surname2_opt: "Segundo apelido",
+                lbl_name_clean: "Nome",
+                lbl_sex: "Sexo (2) *",
+                sex_m: "M (Masculino)",
+                sex_f: "F (Feminino)",
+                lbl_dob: "Data de nascimento (3) *",
+                lbl_nat: "Nacionalidade (4) *",
+                lbl_street: "Rua e número *",
+                lbl_cp: "Código postal *",
+                lbl_city: "Cidade / Município *",
+                lbl_region: "Província / País *",
+                lbl_phone: "Telefone de contacto *",
+                lbl_checkin: "Data de entrada (5) *",
+                sec_docs: "Documentos de identificação",
+                doc_front: "Frente / Página do passaporte *",
+                doc_back: "Verso do documento *",
+                doc_notice_summary: "Por que solicitamos estes documentos?",
+                doc_notice_body: "Em cumprimento do Real Decreto 933/2021 e da Lei Orgânica 4/2015 de Proteção da Segurança Cidadã, os alojamentos turísticos estão sujeitos às mesmas obrigações de registo e verificação documental que os hotéis, seja a gestão particular ou através de plataformas. As cópias ou fotografias dos documentos são solicitadas exclusivamente para verificar os dados declarados e serão eliminadas após essa verificação, sem conservação para outros fins nem por tempo indeterminado, nos termos do RGPD (UE) 2016/679 e da Lei Orgânica 3/2018 (LOPDGDD). Se preferir, pode enviá-las por WhatsApp em modo de visualização única.",
+                sec_sig: "Assinatura do hóspede",
+                btn_clear: "Limpar assinatura",
+                sig_placeholder: "Assine aqui...",
+                privacy: "A recolha e o tratamento de dados cumprem o RGPD (UE) 2016/679, a LOPDGDD 3/2018, o Real Decreto 933/2021 e a Lei Orgânica 4/2015.",
+                btn_pdf: "Descarregar PDF",
+                btn_pdf_sub: "para o hóspede",
+                btn_send: "Enviar registo",
+                btn_sending: "A enviar...",
+                btn_sending_sub: "pode demorar alguns segundos",
+                btn_send_sub: "ao proprietário",
+                err_surname2_es: "O segundo apelido é obrigatório para viajantes espanhóis.",
+                err_dni: "O DNI deve ter 8 dígitos e 1 letra válida (ex. 12345678A).",
+                err_nie: "O NIE deve ter X/Y/Z, 7 dígitos e 1 letra válida.",
+                err_pas: "Verifique o número de passaporte (6 a 15 caracteres).",
+                err_phone: "Introduza um telefone válido, de preferência com indicativo (ex. +34 600123456).",
+                err_doc_front: "Deve anexar a frente ou a página do passaporte.",
+                err_doc_back: "Deve anexar o verso do documento.",
+                err_sig: "Falta a assinatura do hóspede.",
+                pdf_ok: "PDF descarregado.",
+                send_ok: "Registo enviado com sucesso."
+            },
+            zh: {
+                page_title: "旅客入住登记表 - 住客登记",
+                lbl_lang: "选择语言",
+                badge: "RD 933/2021 · Anexo Hoja-Registro",
+                title: "旅客入住登记表",
+                sec_property: "房源信息",
+                lbl_muni_prov: "市 / 省：",
+                lbl_est: "住宿地址：",
+                sec_traveler: "旅客信息",
+                lbl_doc_num: "证件号码 *",
+                lbl_doc_type: "证件类型 (1) *",
+                lbl_issue_date: "签发日期 *",
+                lbl_support: "DNI 支持编号（仅限西班牙）",
+                hint_support: "选填；仅限西班牙 DNI",
+                hint_doc_dni: "8 位数字 + 1 位字母（如 12345678A）",
+                hint_doc_nie: "X/Y/Z + 7 位数字 + 字母（如 X1234567L）",
+                hint_doc_pas: "6 至 15 位字母或数字",
+                lbl_surname1_clean: "第一姓氏",
+                lbl_surname2: "第二姓氏 *",
+                lbl_surname2_opt: "第二姓氏",
+                lbl_name_clean: "名字",
+                lbl_sex: "性别 (2) *",
+                sex_m: "M（男）",
+                sex_f: "F（女）",
+                lbl_dob: "出生日期 (3) *",
+                lbl_nat: "国籍 (4) *",
+                lbl_street: "街道和门牌号 *",
+                lbl_cp: "邮政编码 *",
+                lbl_city: "城市 / 市镇 *",
+                lbl_region: "省份 / 国家 *",
+                lbl_phone: "联系电话 *",
+                lbl_checkin: "入住日期 (5) *",
+                sec_docs: "身份证件附件",
+                doc_front: "证件正面 / 护照信息页 *",
+                doc_back: "证件背面 *",
+                doc_notice_summary: "为什么需要提交这些证件？",
+                doc_notice_body: "根据西班牙皇家法令 RD 933/2021 和《公民安全保护法》第 4/2015 号组织法，无论通过个人还是平台管理，旅游民宿均须履行与酒店相同的登记和证件核验义务。提交证件复印件或照片仅用于核实申报信息，核验完成后即会删除，不会用于其他目的或无限期保存，符合欧盟 GDPR (EU) 2016/679 和西班牙 LOPDGDD 3/2018 的规定。如您愿意，也可通过 WhatsApp 以阅后即焚方式发送。",
+                sec_sig: "旅客签名",
+                btn_clear: "清除签名",
+                sig_placeholder: "请在此签名...",
+                privacy: "数据的收集与处理将遵守欧盟 GDPR (EU) 2016/679、LOPDGDD 3/2018、皇家法令 RD 933/2021 及《公民安全保护法》第 4/2015 号组织法。",
+                btn_pdf: "下载 PDF",
+                btn_pdf_sub: "供住客留存",
+                btn_send: "提交登记",
+                btn_sending: "正在发送...",
+                btn_sending_sub: "可能需要几秒钟",
+                btn_send_sub: "发送给房东",
+                err_surname2_es: "西班牙籍旅客必须填写第二姓氏。",
+                err_dni: "DNI 须为 8 位数字加 1 位有效字母（如 12345678A）。",
+                err_nie: "NIE 须以 X/Y/Z 开头，加 7 位数字和 1 位有效字母。",
+                err_pas: "请检查护照号码（6 至 15 位字符）。",
+                err_phone: "请输入有效的电话号码，建议含国际区号（如 +34 600123456）。",
+                err_doc_front: "请上传证件正面或护照信息页。",
+                err_doc_back: "请上传证件背面。",
+                err_sig: "缺少旅客签名。",
+                pdf_ok: "PDF 已下载。",
+                send_ok: "登记表提交成功。"
             }
         };
 
@@ -752,7 +897,7 @@ input[type="date"].sky-field {
             const nat = String(document.getElementById("Nacionalidad").value || "").trim().toUpperCase();
             const docType = document.getElementById("Tipo_Documento").value;
             if (nat) {
-                return ["ESPAÑA", "ESPANA", "SPAIN", "ESPAGNE", "SPANIEN", "SPANJE"].some(k => nat.includes(k));
+                return ["ESPAÑA", "ESPANA", "SPAIN", "ESPAGNE", "SPANIEN", "SPANJE", "ESPANHA", "西班牙"].some(k => nat.includes(k));
             }
             return docType === "DNI";
         }
@@ -768,11 +913,13 @@ input[type="date"].sky-field {
         function detectPresetFromNationality(raw) {
             const v = String(raw || "").trim().toUpperCase();
             if (!v) return null;
-            if (["ESPAÑA", "ESPANA", "SPAIN", "ESPAGNE", "SPANIEN", "SPANJE"].some(k => v.includes(k))) return "es";
-            if (["FRANCE", "FRANCIA", "FRENCH", "FRANKREICH", "FRANKRIJK"].some(k => v.includes(k))) return "fr";
-            if (["UK", "UNITED KINGDOM", "REINO UNIDO", "BRITAIN", "ENGLAND", "ROYAUME-UNI", "ROYAUME UNI", "GROSSBRITANNIEN", "VERENIGD KONINKRIJK"].some(k => v.includes(k))) return "en";
-            if (["DEUTSCHLAND", "GERMANY", "ALEMANIA", "ALLEMAGNE", "DUITSLAND"].some(k => v.includes(k))) return "de";
-            if (["NEDERLAND", "NETHERLANDS", "HOLLAND", "PAISES BAJOS", "PAÍSES BAJOS", "PAYS-BAS", "NIEDERLANDE"].some(k => v.includes(k))) return "nl";
+            if (["ESPAÑA", "ESPANA", "SPAIN", "ESPAGNE", "SPANIEN", "SPANJE", "ESPANHA", "西班牙"].some(k => v.includes(k))) return "es";
+            if (["FRANCE", "FRANCIA", "FRENCH", "FRANKREICH", "FRANKRIJK", "FRANÇA", "法国"].some(k => v.includes(k))) return "fr";
+            if (["UK", "UNITED KINGDOM", "REINO UNIDO", "BRITAIN", "ENGLAND", "ROYAUME-UNI", "ROYAUME UNI", "GROSSBRITANNIEN", "VERENIGD KONINKRIJK", "英国"].some(k => v.includes(k))) return "en";
+            if (["DEUTSCHLAND", "GERMANY", "ALEMANIA", "ALLEMAGNE", "DUITSLAND", "ALEMANHA", "德国"].some(k => v.includes(k))) return "de";
+            if (["NEDERLAND", "NETHERLANDS", "HOLLAND", "PAISES BAJOS", "PAÍSES BAJOS", "PAYS-BAS", "NIEDERLANDE", "PAÍSES BAIXOS", "荷兰"].some(k => v.includes(k))) return "nl";
+            if (["PORTUGAL", "BRASIL", "BRAZIL", "PORTUGUESE", "葡萄牙", "巴西"].some(k => v.includes(k))) return "pt";
+            if (["CHINA", "PRC", "PEOPLE'S REPUBLIC OF CHINA", "CHINESE", "中国", "中华人民共和国"].some(k => v.includes(k))) return "zh";
             return null;
         }
 
@@ -1244,4 +1391,3 @@ input[type="date"].sky-field {
     </script>
 </body>
 </html>
-```[cite: 2]
