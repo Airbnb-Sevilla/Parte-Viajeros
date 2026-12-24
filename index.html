@@ -190,7 +190,7 @@
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_doc_num">Núm de documento de identidad *</label>
+                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_doc_num">Núm de documento de identidad</label>
                         <div class="relative mt-auto">
                             <i class="fa-solid fa-passport text-[#f45050]/80 absolute left-3.5 top-3 text-sm"></i>
                             <input type="text" id="Numero_Documento" placeholder=" " required class="sky-field w-full pl-10 pr-3.5 py-2.5 rounded-md text-sm uppercase">
@@ -199,7 +199,7 @@
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_doc_type">Tipo de documento *</label>
+                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_doc_type">Tipo de documento</label>
                         <div class="relative mt-auto">
                             <i class="fa-solid fa-id-card text-[#f45050]/80 absolute left-3.5 top-3 text-sm"></i>
                             <select id="Tipo_Documento" required onchange="onDocTypeChange()" class="sky-field w-full pl-10 pr-3.5 py-2.5 rounded-md text-sm">
@@ -212,7 +212,7 @@
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_issue_date">Fecha expedición *</label>
+                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_issue_date">Fecha expedición</label>
                         <input type="date" id="Fecha_Expedicion_Documento" required class="sky-field w-full px-3.5 py-2.5 rounded-md text-sm mt-auto">
                         <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
@@ -227,7 +227,7 @@
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_sex">Sexo *</label>
+                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_sex">Sexo</label>
                         <select id="Sexo" required class="sky-field w-full px-3.5 py-2.5 rounded-md text-sm mt-auto">
                             <option value="M" data-i18n="sex_m">M (Masculino)</option>
                             <option value="F" data-i18n="sex_f">F (Femenino)</option>
@@ -236,13 +236,13 @@
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_dob">Fecha de nacimiento *</label>
+                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_dob">Fecha de nacimiento</label>
                         <input type="date" id="Fecha_Nacimiento" required class="sky-field w-full px-3.5 py-2.5 rounded-md text-sm mt-auto">
                         <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_nat">País de nacionalidad *</label>
+                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_nat">País de nacionalidad</label>
                         <div class="relative mt-auto">
                             <i class="fa-solid fa-earth-europe text-[#f45050]/80 absolute left-3.5 top-3 text-sm"></i>
                             <input type="text" id="Nacionalidad" value="ESPAÑA" placeholder=" " required oninput="onNationalityInput()" class="sky-field is-filled w-full pl-10 pr-3.5 py-2.5 rounded-md text-sm uppercase">
@@ -251,37 +251,37 @@
                     </div>
 
                     <div class="sm:col-span-2 flex flex-col h-full">
-                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_street">Calle y número *</label>
+                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_street">Calle y número</label>
                         <input type="text" id="Direccion_Calle" placeholder="C/ EJEMPLO, 12, 3ºB" required class="sky-field w-full px-3.5 py-2.5 rounded-md text-sm uppercase mt-auto">
                         <p id="hint-street" class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_street">Vía, número, portal o piso</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_cp">Código postal *</label>
+                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_cp">Código postal</label>
                         <input type="text" id="Direccion_CP" placeholder="41001" required class="sky-field w-full px-3.5 py-2.5 rounded-md text-sm uppercase mt-auto">
                         <p id="hint-cp" class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_cp">Ej. 41001</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_city">Ciudad / Municipio *</label>
+                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_city">Ciudad / Municipio</label>
                         <input type="text" id="Direccion_Ciudad" placeholder="SEVILLA" required class="sky-field w-full px-3.5 py-2.5 rounded-md text-sm uppercase mt-auto">
                         <p id="hint-city" class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_city">Localidad del domicilio</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_region">Provincia / País *</label>
+                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_region">Provincia / País</label>
                         <input type="text" id="Direccion_Provincia" placeholder="SEVILLA, ESPAÑA" required class="sky-field w-full px-3.5 py-2.5 rounded-md text-sm uppercase mt-auto">
                         <p id="hint-region" class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_region">Provincia y país si es extranjero</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_phone">Teléfono de contacto *</label>
+                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_phone">Teléfono de contacto</label>
                         <input type="tel" id="Telefono" placeholder="+34 600123456" required class="sky-field w-full px-3.5 py-2.5 rounded-md text-sm mt-auto">
                         <p id="hint-phone" class="text-[11px] leading-tight text-slate-500 mt-1" data-i18n="hint_phone">Con prefijo internacional (ej. +34...)</p>
                     </div>
 
                     <div class="flex flex-col h-full">
-                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_checkin">Fecha de entrada (5) *</label>
+                        <label class="block text-sm font-normal text-[#222222] mb-1.5" data-i18n="lbl_checkin">Fecha de entrada</label>
                         <input type="date" id="Fecha_Entrada" required class="sky-field w-full px-3.5 py-2.5 rounded-md text-sm mt-auto">
                         <p class="text-[11px] leading-tight text-slate-500 mt-1 opacity-0 select-none">.</p>
                     </div>
@@ -295,14 +295,14 @@
                         <div id="dropzone-front" onclick="document.getElementById('file-front').click()" class="sky-dropzone rounded-md p-6 text-center cursor-pointer">
                             <input type="file" id="file-front" accept="image/*" required class="hidden" onchange="handleFileSelect(event, 'front')">
                             <i class="fa-solid fa-passport text-2xl text-[#f45050] mb-2"></i>
-                            <p id="label-front" class="text-sm font-medium text-[#222222]" data-i18n="doc_front">Anverso / Página de pasaporte *</p>
+                            <p id="label-front" class="text-sm font-medium text-[#222222]" data-i18n="doc_front">Anverso / Página de pasaporte</p>
                         </div>
                     </div>
                     <div id="wrapper-back">
                         <div id="dropzone-back" onclick="document.getElementById('file-back').click()" class="sky-dropzone rounded-md p-6 text-center cursor-pointer">
                             <input type="file" id="file-back" accept="image/*" required class="hidden" onchange="handleFileSelect(event, 'back')">
                             <i class="fa-solid fa-passport text-2xl text-[#f45050] mb-2"></i>
-                            <p id="label-back" class="text-sm font-medium text-[#222222]" data-i18n="doc_back">Reverso del documento *</p>
+                            <p id="label-back" class="text-sm font-medium text-[#222222]" data-i18n="doc_back">Reverso del documento</p>
                         </div>
                     </div>
                 </div>
