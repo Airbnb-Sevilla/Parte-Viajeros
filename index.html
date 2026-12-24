@@ -32,7 +32,7 @@
         @keyframes slideIn { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
         .toast-animate { animation: slideIn 0.25s ease-out forwards; }
 
-        /* Casillas estilo captura: borde rojo coral fino y efectos suaves en rojo/
+        /* Casillas estilo captura: borde rojo coral fino y efectos suaves en rojo */
         .sky-field {
             background-color: #ffffff;
             border: 1px solid #ff878b !important;
@@ -1083,8 +1083,8 @@
                 const ratio = Math.max(window.devicePixelRatio || 1, 1);
                 const r = canvas.getBoundingClientRect();
                 const snap = hasSignature ? canvas.toDataURL("image/png") : null;
-                canvas.width = Math.max(1, Math.round(r.width ratio));
-                canvas.height = Math.max(1, Math.round(r.height ratio));
+                canvas.width = Math.max(1, Math.round(r.width * ratio));
+                canvas.height = Math.max(1, Math.round(r.height * ratio));
                 ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
                 ctx.lineWidth = 2.5;
                 ctx.lineCap = "round";
@@ -1225,7 +1225,7 @@
             const doc = new jsPDF({ unit: "mm", format: "a4" });
             const pageW = 210;
             const m = 30;
-            const contentW = pageW - m 2;
+            const contentW = pageW - m * 2;
             let y = 28;
 
             doc.setTextColor(0, 0, 0);
@@ -1270,7 +1270,7 @@
             doc.setFont("helvetica", "normal"); doc.setFontSize(7.1);
             const nraLines = doc.splitTextToSize(ESTABLECIMIENTO.nra, contentW - 17);
             doc.text(nraLines, m + 17, y);
-            y += nraLines.length 4.2 + 2;
+            y += nraLines.length * 4.2 + 2;
             doc.setFontSize(8.6);
 
             doc.setFont("helvetica", "bold"); doc.text("Municipio:", m, y);
@@ -1314,7 +1314,7 @@
                 doc.setFont("helvetica", "normal");
                 const lines = doc.splitTextToSize(String(val || ""), pageW - m - valX);
                 doc.text(lines, valX, y);
-                y += Math.max(5.9, lines.length 4.6 + 1.2);
+                y += Math.max(5.9, lines.length * 4.6 + 1.2);
             });
 
             y += 9;
